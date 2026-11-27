@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GOODLUCKSS BABYY ☁️</title>
+  <title>☁️</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
     rel="stylesheet">
@@ -776,10 +776,6 @@
 <body>
   <div class="sky" id="sky"></div>
   <div class="topbar">
-    <div class="brand" onclick="go('home')">
-      <svg viewBox="0 0 120 90">
-      </svg><span>Study whalee babbaa</span>
-    </div>
     <div class="nav">
       <button class="pill" onclick="go('home')">🏠 Home</button>
       <button class="pill" onclick="go('progress')">📊 My Progress</button>
@@ -1518,46 +1514,46 @@
 
     /* ============ build card list ============ */
     const CARDS = [];
-    SUBJECTS.forEach((s, si) => s.c.forEach(x => CARDS.push({ id: CARDS.length, si, subj: s.n, topic: x[0], term: x[1], def: x[2] })));
+    SUBJECTS.forEach((s, si) => s.c.forEach(x => CARDS.push({id: CARDS.length, si, subj: s.n, topic: x[0], term: x[1], def: x[2]})));
 
     /* ============ storage ============ */
     const KEY = "cloudCafeStudy_v1";
-    function load() { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.cards) return x } catch (e) { } return { cards: {}, hist: [] } }
+    function load() {try {const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.cards) return x} catch (e) { } return {cards: {}, hist: []}}
     let S = load();
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } }
-    function rec(id) { return S.cards[id] || (S.cards[id] = { c: 0, w: 0, k: null }) }
+    function save() {try {localStorage.setItem(KEY, JSON.stringify(S))} catch (e) { } }
+    function rec(id) {return S.cards[id] || (S.cards[id] = {c: 0, w: 0, k: null})}
 
     /* ============ helpers ============ */
     const $ = id => document.getElementById(id);
-    const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a }
-    function primary(t) { return t.split('|')[0] }
-    function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(the|a|an)\b/g, ' ').replace(/\s+/g, ' ').trim() }
-    function lev(a, b) { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { let c = [i]; for (let j = 1; j <= n; j++)c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c } return p[n] }
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[m]));
+    function shuffle(a) {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]} return a}
+    function primary(t) {return t.split('|')[0]}
+    function norm(s) {return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(the|a|an)\b/g, ' ').replace(/\s+/g, ' ').trim()}
+    function lev(a, b) {const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = Array.from({length: n + 1}, (_, i) => i); for (let i = 1; i <= m; i++) {let c = [i]; for (let j = 1; j <= n; j++)c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c} return p[n]}
     function isCorrect(input, term) {
       const u = norm(input); if (!u) return false;
-      return term.split('|').some(alt => { const t = norm(alt); if (!t) return false; if (u === t) return true; const tol = t.length >= 14 ? 2 : t.length >= 6 ? 1 : 0; return lev(u, t) <= tol });
+      return term.split('|').some(alt => {const t = norm(alt); if (!t) return false; if (u === t) return true; const tol = t.length >= 14 ? 2 : t.length >= 6 ? 1 : 0; return lev(u, t) <= tol});
     }
-    function pop(emoji) { const d = document.createElement('div'); d.className = 'pop'; d.textContent = emoji; document.body.appendChild(d); setTimeout(() => d.remove(), 1000) }
+    function pop(emoji) {const d = document.createElement('div'); d.className = 'pop'; d.textContent = emoji; document.body.appendChild(d); setTimeout(() => d.remove(), 1000)}
 
     /* ============ background ============ */
     (function () {
       const sky = $('sky'); let h = '';
-      for (let i = 0; i < 7; i++) { const w = 90 + Math.random() * 120; h += `<div class="cloud" style="top:${Math.random() * 85}vh;width:${w}px;height:${w * .34}px;animation-duration:${60 + Math.random() * 70}s;animation-delay:-${Math.random() * 100}s"></div>` }
+      for (let i = 0; i < 7; i++) {const w = 90 + Math.random() * 120; h += `<div class="cloud" style="top:${Math.random() * 85}vh;width:${w}px;height:${w * .34}px;animation-duration:${60 + Math.random() * 70}s;animation-delay:-${Math.random() * 100}s"></div>`}
       const sp = ['✦', '✧', '⭐', '💙', '🎀', '✨'];
-      for (let i = 0; i < 14; i++) { h += `<div class="spark" style="left:${Math.random() * 100}vw;top:${Math.random() * 100}vh;font-size:${10 + Math.random() * 14}px;animation-delay:-${Math.random() * 3}s;color:#8ec9f5">${sp[i % sp.length]}</div>` }
+      for (let i = 0; i < 14; i++) {h += `<div class="spark" style="left:${Math.random() * 100}vw;top:${Math.random() * 100}vh;font-size:${10 + Math.random() * 14}px;animation-delay:-${Math.random() * 3}s;color:#8ec9f5">${sp[i % sp.length]}</div>`}
       sky.innerHTML = h;
     })();
 
     /* ============ state ============ */
-    const U = { mode: 'flash', si: 'all', topic: 'all', len: '10', view: 'home' };
+    const U = {mode: 'flash', si: 'all', topic: 'all', len: '10', view: 'home'};
     let F = null, Q = null;
 
-    function topicsOf(si) { const set = []; CARDS.forEach(c => { if ((si === 'all' || c.si == +si) && !set.includes(c.topic)) set.push(c.topic) }); return set }
-    function deck() { return CARDS.filter(c => (U.si === 'all' || c.si == +U.si) && (U.topic === 'all' || c.topic === U.topic)) }
-    function scopeName() { return (U.si === 'all' ? 'All Subjects' : SUBJECTS[+U.si].n) + (U.topic !== 'all' ? ' › ' + U.topic : '') }
+    function topicsOf(si) {const set = []; CARDS.forEach(c => {if ((si === 'all' || c.si == +si) && !set.includes(c.topic)) set.push(c.topic)}); return set}
+    function deck() {return CARDS.filter(c => (U.si === 'all' || c.si == +U.si) && (U.topic === 'all' || c.topic === U.topic))}
+    function scopeName() {return (U.si === 'all' ? 'All Subjects' : SUBJECTS[+U.si].n) + (U.topic !== 'all' ? ' › ' + U.topic : '')}
 
-    function go(v) { U.view = v; F = null; if (v !== 'quiz') Q = null; render(); window.scrollTo(0, 0) }
+    function go(v) {U.view = v; F = null; if (v !== 'quiz') Q = null; render(); window.scrollTo(0, 0)}
     function render() {
       const v = U.view;
       if (v === 'home') renderHome();
@@ -1568,10 +1564,10 @@
     }
 
     /* ============ stats ============ */
-    function totals() { let c = 0, w = 0, known = 0, learning = 0; CARDS.forEach(x => { const r = S.cards[x.id]; if (!r) return; c += r.c; w += r.w; if (r.k === 'known') known++; if (r.k === 'learning') learning++ }); return { c, w, a: c + w, known, learning } }
+    function totals() {let c = 0, w = 0, known = 0, learning = 0; CARDS.forEach(x => {const r = S.cards[x.id]; if (!r) return; c += r.c; w += r.w; if (r.k === 'known') known++; if (r.k === 'learning') learning++}); return {c, w, a: c + w, known, learning}}
     function topicStats() {
       const map = {};
-      CARDS.forEach(x => { const k = x.si + '|' + x.topic; const t = map[k] || (map[k] = { si: x.si, topic: x.topic, total: 0, c: 0, w: 0, done: 0 }); t.total++; const r = S.cards[x.id]; if (r) { t.c += r.c; t.w += r.w; if (r.k === 'known' || r.c > 0) t.done++ } });
+      CARDS.forEach(x => {const k = x.si + '|' + x.topic; const t = map[k] || (map[k] = {si: x.si, topic: x.topic, total: 0, c: 0, w: 0, done: 0}); t.total++; const r = S.cards[x.id]; if (r) {t.c += r.c; t.w += r.w; if (r.k === 'known' || r.c > 0) t.done++} });
       return Object.values(map);
     }
 
@@ -1625,8 +1621,8 @@
   <h2 class="sec-title">📊 My Progress Overview</h2>
   <div class="card">${statsHtml()}<div class="center mt"><button class="pill lav" onclick="go('progress')">See full dashboard 🌈</button></div></div>`;
     }
-    function setMode(m) { U.mode = m; renderHome() }
-    function setSubj(v) { U.si = v; U.topic = 'all'; renderHome() }
+    function setMode(m) {U.mode = m; renderHome()}
+    function setSubj(v) {U.si = v; U.topic = 'all'; renderHome()}
     function start() {
       if (U.mode === 'flash') startFlash(); else startQuiz(U.mode);
     }
@@ -1635,14 +1631,14 @@
     function startFlash(onlyLearning) {
       let d = deck();
       if (onlyLearning) d = d.filter(c => (S.cards[c.id] || {}).k === 'learning');
-      if (!d.length) { alert('No cards to show here yet! 💙'); return }
-      F = { deck: d, i: 0, onlyLearning: !!onlyLearning, done: false };
+      if (!d.length) {alert('No cards to show here yet! 💙'); return }
+      F = {deck: d, i: 0, onlyLearning: !!onlyLearning, done: false};
       U.view = 'flash'; render(); window.scrollTo(0, 0);
     }
     function renderFlash() {
-      if (!F) { go('home'); return }
+      if (!F) {go('home'); return }
       if (F.done) {
-        const ids = F.deck.map(c => c.id); let kn = 0, le = 0; ids.forEach(id => { const k = (S.cards[id] || {}).k; if (k === 'known') kn++; if (k === 'learning') le++ });
+        const ids = F.deck.map(c => c.id); let kn = 0, le = 0; ids.forEach(id => {const k = (S.cards[id] || {}).k; if (k === 'known') kn++; if (k === 'learning') le++});
         $('app').innerHTML = `<div class="card big-msg"><div class="em">🎉</div><h2>Deck finished!</h2>
       <p style="font-weight:700">You went through ${F.deck.length} cards.<br>⭐ Know it: ${kn} &nbsp; 🌱 Still learning: ${le}</p>
       <div class="fcontrols">
@@ -1673,21 +1669,21 @@
   </div>
   <div class="fcontrols"><button class="pill" onclick="reviewLearning()">🌱 Review Still Learning</button><button class="pill" onclick="go('home')">🏠 Home</button></div>`;
     }
-    function flipCard() { const e = $('fc'); if (e) e.classList.toggle('flipped') }
-    function nextCard() { if (F.i < F.deck.length - 1) { F.i++; renderFlash() } else { F.done = true; renderFlash() } }
-    function prevCard() { if (F.i > 0) { F.i--; renderFlash() } }
-    function shuffleDeck() { F.deck = shuffle(F.deck); F.i = 0; renderFlash() }
-    function markCard(k) { const c = F.deck[F.i]; rec(c.id).k = k; save(); pop(k === 'known' ? '⭐' : '🌱'); nextCard() }
+    function flipCard() {const e = $('fc'); if (e) e.classList.toggle('flipped')}
+    function nextCard() {if (F.i < F.deck.length - 1) {F.i++; renderFlash()} else {F.done = true; renderFlash()} }
+    function prevCard() {if (F.i > 0) {F.i--; renderFlash()} }
+    function shuffleDeck() {F.deck = shuffle(F.deck); F.i = 0; renderFlash()}
+    function markCard(k) {const c = F.deck[F.i]; rec(c.id).k = k; save(); pop(k === 'known' ? '⭐' : '🌱'); nextCard()}
     function reviewLearning() {
       const base = F ? F.deck : deck();
       const d = base.filter(c => (S.cards[c.id] || {}).k === 'learning');
-      if (!d.length) { alert('No cards marked "Still Learning" here yet! 💙'); return }
-      F = { deck: d, i: 0, onlyLearning: true, done: false }; U.view = 'flash'; render();
+      if (!d.length) {alert('No cards marked "Still Learning" here yet! 💙'); return }
+      F = {deck: d, i: 0, onlyLearning: true, done: false}; U.view = 'flash'; render();
     }
     document.addEventListener('keydown', e => {
       if (U.view !== 'flash' || !F || F.done) return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard() }
+      if (e.key === ' ' || e.key === 'Enter') {e.preventDefault(); flipCard()}
       else if (e.key === 'ArrowRight') nextCard();
       else if (e.key === 'ArrowLeft') prevCard();
     });
@@ -1700,33 +1696,49 @@
         const by = {}; d.forEach(c => (by[c.si] = by[c.si] || []).push(c));
         Object.keys(by).forEach(k => by[k] = shuffle(by[k]));
         const keys = shuffle(Object.keys(by)); const out = []; let guard = 0;
-        while (out.length < n && guard++ < 5000) { let any = false; for (const k of keys) { if (by[k].length && out.length < n) { out.push(by[k].pop()); any = true } } if (!any) break }
+        while (out.length < n && guard++ < 5000) {let any = false; for (const k of keys) {if (by[k].length && out.length < n) {out.push(by[k].pop()); any = true} } if (!any) break}
         return shuffle(out);
       }
       return shuffle(d).slice(0, n);
     }
     function startQuiz(mode) {
       const items = pickQuestions();
-      if (items.length < (mode === 'mc' ? 4 : 1)) { alert('Not enough cards for this mode here. Choose a bigger scope! 💙'); return }
-      Q = { mode, items, i: 0, score: 0, wrong: [], answered: false, opts: null, scope: scopeName() };
+      if (items.length < (mode === 'mc' ? 4 : 1)) {alert('Not enough cards for this mode here. Choose a bigger scope! 💙'); return }
+      Q = {mode, items, i: 0, score: 0, wrong: [], answered: false, opts: null, scope: scopeName()};
       U.view = 'quiz'; render(); window.scrollTo(0, 0);
     }
+    function termKind(t) {
+      t = t.trim(); const w = t.split(/\s+/);
+      if (/^\W*(1[0-9]{3}|20[0-9]{2})\W*$/.test(t) || /\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/i.test(t)) return 'date';
+      if (/\d/.test(t)) return 'num';
+      if (!/[a-z]/.test(t)) return 'acr';
+      if (w.length >= 2 && w.length <= 4 && w.every(x => /^[A-Z\u00C0-\u00DE]/.test(x))) return 'name';
+      if (w.length === 1) return /^[A-Z]/.test(t) ? 'cap1' : 'low1';
+      if (w.length <= 3) return 'low2';
+      return 'long';
+    }
     function makeOptions(c) {
-      const nt = norm(primary(c.term)); const seen = new Set([nt]); const out = [];
-      const pools = [CARDS.filter(x => x.si === c.si && x.topic === c.topic), CARDS.filter(x => x.si === c.si), CARDS];
-      for (const p of pools) {
-        for (const x of shuffle(p)) {
-          const t = primary(x.term); const k = norm(t);
-          if (x.id === c.id || seen.has(k) || !k) continue;
-          seen.add(k); out.push({ t, ok: false }); if (out.length >= 3) break;
+      const ans = primary(c.term); const kind = termKind(ans); const nt = norm(ans); const seen = new Set([nt]); const out = [];
+      const near = x => Math.abs(x.length - ans.length);
+      const tiers = [CARDS.filter(x => x.si === c.si && x.topic === c.topic), CARDS.filter(x => x.si === c.si), CARDS];
+      const take = (pred) => {
+        for (const tier of tiers) {
+          for (const x of shuffle(tier).sort((a, b) => near(primary(a.term)) - near(primary(b.term)) > 8 ? 1 : near(primary(a.term)) - near(primary(b.term)) < -8 ? -1 : 0)) {
+            if (out.length >= 3) return;
+            const t = primary(x.term), k = norm(t);
+            if (x.id === c.id || !k || seen.has(k) || !pred(t)) continue;
+            seen.add(k); out.push({t, ok: false});
+          }
         }
-        if (out.length >= 3) break;
-      }
-      out.push({ t: primary(c.term), ok: true });
+      };
+      take(t => termKind(t) === kind);
+      if (out.length < 3) {const fam = {date: ['date', 'num'], num: ['num', 'date'], name: ['name', 'cap1'], cap1: ['cap1', 'name'], low1: ['low1', 'low2'], low2: ['low2', 'low1', 'long'], long: ['long', 'low2'], acr: ['acr', 'cap1']}[kind] || [kind]; take(t => fam.includes(termKind(t)))}
+      if (out.length < 3) take(() => true);
+      out.push({t: ans, ok: true});
       return shuffle(out);
     }
     function renderQuiz() {
-      if (!Q) { go('home'); return }
+      if (!Q) {go('home'); return }
       const c = Q.items[Q.i]; const pct = Math.round(Q.i / Q.items.length * 100);
       const head = `<div class="qhead"><div><span class="tag">${Q.mode === 'mc' ? 'Multiple Choice' : 'Identification'}</span> <span class="tag" style="background:var(--pink);color:#a0366a">${esc(c.subj)}</span></div><b>Question ${Q.i + 1} of ${Q.items.length} &nbsp;|&nbsp; ⭐ ${Q.score}</b></div><div class="bar"><i style="width:${pct}%"></i></div>`;
       if (Q.mode === 'id') {
@@ -1737,7 +1749,7 @@
       <div class="ansrow"><input type="text" id="ans" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')submitId()"><button class="pill primary" id="subBtn" onclick="submitId()">Submit</button></div>
       <div id="fbArea"></div>
       <div class="mt"><button class="pill" onclick="if(confirm('Leave this quiz?'))go('home')">🏠 Quit</button></div></div>`;
-        setTimeout(() => { const a = $('ans'); if (a) a.focus() }, 50);
+        setTimeout(() => {const a = $('ans'); if (a) a.focus()}, 50);
       } else {
         if (!Q.opts) Q.opts = makeOptions(c);
         $('app').innerHTML = `<div class="card qbox mt">${head}
@@ -1762,7 +1774,7 @@
     function submitId() {
       if (Q.answered) return;
       const inp = $('ans'); const val = inp.value.trim();
-      if (!val) { inp.focus(); return }
+      if (!val) {inp.focus(); return }
       const c = Q.items[Q.i]; const ok = isCorrect(val, c.term);
       Q.answered = true; inp.disabled = true; $('subBtn').disabled = true;
       recordAnswer(c, ok); pop(ok ? '🎉' : '💧');
@@ -1772,15 +1784,15 @@
       if (Q.answered) return; Q.answered = true;
       const c = Q.items[Q.i]; const o = Q.opts[i];
       recordAnswer(c, o.ok); pop(o.ok ? '🎉' : '💧');
-      document.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (Q.opts[j].ok) b.classList.add('right'); else if (j === i) b.classList.add('wrong') });
+      document.querySelectorAll('.opt').forEach((b, j) => {b.disabled = true; if (Q.opts[j].ok) b.classList.add('right'); else if (j === i) b.classList.add('wrong')});
       $('fbArea').innerHTML = feedbackHtml(c, o.ok);
     }
     function nextQ() {
-      if (Q.i < Q.items.length - 1) { Q.i++; Q.answered = false; Q.opts = null; renderQuiz(); window.scrollTo(0, 0) }
-      else { finishQuiz() }
+      if (Q.i < Q.items.length - 1) {Q.i++; Q.answered = false; Q.opts = null; renderQuiz(); window.scrollTo(0, 0)}
+      else {finishQuiz()}
     }
     function finishQuiz() {
-      S.hist.unshift({ d: new Date().toISOString(), m: Q.mode, s: Q.score, t: Q.items.length, sc: Q.scope });
+      S.hist.unshift({d: new Date().toISOString(), m: Q.mode, s: Q.score, t: Q.items.length, sc: Q.scope});
       S.hist = S.hist.slice(0, 25); save();
       U.view = 'results'; render(); window.scrollTo(0, 0);
     }
@@ -1797,30 +1809,30 @@
     ${Q.wrong.length ? `<div class="wlist"><h3>Let's review these 🌱</h3>${Q.wrong.map(c => `<div><b>${esc(primary(c.term))}</b> — ${esc(c.def)}</div>`).join('')}</div>` : ''}
   </div>`;
     }
-    function retry() { startQuiz(Q.mode) }
-    function retryWrong() { const m = Q.mode, w = Q.wrong.slice(), sc = Q.scope; if (m === 'mc' && w.length < 4) { alert('Multiple choice needs at least 4 cards — starting a fresh round instead.'); startQuiz(m); return } Q = { mode: m, items: shuffle(w), i: 0, score: 0, wrong: [], answered: false, opts: null, scope: sc + ' (missed)' }; U.view = 'quiz'; render(); window.scrollTo(0, 0) }
+    function retry() {startQuiz(Q.mode)}
+    function retryWrong() {const m = Q.mode, w = Q.wrong.slice(), sc = Q.scope; if (m === 'mc' && w.length < 4) {alert('Multiple choice needs at least 4 cards — starting a fresh round instead.'); startQuiz(m); return } Q = {mode: m, items: shuffle(w), i: 0, score: 0, wrong: [], answered: false, opts: null, scope: sc + ' (missed)'}; U.view = 'quiz'; render(); window.scrollTo(0, 0)}
 
     /* ============ PROGRESS DASHBOARD ============ */
     function renderProgress() {
       const ts = topicStats();
       const need = ts.filter(x => x.c + x.w >= 3 && x.c / (x.c + x.w) < 0.7).sort((a, b) => a.c / (a.c + a.w) - b.c / (b.c + b.w));
-      const bySubj = SUBJECTS.map((s, i) => ({ s, i, t: ts.filter(x => x.si === i) }));
+      const bySubj = SUBJECTS.map((s, i) => ({s, i, t: ts.filter(x => x.si === i)}));
       const t = totals();
       $('app').innerHTML = `
   <div class="hero" style="padding-bottom:0"><svg class="mascot" viewBox="0 0 120 90" style="width:110px;height:88px"><use href="#mascot-sym"/></svg><h1>My Progress 🌈</h1></div>
   <div class="card">${statsHtml()}</div>
   <h2 class="sec-title">💗 Topics that need improvement</h2>
-  <div class="card">${need.length ? need.map(x => { const a = Math.round(x.c / (x.c + x.w) * 100); return `<div class="trow"><div class="nm">${SUBJECTS[x.si].e} ${esc(x.topic)}<br><small style="color:var(--ink-soft)">${esc(SUBJECTS[x.si].n)}</small></div><div class="bw"><div class="bar"><i style="width:${a}%;background:linear-gradient(90deg,var(--pink),var(--pink-d))"></i></div></div><div class="pc"><span class="tag need">${a}%</span></div></div>` }).join('') : '<p class="center" style="font-weight:700;color:var(--ink-soft)">Nothing here yet — answer at least 3 questions in a topic and I\'ll tell you where to focus! ☁️</p>'}</div>
+  <div class="card">${need.length ? need.map(x => {const a = Math.round(x.c / (x.c + x.w) * 100); return `<div class="trow"><div class="nm">${SUBJECTS[x.si].e} ${esc(x.topic)}<br><small style="color:var(--ink-soft)">${esc(SUBJECTS[x.si].n)}</small></div><div class="bw"><div class="bar"><i style="width:${a}%;background:linear-gradient(90deg,var(--pink),var(--pink-d))"></i></div></div><div class="pc"><span class="tag need">${a}%</span></div></div>`}).join('') : '<p class="center" style="font-weight:700;color:var(--ink-soft)">Nothing here yet — answer at least 3 questions in a topic and I\'ll tell you where to focus! ☁️</p>'}</div>
   <h2 class="sec-title">🗂️ All topics</h2>
   ${bySubj.map(g => `<div class="card mt"><h3 style="margin:0 0 6px">${g.s.e} ${esc(g.s.n)}</h3>
-    ${g.t.map(x => { const a = x.c + x.w ? Math.round(x.c / (x.c + x.w) * 100) : 0; const dn = x.done === x.total; return `<div class="trow"><div class="nm">${esc(x.topic)} ${dn ? '<span class="tag done">complete ✔</span>' : ''}</div><div class="bw"><div class="bar"><i style="width:${Math.round(x.done / x.total * 100)}%"></i></div></div><div class="pc">${x.done}/${x.total} • ${x.c + x.w ? a + '%' : '—'}</div></div>` }).join('')}</div>`).join('')}
+    ${g.t.map(x => {const a = x.c + x.w ? Math.round(x.c / (x.c + x.w) * 100) : 0; const dn = x.done === x.total; return `<div class="trow"><div class="nm">${esc(x.topic)} ${dn ? '<span class="tag done">complete ✔</span>' : ''}</div><div class="bw"><div class="bar"><i style="width:${Math.round(x.done / x.total * 100)}%"></i></div></div><div class="pc">${x.done}/${x.total} • ${x.c + x.w ? a + '%' : '—'}</div></div>`}).join('')}</div>`).join('')}
   <h2 class="sec-title">🕑 Recent rounds</h2>
   <div class="card">${S.hist.length ? S.hist.slice(0, 10).map(h => `<div class="trow"><div class="nm">${h.m === 'mc' ? '🔘 Multiple Choice' : '✏️ Identification'}<br><small style="color:var(--ink-soft)">${esc(h.sc)}</small></div><div class="pc" style="width:auto">${h.s}/${h.t} • ${new Date(h.d).toLocaleDateString()}</div></div>`).join('') : '<p class="center" style="font-weight:700;color:var(--ink-soft)">No quiz rounds yet.</p>'}</div>
   <div class="center mt"><button class="pill primary" onclick="go('home')">🏠 Back home</button> <button class="pill pink" onclick="resetAll()">🗑️ Reset progress</button></div>
   <p class="center" style="color:var(--ink-soft);font-size:.85rem;font-weight:700">Saved on this device in your browser — no account needed 💙</p>`;
     }
     function resetAll() {
-      if (confirm('Reset ALL progress, scores, and flashcard marks? This cannot be undone.')) { S = { cards: {}, hist: [] }; save(); go('progress') }
+      if (confirm('Reset ALL progress, scores, and flashcard marks? This cannot be undone.')) {S = {cards: {}, hist: []}; save(); go('progress')}
     }
 
     render();
