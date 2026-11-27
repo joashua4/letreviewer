@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GOODLUCKSS BABYY ☁️</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --baby: #cfe8ff;
+      --sky: #8ec9f5;
+      --sky-d: #4fa6e6;
+      --white: #ffffff;
+      --pink: #ffc9e0;
+      --pink-d: #f58cb8;
+      --lav: #dccdfa;
+      --lav-d: #a98ee8;
+      --cream: #fff8e8;
+      --ink: #3b4a6b;
+      --ink-soft: #6c7a9c;
+      --good: #7fd9a8;
+      --good-d: #2f9e6b;
+      --bad: #ffb3b3;
+      --bad-d: #d85c6c;
+      --shadow: 0 8px 24px rgba(79, 166, 230, .22);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0
+    }
+
+    body {
+      font-family: 'Nunito', 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #d8eeff 0%, #eef7ff 45%, var(--cream) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    .fun {
+      font-family: 'Fredoka', 'Nunito', 'Trebuchet MS', system-ui, sans-serif
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer
+    }
+
+    /* background clouds */
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden
+    }
+
+    .cloud {
+      position: absolute;
+      background: #fff;
+      border-radius: 60px;
+      opacity: .75;
+      filter: drop-shadow(0 6px 10px rgba(120, 180, 240, .25));
+      animation: drift linear infinite
+    }
+
+    .cloud:before,
+    .cloud:after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 50%
+    }
+
+    .cloud:before {
+      width: 50%;
+      height: 140%;
+      left: 12%;
+      top: -60%
+    }
+
+    .cloud:after {
+      width: 38%;
+      height: 110%;
+      right: 14%;
+      top: -40%
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateX(-30vw)
+      }
+
+      to {
+        transform: translateX(130vw)
+      }
+    }
+
+    .spark {
+      position: absolute;
+      animation: twinkle 3s ease-in-out infinite;
+      opacity: .8
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        transform: scale(.7) rotate(0);
+        opacity: .4
+      }
+
+      50% {
+        transform: scale(1.2) rotate(20deg);
+        opacity: 1
+      }
+    }
+
+    #app,
+    .topbar {
+      position: relative;
+      z-index: 1
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    /* topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      max-width: 1000px;
+      margin: 0 auto
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--sky-d);
+      cursor: pointer
+    }
+
+    .brand svg {
+      width: 44px;
+      height: 36px
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .pill {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 800;
+      background: #fff;
+      color: var(--sky-d);
+      box-shadow: 0 4px 12px rgba(79, 166, 230, .2);
+      transition: .2s
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(79, 166, 230, .3)
+    }
+
+    .pill.primary {
+      background: linear-gradient(135deg, var(--sky), var(--sky-d));
+      color: #fff
+    }
+
+    .pill.pink {
+      background: linear-gradient(135deg, var(--pink), var(--pink-d));
+      color: #fff
+    }
+
+    .pill.lav {
+      background: linear-gradient(135deg, var(--lav), var(--lav-d));
+      color: #fff
+    }
+
+    .pill.good {
+      background: linear-gradient(135deg, var(--good), var(--good-d));
+      color: #fff
+    }
+
+    .pill.big {
+      padding: 14px 30px;
+      font-size: 1.1rem
+    }
+
+    .pill:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 3px solid #fff
+    }
+
+    .hero {
+      text-align: center;
+      padding: 24px 16px 8px
+    }
+
+    .hero .mascot {
+      width: 150px;
+      height: 120px;
+      animation: bob 3s ease-in-out infinite
+    }
+
+    @keyframes bob {
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .hero h1 {
+      margin: 6px 0;
+      font-size: 2.2rem;
+      color: var(--sky-d)
+    }
+
+    .hero p {
+      margin: 4px auto;
+      max-width: 560px;
+      color: var(--ink-soft);
+      font-weight: 600
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 18px 0
+    }
+
+    .mode {
+      border: 4px solid transparent;
+      border-radius: 28px;
+      padding: 22px 16px;
+      text-align: center;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: .25s;
+      cursor: pointer
+    }
+
+    .mode:hover {
+      transform: translateY(-4px) rotate(-1deg)
+    }
+
+    .mode.sel {
+      border-color: var(--sky-d);
+      background: linear-gradient(180deg, #fff, #eaf5ff)
+    }
+
+    .mode .ic {
+      font-size: 2.6rem
+    }
+
+    .mode h3 {
+      margin: 6px 0 4px;
+      font-size: 1.3rem;
+      color: var(--ink)
+    }
+
+    .mode p {
+      margin: 0;
+      font-size: .9rem;
+      color: var(--ink-soft);
+      font-weight: 600
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end
+    }
+
+    .row>div {
+      flex: 1;
+      min-width: 180px
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-size: .9rem;
+      color: var(--ink-soft)
+    }
+
+    select,
+    input[type=text] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 3px solid var(--baby);
+      background: var(--cream);
+      font: inherit;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none
+    }
+
+    select:focus,
+    input[type=text]:focus {
+      border-color: var(--sky-d)
+    }
+
+    .sec-title {
+      font-size: 1.4rem;
+      margin: 22px 0 10px;
+      color: var(--ink)
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px
+    }
+
+    .stat {
+      border-radius: 22px;
+      padding: 14px;
+      text-align: center;
+      background: var(--baby)
+    }
+
+    .stat:nth-child(2n) {
+      background: var(--pink)
+    }
+
+    .stat:nth-child(3n) {
+      background: var(--lav)
+    }
+
+    .stat:nth-child(4n) {
+      background: #d7f5e6
+    }
+
+    .stat b {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem
+    }
+
+    .stat span {
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--ink-soft)
+    }
+
+    .bar {
+      height: 12px;
+      border-radius: 99px;
+      background: var(--baby);
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--sky), var(--lav-d))
+    }
+
+    .trow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 2px dashed var(--baby);
+      font-weight: 700;
+      font-size: .92rem
+    }
+
+    .trow .nm {
+      flex: 2;
+      min-width: 0
+    }
+
+    .trow .bw {
+      flex: 1.3
+    }
+
+    .trow .pc {
+      width: 78px;
+      text-align: right;
+      font-size: .8rem;
+      color: var(--ink-soft)
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: .75rem;
+      font-weight: 800;
+      background: var(--lav);
+      color: #5b44a8
+    }
+
+    .tag.need {
+      background: var(--bad);
+      color: #a0364a
+    }
+
+    .tag.done {
+      background: var(--good);
+      color: #1f6b47
+    }
+
+    .qhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .qprog {
+      flex: 1;
+      min-width: 140px
+    }
+
+    .qbox {
+      text-align: center
+    }
+
+    .qlabel {
+      display: inline-block;
+      background: var(--lav);
+      color: #5b44a8;
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-weight: 800;
+      font-size: .8rem;
+      margin-bottom: 10px
+    }
+
+    .qtext {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 8px auto 16px;
+      max-width: 720px
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px
+    }
+
+    .opt {
+      border: 3px solid var(--baby);
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      transition: .2s
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: var(--sky-d);
+      transform: translateY(-2px)
+    }
+
+    .opt b {
+      background: var(--sky);
+      color: #fff;
+      border-radius: 50%;
+      min-width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', sans-serif
+    }
+
+    .opt.right {
+      background: #dcf8ea;
+      border-color: var(--good-d)
+    }
+
+    .opt.wrong {
+      background: #ffe3e3;
+      border-color: var(--bad-d)
+    }
+
+    .fb {
+      margin-top: 16px;
+      border-radius: 20px;
+      padding: 14px;
+      font-weight: 700;
+      text-align: left
+    }
+
+    .fb.ok {
+      background: #dcf8ea;
+      color: #1f6b47
+    }
+
+    .fb.no {
+      background: #ffe3e3;
+      color: #a0364a
+    }
+
+    .fb small {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 6px;
+      line-height: 1.5
+    }
+
+    .ansrow {
+      display: flex;
+      gap: 10px;
+      max-width: 560px;
+      margin: 0 auto;
+      flex-wrap: wrap
+    }
+
+    .ansrow input {
+      flex: 1;
+      min-width: 200px
+    }
+
+    /* flashcard */
+    .fscene {
+      perspective: 1400px;
+      max-width: 680px;
+      margin: 10px auto
+    }
+
+    .fcard {
+      position: relative;
+      height: 340px;
+      transform-style: preserve-3d;
+      transition: transform .7s cubic-bezier(.4, .2, .2, 1);
+      cursor: pointer
+    }
+
+    .fcard.flipped {
+      transform: rotateY(180deg)
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 32px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      overflow: auto
+    }
+
+    .face.front {
+      background: linear-gradient(160deg, #fff, #e8f4ff);
+      border: 5px solid var(--baby)
+    }
+
+    .face.back {
+      background: linear-gradient(160deg, #fff0f7, #efe6ff);
+      border: 5px solid var(--pink);
+      transform: rotateY(180deg)
+    }
+
+    .face .lbl {
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--sky-d);
+      margin-bottom: 10px
+    }
+
+    .face.back .lbl {
+      color: var(--pink-d)
+    }
+
+    .face .txt {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.55
+    }
+
+    .face.back .txt {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: #6b46c1
+    }
+
+    .face .hint {
+      position: absolute;
+      bottom: 10px;
+      font-size: .75rem;
+      color: var(--ink-soft);
+      font-weight: 700
+    }
+
+    .fcontrols {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px
+    }
+
+    .big-msg {
+      text-align: center;
+      padding: 20px
+    }
+
+    .big-msg .em {
+      font-size: 3.2rem
+    }
+
+    .score-ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 10px auto;
+      display: grid;
+      place-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--sky-d);
+      background: conic-gradient(var(--sky-d) var(--p), var(--baby) 0)
+    }
+
+    .score-ring span {
+      background: #fff;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center
+    }
+
+    .wlist {
+      text-align: left;
+      margin-top: 14px
+    }
+
+    .wlist div {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      font-size: .92rem;
+      font-weight: 600
+    }
+
+    .wlist b {
+      color: var(--pink-d)
+    }
+
+    .center {
+      text-align: center
+    }
+
+    .mt {
+      margin-top: 14px
+    }
+
+    .pop {
+      position: fixed;
+      left: 50%;
+      top: 40%;
+      font-size: 3rem;
+      pointer-events: none;
+      z-index: 50;
+      animation: pop 1s ease forwards
+    }
+
+    @keyframes pop {
+      0% {
+        transform: translate(-50%, 0) scale(.3);
+        opacity: 1
+      }
+
+      100% {
+        transform: translate(-50%, -90px) scale(1.4);
+        opacity: 0
+      }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: .8rem;
+      padding: 24px;
+      font-weight: 700
+    }
+
+    @media(max-width:720px) {
+      .grid3 {
+        grid-template-columns: 1fr
+      }
+
+      .opts {
+        grid-template-columns: 1fr
+      }
+
+      .hero h1 {
+        font-size: 1.7rem
+      }
+
+      .fcard {
+        height: 380px
+      }
+
+      .face .txt {
+        font-size: 1.1rem
+      }
+
+      .face.back .txt {
+        font-size: 1.6rem
+      }
+
+      .brand span {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sky" id="sky"></div>
+  <div class="topbar">
+    <div class="brand" onclick="go('home')">
+      <svg viewBox="0 0 120 90">
+      </svg><span>Study whalee babbaa</span>
+    </div>
+    <div class="nav">
+      <button class="pill" onclick="go('home')">🏠 Home</button>
+      <button class="pill" onclick="go('progress')">📊 My Progress</button>
+    </div>
+  </div>
+  <div class="wrap" id="app"></div>
+  <footer>Made by ur baby</footer>
+
+  <!-- original cloud mascot -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="mascot-sym" viewBox="0 0 120 90">
+        <ellipse cx="60" cy="84" rx="34" ry="5" fill="#bcd9f5" opacity=".6" />
+        <path d="M22 66a20 20 0 0 1 4-37 24 24 0 0 1 44-6 22 22 0 0 1 30 20 17 17 0 0 1-4 32H28a16 16 0 0 1-6-9z"
+          fill="#fff" stroke="#9ccbf2" stroke-width="3" />
+        <path d="M44 20c-8-14-24-12-26 0 6-4 16-4 26 0z" fill="#fff" stroke="#9ccbf2" stroke-width="3" />
+        <path d="M78 20c8-14 24-12 26 0-6-4-16-4-26 0z" fill="#fff" stroke="#9ccbf2" stroke-width="3" />
+        <circle cx="46" cy="52" r="4.5" fill="#3b4a6b" />
+        <circle cx="74" cy="52" r="4.5" fill="#3b4a6b" />
+        <circle cx="47.5" cy="50.5" r="1.4" fill="#fff" />
+        <circle cx="75.5" cy="50.5" r="1.4" fill="#fff" />
+        <ellipse cx="37" cy="60" rx="6" ry="3.6" fill="#ffc0d9" />
+        <ellipse cx="83" cy="60" rx="6" ry="3.6" fill="#ffc0d9" />
+        <path d="M54 59q6 6 12 0" fill="none" stroke="#3b4a6b" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M60 33l3 4 5 .5-3.5 3.5 1 5-5.5-2.5-5.5 2.5 1-5-3.5-3.5 5-.5z" fill="#ffd6e8" stroke="#f58cb8"
+          stroke-width="1.5" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <script>
+    /* =====================================================
+       STUDY DATA  — built only from the uploaded materials
+       each card: [topic, answer/term, description]
+       (use | in the term to allow alternate accepted answers)
+       ===================================================== */
+    const SUBJECTS = [
+      {
+        n: "Child Development", e: "🍼", c: [
+          ["Contexts & Prenatal", "Child Development", "A science that aims to understand and explore how a child develops, the factors affecting it, and the behavioral patterns of a child."],
+          ["Contexts & Prenatal", "Family Context", "Context of child development that covers the structure of the family, home resources, health and well-being, and relationships between members."],
+          ["Contexts & Prenatal", "Neighborhood Context", "Context that offers support to families in child-rearing practices, such as Neighborhood Watch and Safety Initiatives."],
+          ["Contexts & Prenatal", "Socio-Demographic Context", "Context involving demographic factors such as the parent's educational attainment and the size of the household."],
+          ["Contexts & Prenatal", "Germinal Period", "Weeks 1-2 of prenatal development: conception to implantation of the fertilized egg in the uterine lining."],
+          ["Contexts & Prenatal", "Embryonic Period", "Weeks 3-8: cells differentiate and major body structures form; the period of greatest vulnerability to harmful substances."],
+          ["Contexts & Prenatal", "Fetal Period", "Weeks 9-40: the brain keeps developing and the body gains size and weight until full term."],
+          ["Contexts & Prenatal", "Cephalocaudal", "Growth pattern that proceeds from head to tail."],
+          ["Contexts & Prenatal", "Proximodistal", "Growth pattern that proceeds from the center of the body outward."],
+          ["Teratogens", "Teratology", "The study of abnormal prenatal development."],
+          ["Teratogens", "Teratogens", "Agents (viruses, drugs, chemicals, stressors, malnutrition) that can impair prenatal development and cause birth defects or death."],
+          ["Teratogens", "Ionizing Radiation", "A physical-agent teratogen that can damage DNA and interfere with prenatal development."],
+          ["Teratogens", "Hyperthermia", "Excessively high maternal body temperature, especially in early pregnancy, which may increase the risk of developmental abnormalities."],
+          ["Teratogens", "Maternal Diabetes", "Maternal metabolic condition that, when poorly controlled, increases the risk of congenital abnormalities."],
+          ["Teratogens", "Phenylketonuria|PKU", "Metabolic disorder in which the body cannot break down phenylalanine; uncontrolled maternal cases can harm the fetal brain."],
+          ["Teratogens", "Rubella|German Measles", "Viral infection that can cause hearing loss, eye abnormalities, and heart defects in the fetus, especially in early pregnancy."],
+          ["Teratogens", "Alcohol", "Drug that can cause fetal alcohol spectrum disorders (FASD); no safe amount or safe period has been established."],
+          ["Teratogens", "Tobacco", "Prenatal exposure increases risk of poor fetal growth, low birth weight and premature birth."],
+          ["Newborn Reflexes", "Reflexes", "Inborn, automatic, involuntary responses to a particular form of stimulation, controlled from the brainstem."],
+          ["Newborn Reflexes", "Blink Reflex", "Tested with a flashlight in the infant's eyes; the baby closes both eyes. Protects eyes from strong stimuli."],
+          ["Newborn Reflexes", "Rooting Reflex", "Stroking the cheek or corner of the mouth makes the baby turn the head toward the touch and open the mouth; helps find the nipple."],
+          ["Newborn Reflexes", "Sucking Reflex", "Touching the roof of the mouth makes the baby suck, coordinating sucking, breathing and swallowing."],
+          ["Newborn Reflexes", "Moro Reflex|Startle Reflex", "Sudden loud sound or loss of head support makes the baby extend arms and legs, then bring arms toward the middle of the body and cry."],
+          ["Newborn Reflexes", "Palmar Grasp", "Pressing a rod or finger against the palm makes the fingers close around the object; fades about 5-6 months."],
+          ["Newborn Reflexes", "Plantar Grasp", "Pressing a finger against the ball of the foot makes all toes curl under."],
+          ["Newborn Reflexes", "Tonic Neck Reflex|Fencing Posture", "When the head is turned to one side, the arm on that side extends while the opposite arm flexes."],
+          ["Newborn Reflexes", "Babinski Reflex", "Stroking the sole of the foot produces a reaction in the foot; fades about 12 months. First described by Joseph Babinski in 1896."],
+          ["Newborn Reflexes", "Stepping Reflex", "Baby supported upright on a flat surface makes rhythmic, walking-like steps; fades about 2-4 months."],
+          ["Newborn Reflexes", "Babkin Reflex", "Pressure on both palms while the baby lies back makes the baby open the mouth, close the eyes and turn the head to midline."],
+          ["Senses & States", "Quiet Alertness", "Newborn state in which the infant's body is relatively inactive; lasts about 2-3 hours daily."],
+          ["Senses & States", "Regular Sleep|NREM Sleep", "Sleep state with little to no body activity; about 8-9 hours daily."],
+          ["Senses & States", "Irregular Sleep|REM Sleep", "Sleep state in which the eyes are closed but rapid eye movement can be observed."],
+          ["Senses & States", "Colic", "Crying more than the normal spectrum; appears when the baby is about two weeks old."],
+          ["Senses & States", "Hyperopia", "Farsightedness, which is normally seen in infants."],
+          ["Senses & States", "Cutaneous Senses", "Four basic sensations in a newborn: pressure, hot, cold and pain."],
+          ["Motor Development", "Sits Alone and Crawls", "Motor skill achieved at an average age of 7 months (range 5 to 9 months)."],
+          ["Motor Development", "Stands Alone", "Motor skill with an average age of 11 months (range 9 to 16 months)."],
+          ["Motor Development", "Walks on Tiptoe", "Motor skill with an average age of 25 months (range 16 to 30 months)."],
+          ["Motor Development", "Pincer Grasp", "Fine motor milestone in ages 2-3 along with holding a pencil, building a block tower and turning pages singly."],
+          ["Emotional Development", "Social Smile", "Smiling in response to adult smiles and interaction, emerging at about 6-10 weeks."],
+          ["Emotional Development", "Laughter", "Emotional milestone that emerges at about 3-4 months, e.g., triggered by a tummy kiss or peek-a-boo."],
+          ["Emotional Development", "Stranger Anxiety", "Fear of unfamiliar adults that begins around 7 months."],
+          ["Emotional Development", "Separation Anxiety", "Distress when a caregiver leaves, particularly in an unfamiliar place; about 7-12 months."],
+          ["Emotional Development", "Emotional Development", "The process through which children develop the capacity to experience, express, and interpret emotions."],
+          ["Emotional Development", "Socialization of Emotion", "The process through which children learn cultural rules about when and how emotions are expressed."],
+          ["Emotional Development", "Self-Conscious Emotions", "Complex emotions requiring self-awareness and a sense of self, such as jealousy, empathy, embarrassment, shame and guilt."],
+          ["Emotional Development", "Self-Evaluative Emotions", "Complex emotions requiring self-recognition and awareness of rules or standards: shame, guilt and pride."],
+          ["Attachment & Temperament", "Attachment", "An enduring emotional bond marked by the tendency to seek and maintain closeness to a specific person, especially under stress."],
+          ["Attachment & Temperament", "Secure Attachment", "Pattern where the child uses the parent as a secure base and prefers the parent over a stranger."],
+          ["Attachment & Temperament", "Avoidant Attachment", "Pattern in which the child shows little or no distress during temporary separation."],
+          ["Attachment & Temperament", "Resistant Attachment|Ambivalent Attachment", "Pattern in which the child seeks closeness, is distressed during separation, and may show angry, resistant behavior."],
+          ["Attachment & Temperament", "Disorganized Attachment", "Pattern showing confused or contradictory behavior toward the caregiver."],
+          ["Attachment & Temperament", "Asocial Phase", "Schaffer and Emerson phase (birth to about 6 weeks) in which strangers, siblings and parents may all elicit crying or smiling."],
+          ["Attachment & Temperament", "Specific Attachment", "Schaffer and Emerson phase (7-9 months) in which the baby begins to protest when separated from a particular person."],
+          ["Attachment & Temperament", "Temperament", "Inborn predispositions and a relatively stable behavioral style that form the foundation of personality."],
+          ["Attachment & Temperament", "Personality", "Enduring patterns of responses and interaction with others."],
+          ["Attachment & Temperament", "Easy Child", "Thomas and Chess temperament type with a generally positive mood."],
+          ["Attachment & Temperament", "Difficult Child", "Thomas and Chess temperament type with more negative reactions."],
+          ["Attachment & Temperament", "Slow-to-Warm-Up Child", "Thomas and Chess temperament type with low activity level and low-intensity mood."],
+          ["Attachment & Temperament", "Extraversion", "Big Five trait: engages the world socially; people high in it are active, assertive, outgoing, talkative."],
+          ["Attachment & Temperament", "Agreeableness", "Big Five trait of warmth and compassion; affectionate, forgiving, generous."],
+          ["Attachment & Temperament", "Conscientiousness", "Big Five trait of impulse control; organized, reliable, efficient."],
+          ["Attachment & Temperament", "Neuroticism|Emotional Instability", "Big Five trait: experiences the world as distressing; anxious, tense, emotionally unstable."]
+        ]
+      },
+      {
+        n: "Understanding the Self", e: "🪞", c: [
+          ["Philosophical", "Socrates", "Philosopher who held that our true self is our soul, and said that ignorance is the beginning of wisdom and the unexamined life is not worth living."],
+          ["Philosophical", "Plato", "Philosopher who said the self is an immortal soul in a mortal, perishable body."],
+          ["Philosophical", "Tripartite Soul", "Plato's view that the soul has three parts: rational, spirited and appetitive."],
+          ["Philosophical", "Rational Soul", "Part of Plato's soul that seeks truth and uses logical reasoning (located in the head)."],
+          ["Philosophical", "Spirited Part", "Part of Plato's soul that causes people to experience strong emotions (located in the chest)."],
+          ["Philosophical", "Appetitive Part", "Part of Plato's soul that deals with bodily desires such as food, power and sex (located in the abdomen)."],
+          ["Philosophical", "Aristotle", "Philosopher who said the human person is a composite of body and soul, with reason as the supreme faculty."],
+          ["Philosophical", "Golden Mean", "Aristotle's teaching of moderation: avoiding extremes of too much and too little."],
+          ["Philosophical", "St. Augustine", "Medieval philosopher who said the self is a body and a soul that constitute one person, with happiness found in God alone."],
+          ["Philosophical", "St. Thomas Aquinas", "Medieval philosopher who held that reason and divine revelation both come from God, who is truth itself."],
+          ["Philosophical", "Rene Descartes|Descartes", "Modern philosopher known for 'I think, therefore I am' and body-mind dualism."],
+          ["Philosophical", "Body-Mind Dualism", "Descartes' view that the self consists of an immaterial mind and a material body."],
+          ["Philosophical", "John Locke|Locke", "Philosopher who described the human mind as a tabula rasa."],
+          ["Philosophical", "Tabula Rasa", "Latin for blank slate; the mind is shaped by experiences."],
+          ["Philosophical", "Immanuel Kant|Kant", "Philosopher who said the self has an inner and outer self in constant struggle, and proposed the categorical imperative."],
+          ["Philosophical", "Maurice Merleau-Ponty|Merleau-Ponty", "Contemporary philosopher who said the self is an inextricable union between mind and body."],
+          ["Philosophical", "Gilbert Ryle|Ryle", "Philosopher who said the workings of the mind are not distinct from the actions of the body."],
+          ["Philosophical", "Knowing How", "Ryle's term for technical ability."],
+          ["Philosophical", "Knowing That", "Ryle's term for facts and propositions."],
+          ["Philosophical", "Paul Churchland|Churchland", "Philosopher who held that the physical brain, not the mind, gives us our sense of self."],
+          ["Philosophical", "Materialism", "The belief that nothing except matter exists."],
+          ["Sociological", "Socialization", "The process of internalizing the norms of society that influence one's beliefs, actions and behavior."],
+          ["Sociological", "George Herbert Mead|Mead", "Sociologist who said the self develops from social experiences and activities, with the 'I' and the 'Me'."],
+          ["Sociological", "Me", "In Mead's theory, the socialized or cultured aspect of the self."],
+          ["Sociological", "I", "In Mead's theory, the natural, existential, individual aspect of the self."],
+          ["Sociological", "Charles Cooley|Cooley", "Sociologist who developed the Looking-Glass Self Theory."],
+          ["Sociological", "Looking-Glass Self", "Theory that we learn to view ourselves as we think others view us."],
+          ["Anthropological", "Naomi Quinn|Quinn", "Anthropologist who defined the self as the totality of what an organism is physically, biologically, psychologically, socially and culturally."],
+          ["Anthropological", "Holistic Approach", "Anthropology's way of studying the self through the interrelationships of its different dimensions."],
+          ["Anthropological", "Stratigraphic Approach", "Pitfall of stacking independent models one after another without interrelating them."],
+          ["Anthropological", "Reductionism", "Pitfall of reducing all observations to a single level of analysis, e.g., defining life only by chemical reactions."],
+          ["Anthropological", "Egocentric Self", "Model of self that focuses on the individual."],
+          ["Anthropological", "Sociocentric Self", "Model of self that focuses on one's social group."],
+          ["Psychological", "William James", "Psychologist who divided the self into the 'I' (self-as-subject) and the 'Me' (self-as-object)."],
+          ["Psychological", "Social Self", "In James' theory, who a person is in a social situation; a person has as many as the social situations they take part in."],
+          ["Psychological", "Spiritual Self", "A person's subjective and most intimate self, including personality, core values and conscience."],
+          ["Psychological", "Material Self", "James' dimension of the self whose core is the body, plus clothes, family, home and possessions."],
+          ["East & West", "Collectivism", "Strong in Oriental thought: prioritizes the group over the individual."],
+          ["East & West", "Individualism", "Strong in Western thought: emphasizes the individual and independence."],
+          ["Physical & Sexual Self", "Wolffian System", "Embryonic ducts with the potential to develop into male internal reproductive ducts."],
+          ["Physical & Sexual Self", "Mullerian System", "Embryonic ducts that can form fallopian tubes, uterus and the upper vagina."],
+          ["Physical & Sexual Self", "Androgen", "Hormones responsible for masculinization; higher levels than estrogen lead to masculine traits."],
+          ["Physical & Sexual Self", "Estrogen", "Hormones responsible for feminization; more abundant than androgen in females."],
+          ["Physical & Sexual Self", "Secondary Sex Characteristics", "Physical changes during puberty that distinguish sexual maturity in men and women."],
+          ["Physical & Sexual Self", "Androgen Insensitivity Syndrome|AIS", "XY individuals develop a female appearance because androgen receptors are unresponsive."],
+          ["Physical & Sexual Self", "Androgenital Syndrome", "Condition due to congenital adrenal hyperplasia with increased androgen levels; females may have ambiguous genitalia."],
+          ["Physical & Sexual Self", "5-Alpha-Reductase Deficiency", "Enzyme deficiency that prevents conversion of testosterone into DHT; affected individuals are often raised as girls but develop male characteristics at puberty."],
+          ["Physical & Sexual Self", "Sex", "Biological and physiological characteristics that define men and women."],
+          ["Physical & Sexual Self", "Gender", "Attitudes, feelings and behaviors that a culture associates with a person's biological sex."],
+          ["Physical & Sexual Self", "Gender Identity", "An internal awareness of where one belongs in the feminine and masculine categories."],
+          ["Physical & Sexual Self", "Gender Expression", "The manner by which people express themselves and behave regarding gender."],
+          ["Physical & Sexual Self", "Sexual Orientation", "The direction of one's sexual and romantic interests."],
+          ["Physical & Sexual Self", "Cisgender", "A person who identifies with the sex that was assigned at birth."],
+          ["Physical & Sexual Self", "Genderqueer", "Gender identity not accurately described by the male-female binary."],
+          ["Physical & Sexual Self", "Intersex", "Describes medical conditions in which reproductive anatomy or genitals do not fit binary definitions of male or female."],
+          ["Physical & Sexual Self", "Transgender Man", "A man whose sex is female but who lives and identifies as male (FtM)."],
+          ["Physical & Sexual Self", "Transgender Woman", "A woman whose sex is male but who lives and identifies as female (MtF)."],
+          ["Physical & Sexual Self", "Asexual", "Absence of physical or sexual attraction to another human being."],
+          ["Physical & Sexual Self", "Maternal Immune Hypothesis", "Explanation for the older-brothers effect: mothers become progressively immune to masculinizing hormones as they bear male fetuses."],
+          ["Material & Spiritual Self", "Body Self", "Subclass of the material self referring to our body and all its parts."],
+          ["Material & Spiritual Self", "Extra-Corporeal Self", "Extended self beyond the body: the people, places and things we regard as ours."],
+          ["Material & Spiritual Self", "Roland Barthes", "French critical theorist who first observed the relationship people have with objects."],
+          ["Material & Spiritual Self", "Signifier", "Element of a sign referring to its physical form."],
+          ["Material & Spiritual Self", "Signified", "Element of a sign referring to one's mental concept about the object and its effect on him."],
+          ["Material & Spiritual Self", "Spirituality", "Individual search for the purpose and meaning of life."],
+          ["Material & Spiritual Self", "Religiosity", "Adherence to a belief system and practices associated with a tradition; communal in nature."],
+          ["Political Self", "Political Self", "Dimension of the self that helps individuals understand and function effectively in society."],
+          ["Political Self", "Self-Categorization", "Dimension of national identity: identification as a member of a group, a sense of psychological belongingness."],
+          ["Political Self", "Affect", "Dimension of national identity: psychological attachment to a particular group."],
+          ["Political Self", "Ethnocentrism", "Belief that one's own group is superior to other groups."],
+          ["Political Self", "Blind Patriotism|Chauvinism", "Extreme belief that one's country is superior."],
+          ["Political Self", "Normative Contents", "A set of ideas about what makes a nation distinctive: members, core values, goals, territory, relations to other nations."],
+          ["Political Self", "Virgilio Enriquez", "Father of Philippine Psychology who re-examined Filipino values."],
+          ["Political Self", "Kapwa", "Core value of the Filipino value structure meaning shared identity; other values emanate from it."],
+          ["Digital Self", "Digital Self", "Aspect of the self that we present online; deliberately constructed."],
+          ["Digital Self", "Selective Self-Representation", "Carefully deciding which aspects of information about oneself to share online and when."],
+          ["Digital Self", "Digital Footprint", "Collective ongoing records of us online; traces of our self-representations."],
+          ["Digital Self", "Internet Trolls", "People who provoke quarrels or upset others online and often hide their real identity."],
+          ["Self-Management", "Metacognition", "Thinking about thinking; being aware of one's own thinking and learning process."],
+          ["Self-Management", "Self-Efficacy", "Albert Bandura's concept: belief in one's ability or capacity."],
+          ["Self-Management", "Growth Mindset", "Carol Dweck's mindset that embraces challenges and sees effort as a way to mastery."],
+          ["Self-Management", "Fixed Mindset", "Mindset that avoids challenges, gives up easily and ignores the feedback of others."],
+          ["Self-Management", "Internalization", "Third step of self-regulation: doing something because one values it."],
+          ["Self-Management", "Sympathetic Nervous System", "Part of the autonomic nervous system that stimulates the fight-or-flight response."],
+          ["Self-Management", "Parasympathetic Nervous System", "Part of the autonomic nervous system that returns the body to a calm state."],
+          ["Self-Management", "Chronic Stress", "Type of stress that is not strong but stays for long periods and is linked to many ailments."],
+          ["Self-Management", "Self-Compassion", "Being kind and understanding toward ourselves."]
+        ]
+      },
+      {
+        n: "Early Math, Literature & Literacy", e: "📚", c: [
+          ["Early Math", "Number Sense", "The concept of number or understanding number."],
+          ["Early Math", "Subitizing", "The ability to see 'how many' instantly."],
+          ["Early Math", "Perceptual Subitizing", "Stating how many items are in a group without counting; young children usually do this up to four items."],
+          ["Early Math", "Conceptual Subitizing", "Seeing number patterns within a group, such as the larger dot patterns on dominoes."],
+          ["Early Math", "Rote Counting", "Reciting the names of the numerals in order from memory."],
+          ["Early Math", "Rational Counting", "Matching each numeral name in order to an object in a group."],
+          ["Early Math", "Cardinality Rule", "The last number name used is the number of objects in the group."],
+          ["Early Math", "Concrete-Pictorial-Abstract|CPA", "Singapore Math approach: manipulate objects, then draw or interpret pictures such as bar models, then work with symbols."],
+          ["Early Math", "Spiral Reinforcement", "Core concepts are revisited and extended each year to ensure long-term retention."],
+          ["Early Math", "Kumon Method", "Math method developed in 1954 by Toru Kumon using small-step self-study worksheets."],
+          ["Early Math", "Montessori Mathematics", "Curriculum emphasizing sensitive periods (ages 2-6) and hands-on materials such as sandpaper numerals and bead bars."],
+          ["Children's Literature", "Alphabet Books", "Books that teach letter recognition, letter sounds and vocabulary, e.g., Chicka Chicka Boom Boom."],
+          ["Children's Literature", "Big Books", "Oversized picture books used for group reading so all children can see the pictures."],
+          ["Children's Literature", "Board Books|Tactile Books", "Thick cardboard-page books ideal for infants and toddlers, e.g., Pat the Bunny."],
+          ["Children's Literature", "Concept Books", "Books introducing basic ideas such as color, shape, size, opposites and time."],
+          ["Children's Literature", "Counting Books", "Books presenting numbers numerically and in words with illustrations that represent quantity."],
+          ["Children's Literature", "Easy-to-Read Books", "Low-vocabulary, well-illustrated stories for children learning to decode, e.g., Bob Books."],
+          ["Children's Literature", "Picture Books", "Fully illustrated books (usually 32 pages) where text and images work together to tell a story."],
+          ["Children's Literature", "Toy Books|Moveable Books", "Interactive books with pop-ups, lift-the-flaps or sound effects."],
+          ["Children's Literature", "Picture Dictionary", "Books presenting words by theme with corresponding pictures, e.g., Richard Scarry's Best Word Book Ever."],
+          ["Literary Types", "Traditional Literature", "Literature with no known author, handed down orally from one generation to the next."],
+          ["Literary Types", "Folktale", "Story handed down orally that grows out of people's lives and imaginations, e.g., Ibong Adarna."],
+          ["Literary Types", "Fairy Tale", "Magic tale with enchantment, fairies, elves or witches, usually ending 'happily ever after'."],
+          ["Literary Types", "Myth", "Creation story explaining origins of the world and natural phenomena, often involving gods and goddesses."],
+          ["Literary Types", "Epic", "Long narrative cycle about a single hero, e.g., Biag ni Lam-ang and the Odyssey."],
+          ["Literary Types", "Fable", "Simple animal tale teaching a moral lesson, traditionally attributed to Aesop."],
+          ["Literary Types", "Parable", "Religious narrative recounting milestones or doctrines drawn from sacred scriptures, e.g., The Prodigal Son."],
+          ["Literary Types", "Riddle", "A statement or question having a double or veiled meaning."],
+          ["Literary Types", "Nursery Rhyme", "The simplest form of poetry for children, e.g., Jack and Jill."],
+          ["Literary Types", "Haiku", "A lyric, unrhymed Japanese poem of seventeen syllables (5-7-5), traditionally about nature."],
+          ["Literary Types", "Narrative Poem", "Poem that tells a story in verse; ballads are the most accessible for children."],
+          ["Literary Types", "Fiction", "A deliberately fabricated account; a literary work based on imagination rather than fact."],
+          ["Literary Types", "Historical Fiction", "Fiction set in the past with fictional characters, e.g., Number the Stars."],
+          ["Literary Types", "Realistic Fiction", "Stories resembling real life whose fictional characters react like real people, e.g., Bridge to Terabithia."],
+          ["Literary Types", "Biography", "Nonfiction account of all the events in a person's life."],
+          ["Literary Types", "Autobiography", "A biography that comes through the person's own pen."],
+          ["Literary History", "Aldhelm", "First man who wrote lesson books for children, called De Septenario (Anglo-Saxon period)."],
+          ["Literary History", "Johann Gutenberg|Gutenberg", "Invented the printing press in the 15th century."],
+          ["Literary History", "William Caxton|Caxton", "Published the Boke of Curtayse and also produced Aesop's Fables, Robin Hood and King Arthur."],
+          ["Literary History", "Hornbook", "16th-century wooden paddle with lessons covered by a transparent piece of horn."],
+          ["Literary History", "Chapbooks", "Cheap books sold by itinerant peddlers; forerunners of comic books."],
+          ["Literary History", "Orbis Sensualium Pictus", "'The World in Pictures' by Comenius."],
+          ["Literary History", "John Newbery|Newbery", "Published Little Pretty Pocket Books; earned the title 'Father of Children's Literature'."],
+          ["Literary History", "Doctrina Cristiana", "First printed book in the Philippines, written in Spanish and containing prayers."],
+          ["Literary History", "Severino Reyes", "Author known as Lola Basyang."],
+          ["Literary History", "Ceres Alabado", "Called the 'godmother of Philippine children's literature'."],
+          ["Book Awards", "National Children's Book Awards|NCBA", "Leading Philippine award that selects up to 10 'Best Reads' with no ranking."],
+          ["Book Awards", "Palanca Awards", "The country's longest-running and most prestigious literary award."],
+          ["Book Awards", "Caldecott Medal", "Given yearly to the illustrator of the most distinguished American picture book for children."],
+          ["Book Awards", "Newbery Medal", "Awarded annually to the author of the best American children's book of the previous year."],
+          ["Book Awards", "Hans Christian Andersen Award", "Highest international distinction for children's literature, given biennially by IBBY."],
+          ["Book Awards", "Kate Greenaway Medal", "British award given by CILIP for outstanding illustration in children's books."],
+          ["Book Awards", "Bologna Ragazzi Award", "International award at the Bologna Children's Book Fair focusing on innovation in writing and illustration."],
+          ["Literacy Development", "Emergent Literacy", "The early foundations of reading and writing that children build before formal instruction."],
+          ["Literacy Development", "Print Awareness", "Understanding that printed symbols (letters, words, pictures) convey meaning."],
+          ["Literacy Development", "Phonological Awareness", "Hearing and manipulating the sounds in words, e.g., rhymes and syllables."],
+          ["Literacy Development", "Holophrases", "Single words by about 12 months that carry the meaning of a whole sentence."],
+          ["Literacy Development", "Overrestriction", "Toddlers use a general word for a specific person or object."],
+          ["Literacy Development", "Telegraphic Sentences", "Sentences that express meaning in as few words as possible."],
+          ["Literacy Development", "Four-Pronged Approach", "Holistic, literature-based teaching of reading developed by Basilisa Manhit of UP-Diliman."],
+          ["Literacy Development", "Marungko Approach", "Step-by-step reading method that begins with letter sounds (m, s, a, i, o...) instead of A-to-Z."],
+          ["Literacy Development", "Whole Language Approach", "Reading and writing are learned by engaging with whole texts in context, 'whole to part'."],
+          ["Literacy Development", "DISTAR Approach", "Structured, scripted Direct Instruction program designed to rapidly teach basic reading skills to struggling children."],
+          ["Elements of Fiction", "Plot", "The sequence of events that pulls readers through a story."],
+          ["Elements of Fiction", "Setting", "The time and place of the story."],
+          ["Elements of Fiction", "Conflict", "The central struggle driving the plot; may be external or internal."],
+          ["Elements of Fiction", "Symbol", "A tangible object that represents a deeper idea or theme."],
+          ["Elements of Fiction", "Point of View", "The narrator's lens on the story."],
+          ["Elements of Fiction", "Theme", "The underlying message or universal truth the author wants readers to remember."],
+          ["Elements of Fiction", "Appreciative Listening", "Listening for enjoyment, such as to music, without analyzing."],
+          ["Elements of Fiction", "Empathic Listening", "Listening to support and understand another's feelings."],
+          ["Elements of Fiction", "Discerning Listening", "Listening to gather key 'nuggets' of information for later use, e.g., note-taking."],
+          ["Elements of Fiction", "Comprehensive Listening", "Listening to understand and organize information for deep comprehension."],
+          ["Elements of Fiction", "Evaluative Listening", "Listening to judge or decide based on the information's accuracy and significance."]
+        ]
+      },
+      {
+        n: "Science, Technology & Society", e: "🔬", c: [
+          ["Life Science", "Biology", "From the Greek 'bios' and 'logos'; the study of life."],
+          ["Life Science", "Cytology", "The study of cells."],
+          ["Life Science", "Prokaryotic Cells", "Cells without a nucleus, found in bacteria and archaebacteria."],
+          ["Life Science", "Eukaryotic Cells", "Cells with a true nucleus, found in protists, fungi, plants and animals."],
+          ["Life Science", "Robert Hooke", "Discovered the cell from cork and coined the term 'cell' (cellulae), meaning small room."],
+          ["Life Science", "Robert Brown", "Discovered the cell's nucleus."],
+          ["Life Science", "Capsid", "Protein shell that protects the virus's DNA or RNA."],
+          ["Life Science", "Taxonomy", "Classification and naming of organisms."],
+          ["Life Science", "Carolus Linnaeus|Linnaeus", "Father of modern taxonomy who proposed binomial nomenclature."],
+          ["Life Science", "Cnidaria", "Animal phylum with stinging cells (nematocyst), e.g., jellyfish and coral."],
+          ["Life Science", "Arthropoda", "Animal phylum with jointed legs and segmented bodies; molts (ecdysis)."],
+          ["Life Science", "Nematoda", "Roundworms; unsegmented, e.g., pinworm and Ascaris."],
+          ["Life Science", "Platyhelminthes", "Flatworms with soft unsegmented tissues, e.g., flukes and tapeworms."],
+          ["Life Science", "Annelida", "Segmented worms such as leeches and earthworms."],
+          ["Life Science", "Mollusca", "Soft-bodied animals usually with shells: squids, clams, snails, octopi."],
+          ["Life Science", "Echinodermata", "Spiny-bodied animals such as sea stars and sea urchins."],
+          ["Life Science", "Xylem", "Vascular tissue that conducts most of the water and minerals."],
+          ["Life Science", "Phloem", "Vascular tissue that distributes sugars and other organic products."],
+          ["Life Science", "Angiosperms", "Flowering plants; the most abundant plants, bearing fruit that protects the seed."],
+          ["Life Science", "Gymnosperms", "Cone-bearing plants with 'naked seeds' not enclosed by fruit."],
+          ["Life Science", "Pollination", "Transfer of pollen grains from the anther to the stigma of a flower."],
+          ["Life Science", "Stamen", "Male part of a flower: anther, filament and pollen grains."],
+          ["Life Science", "Carpel|Pistil", "Female part of a flower: stigma, style and ovary."],
+          ["Life Science", "Runners|Stolon", "Horizontal stems from which new roots and shoots develop; e.g., strawberry."],
+          ["Life Science", "Tubers", "Underground stems storing food, with 'eyes' as nodes; e.g., potato."],
+          ["Life Science", "Rhizomes", "Horizontal underground stems that grow from plant to plant, e.g., ginger."],
+          ["Life Science", "Budding", "Asexual reproduction where the parent grows an outgrowth called a bud, e.g., hydra and yeast."],
+          ["Life Science", "Fragmentation", "Separated pieces of the parent can develop into an individual, e.g., sea star."],
+          ["Life Science", "Binary Fission", "Asexual reproduction in bacteria."],
+          ["Human Systems", "Small Intestine", "Final place of digestion; has finger-like villi."],
+          ["Human Systems", "Liver", "Largest internal organ; creates bile for emulsification of fats."],
+          ["Human Systems", "Gall Bladder", "Organ that stores bile."],
+          ["Human Systems", "Pancreas", "Secretes enzymes for digestion and releases insulin."],
+          ["Human Systems", "Fibrinogen", "Plasma protein responsible for blood clotting."],
+          ["Human Systems", "Epiglottis", "Prevents the entrance of food to the trachea."],
+          ["Human Systems", "Cerebrum", "Largest brain part; voluntary activities, intelligence, learning and judgement."],
+          ["Human Systems", "Cerebellum", "Brain part for balance, coordination and involuntary activities."],
+          ["Human Systems", "Brain Stem", "Connects brain and spinal cord; controls breathing, heart rate, blood pressure and swallowing."],
+          ["Human Systems", "Smooth Muscle", "Involuntary muscle found in the stomach and intestines."],
+          ["Human Systems", "Cardiac Muscle", "Involuntary muscle found only in the heart."],
+          ["Human Systems", "Osmosis", "The movement of water across the cell membrane."],
+          ["Human Systems", "Hypotonic Solution", "Water comes inside the cell, which swells, bursts and lyses."],
+          ["Human Systems", "Hypertonic Solution", "Water goes outside the cell, which shrinks."],
+          ["Human Systems", "Integumentary System", "Body covering of nail, skin and hair; skin is the largest organ."],
+          ["Ecology & Genetics", "Producers|Autotrophs", "Organisms that can make their own food, e.g., plants."],
+          ["Ecology & Genetics", "Decomposers", "Organisms such as bacteria and fungi that break down dead organisms."],
+          ["Ecology & Genetics", "Mutualism", "Symbiosis in which both organisms benefit (+,+)."],
+          ["Ecology & Genetics", "Parasitism", "Symbiosis in which one benefits and the other is harmed (+,-)."],
+          ["Ecology & Genetics", "Commensalism", "Symbiosis in which one benefits and the other is neither harmed nor benefited."],
+          ["Ecology & Genetics", "Gregor Mendel|Mendel", "Father of genetics."],
+          ["Ecology & Genetics", "Phenotype", "The physical appearance of an organism."],
+          ["Ecology & Genetics", "Genotype", "The genes of a specific character, e.g., Gg, HH."],
+          ["Ecology & Genetics", "Homologous Structures", "Organs with similar structure but different functions, e.g., human arm and bat wing."],
+          ["Ecology & Genetics", "Analogous Structures", "Organs with similar functions but different structures, e.g., butterfly and bat wings."],
+          ["Ecology & Genetics", "Bioremediation", "Use of biotechnology to solve environmental problems, e.g., oil-eating bacteria."],
+          ["Astronomy & Earth", "Mercury", "Nearest planet to the sun and the fastest revolving planet."],
+          ["Astronomy & Earth", "Venus", "The brightest and hottest planet; Earth's closest neighboring planet."],
+          ["Astronomy & Earth", "Jupiter", "The largest planet, with four Galilean moons: Io, Europa, Ganymede and Callisto."],
+          ["Astronomy & Earth", "Tidal Lock", "The moon's rotation matches its revolution, so the same side always faces Earth."],
+          ["Astronomy & Earth", "Lunar Eclipse", "Earth's shadow falls on the Moon (S-E-M)."],
+          ["Astronomy & Earth", "Solar Eclipse", "The Moon's shadow falls on the Earth (S-M-E)."],
+          ["Astronomy & Earth", "Perigee", "When the moon is closest to Earth."],
+          ["Astronomy & Earth", "Meteorite", "A meteoroid that hits the land."],
+          ["Astronomy & Earth", "Sirius", "The brightest star."],
+          ["Astronomy & Earth", "Proxima Centauri", "The nearest star."],
+          ["Astronomy & Earth", "Alfred Wegener", "Proposed the continental drift theory and Pangaea."],
+          ["Astronomy & Earth", "Epicenter", "The place on the surface above the focus of an earthquake."],
+          ["Astronomy & Earth", "Richter Scale", "Measures magnitude, the energy released by an earthquake (by Charles Richter)."],
+          ["Astronomy & Earth", "Mercalli Intensity Scale", "Measures the damage produced and people's reaction to an earthquake."],
+          ["Astronomy & Earth", "Igneous Rock", "Rock formed from hardened magma or lava."],
+          ["Astronomy & Earth", "Metamorphic Rock", "Rock formed when rocks are subjected to heat and pressure."],
+          ["Astronomy & Earth", "Anthracite", "Coal rank with the highest heat value."],
+          ["Astronomy & Earth", "Stratosphere", "Atmospheric layer where the ozone layer is found."],
+          ["Astronomy & Earth", "Mesosphere", "Coldest layer of the atmosphere, where meteors burn up."],
+          ["Astronomy & Earth", "Thermosphere", "Hottest layer of the atmosphere, where auroras are observed."],
+          ["Astronomy & Earth", "Amihan", "Philippine northeast monsoon (cold and dry), September to June."],
+          ["Astronomy & Earth", "Habagat", "Philippine southwest monsoon (warm and humid)."],
+          ["Astronomy & Earth", "Eutrophication", "Algal bloom due to high nutrients in water that eventually reduces oxygen."],
+          ["Chemistry & Physics", "Matter", "Anything that occupies space and has mass."],
+          ["Chemistry & Physics", "Element", "Pure substance made of only one type of atom that cannot be broken down chemically."],
+          ["Chemistry & Physics", "Compound", "Substance formed by chemical combination of two or more types of atoms, e.g., water."],
+          ["Chemistry & Physics", "Covalent Bond", "Bonding of two or more non-metals."],
+          ["Chemistry & Physics", "Ionic Bond", "Bonding between metals and non-metals, e.g., NaCl."],
+          ["Chemistry & Physics", "Colloid", "Mixture with particles that do not settle, e.g., milk, cloud and fog."],
+          ["Chemistry & Physics", "Suspension", "Mixture with larger particles that eventually settle out, e.g., orange juice."],
+          ["Chemistry & Physics", "Plasma", "A very hot, superheated gas of nuclei and electrons."],
+          ["Chemistry & Physics", "Bose-Einstein Condensate|BEC", "State of matter at super cold, absolute zero temperature."],
+          ["Chemistry & Physics", "Sublimation", "Change of state from solid to gas."],
+          ["Chemistry & Physics", "Deposition", "Change of state from gas to solid."],
+          ["Chemistry & Physics", "Synthesis Reaction", "Reaction between simple substances to form a single product (A + B -> AB)."],
+          ["Chemistry & Physics", "Exothermic Reaction", "Reaction that releases energy."],
+          ["Chemistry & Physics", "Endothermic Reaction", "Reaction that needs energy."],
+          ["Chemistry & Physics", "Law of Inertia", "Newton's first law."],
+          ["Chemistry & Physics", "Law of Interaction", "Newton's third law: every action has an equal and opposite reaction."],
+          ["Chemistry & Physics", "Conduction", "Heat transfer through direct contact."],
+          ["Chemistry & Physics", "Convection", "Heat transfer through air and water currents."],
+          ["Chemistry & Physics", "Dispersion", "Separation of white light by a prism into bands of colors."],
+          ["Cell & STS", "Mitochondria", "Powerhouse of the cell; converts food molecules to ATP through cellular respiration."],
+          ["Cell & STS", "Lysosomes", "Membranous sacs of hydrolytic enzymes; the 'suicidal bag' or garbage collector of the cell."],
+          ["Cell & STS", "Golgi Apparatus", "Shipping and receiving center that manufactures, processes and packages macromolecules."],
+          ["Cell & STS", "Chloroplasts", "Organelles with chlorophyll that are the sites of photosynthesis."],
+          ["Cell & STS", "Peptidoglycan", "Material of the bacterial cell wall."],
+          ["Cell & STS", "Chitin", "Material of the fungal cell wall."],
+          ["Cell & STS", "Livor Mortis", "Postmortem change in which blood settles because of gravity."],
+          ["Cell & STS", "Rigor Mortis", "Postmortem change in which muscles become rigid."],
+          ["Cell & STS", "Claude Shannon", "Father of the Information Age."],
+          ["Cell & STS", "Nanoscience", "Scientific study of materials of nanometer size, one billionth of a meter."],
+          ["Cell & STS", "R.A. 8749|Philippine Clean Air Act", "1999 law to protect and preserve the environment and ensure sustainable development of natural resources."],
+          ["Cell & STS", "R.A. 9513|Renewable Energy Act of 2008", "Law to accelerate development of the country's renewable energy resources through incentives."],
+          ["Cell & STS", "R.A. 10175|Cybercrime Prevention Act of 2012", "Philippine law passed in September 2012 on cybercrime."],
+          ["Cell & STS", "R.A. 10844", "Law creating the Department of Information and Communications Technology (DICT), signed May 23, 2016."],
+          ["Cell & STS", "PAGASA", "Agency established by Presidential Decree No. 49 in 1972."],
+          ["Cell & STS", "Environmentalism", "Ideology on the human responsibility to respect, protect and preserve the natural world."]
+        ]
+      },
+      {
+        n: "Curriculum & Pedagogy in Inclusive Education", e: "🧩", c: [
+          ["Basics", "Inclusive Education", "Education that includes everyone, including students with special educational needs, learning together in mainstream settings."],
+          ["Basics", "Curriculum Adaptation", "An ongoing dynamic process that modifies the prescribed program of studies to meet the learning requirements of students with special needs."],
+          ["Basics", "Curriculum", "All about WHAT we teach."],
+          ["Basics", "Pedagogy", "All about HOW we teach."],
+          ["Basics", "Inclusive Pedagogy", "Student-centered approach that makes learning as accessible and welcoming to all students as possible."],
+          ["Types of Curriculum", "Recommended Curriculum", "Curriculum proposed by scholars and professional organizations such as DepEd, CHED, DOST or TESDA."],
+          ["Types of Curriculum", "Written Curriculum", "Curriculum found in state and local documents, e.g., the K to 12 curriculum and lesson plans."],
+          ["Types of Curriculum", "Taught Curriculum", "What teachers actually deliver or implement in the classroom."],
+          ["Types of Curriculum", "Supported Curriculum", "Resources that help implement the curriculum: textbooks, computers, lab equipment, playgrounds."],
+          ["Types of Curriculum", "Assessed Curriculum", "Evaluations done by teachers to determine the extent of teaching or student progress."],
+          ["Types of Curriculum", "Learned Curriculum", "The 'bottom-line' curriculum: learning outcomes actually achieved by students."],
+          ["Types of Curriculum", "Hidden Curriculum", "The unintended curriculum that is not deliberately planned but influences behavior and learning."],
+          ["Policies & Laws", "Regular Curriculum", "The curriculum prescribed for regular children."],
+          ["Policies & Laws", "Modified Curriculum", "Curriculum prescribed for regular children with adaptations to meet the needs of special children."],
+          ["Policies & Laws", "Special Curriculum", "Curriculum for children with special needs aimed at developing special adaptive skills to maximize potential."],
+          ["Policies & Laws", "Individualized Education Program|IEP", "Written plan outlining special accommodations and modifications for each special education student."],
+          ["Policies & Laws", "FAPE|Free Appropriate Public Education", "Special education and related services provided at public expense; it is about WHAT the child receives."],
+          ["Policies & Laws", "LRE|Least Restrictive Environment", "Educating students with disabilities with non-disabled peers to the maximum extent appropriate; it is about WHERE the child learns."],
+          ["Policies & Laws", "General Curriculum", "The same curriculum as that established for students without disabilities."],
+          ["Policies & Laws", "No Filipino Child Left Behind Act of 2010", "Philippine law based on Article 14, Section 1 of the Constitution ensuring every child has access to free, quality education."],
+          ["Policies & Laws", "No Child Left Behind Act|NCLB", "US law in effect 2002-2015 that aimed to close achievement gaps; replaced by ESSA."],
+          ["Policies & Laws", "Every Student Succeeds Act|ESSA", "Replaced NCLB in 2015, giving states more control in measuring and supporting student progress."],
+          ["Differentiated Instruction", "Differentiated Instruction", "Approach in which educators actively plan for students' differences so all can best learn."],
+          ["Differentiated Instruction", "Carol Ann Tomlinson", "Introduced four areas for differentiation: content, process, projects and learning environment."],
+          ["Differentiated Instruction", "Flexibility", "The 'heart' of differentiated instruction."],
+          ["Differentiated Instruction", "Reciprocal Learning", "Feature of differentiated instruction where students sometimes become the teacher."],
+          ["Differentiated Instruction", "Response to Intervention|RTI", "Process that spots learning problems early and gives struggling students extra support."],
+          ["Specialized & Child-Centered", "Specialized Curriculum", "A course of study embracing subject matter or teaching methodology not generally offered to students of the same age or grade."],
+          ["Specialized & Child-Centered", "Academic Remediation", "Specialized curriculum focus on developing academic skills."],
+          ["Specialized & Child-Centered", "Life Skills", "Adult-outcomes focus including cooking, budgeting, hygiene and commuting."],
+          ["Specialized & Child-Centered", "Apprenticeship", "Gives real-world experience, e.g., data encoding at a barangay hall."],
+          ["Specialized & Child-Centered", "Child-Centered Pedagogy", "Curriculum begins with the needs and interests of the child."],
+          ["Specialized & Child-Centered", "Project-Based Learning", "Innovation providing real-world experiences that require applying knowledge to solve problems."],
+          ["Specialized & Child-Centered", "STEAM Education", "Integrates Science, Technology, Engineering, Arts and Mathematics."],
+          ["Specialized & Child-Centered", "Gamification", "Using game elements such as points, badges and leaderboards to motivate learners."],
+          ["Flexible Learning", "Online Learning", "Uses digital technologies to deliver instruction, providing flexibility in time, place and pace."],
+          ["Flexible Learning", "Blended Learning", "Combines face-to-face instruction with online learning."],
+          ["Flexible Learning", "Synchronous Learning", "Real-time instruction and interaction between learners and teachers."],
+          ["Flexible Learning", "Asynchronous Learning", "Self-paced learning through pre-recorded videos, readings and discussion boards."],
+          ["Flexible Learning", "Mobile Learning", "Uses smartphones and tablets to deliver instruction."],
+          ["Flexible Learning", "Adaptive Learning", "Uses technology to provide personalized instruction based on learners' needs and progress."],
+          ["Flexible Learning", "Collaborative Learning", "Promotes social interaction and collaboration among learners."]
+        ]
+      },
+      {
+        n: "Foundations of Early Childhood Education", e: "🧸", c: [
+          ["Historical", "Athens", "Classical city-state that educated boys for life in the public sphere; girls' learning was informal at home."],
+          ["Historical", "Sparta", "Classical city-state with rigorous, state-organized training emphasizing obedience, survival and warfare."],
+          ["Historical", "Sir Thomas More", "Renaissance thinker who said children are gifts from God, advocating well-trained teachers from State and Church."],
+          ["Historical", "Martin Luther", "Advocated reading the Bible as a foundation for education."],
+          ["Historical", "John Amos Comenius|Comenius", "Said learning should be enjoyable; authored Orbis Sensualium Pictus (1658)."],
+          ["Historical", "John Locke", "Introduced the tabula rasa; all knowledge comes from experience."],
+          ["Historical", "Jean Jacques Rousseau|Rousseau", "Argued that children are innately good and society corrupts them."],
+          ["Historical", "Johann Heinrich Pestalozzi|Pestalozzi", "'Foster Father of Early Childhood Education' who emphasized object teaching."],
+          ["Historical", "Friedrich Froebel|Froebel", "Founded the Kindergarten ('children's garden'); play is the highest expression of child development."],
+          ["Historical", "Maria Montessori|Montessori", "Advocated freedom within a prepared environment; founded Casa dei Bambini."],
+          ["Historical", "Casa dei Bambini", "'The Children's House', Montessori's first school."],
+          ["Philippine ECE", "Baybayin", "Precolonial writing system used by ancestors in the Philippines."],
+          ["Philippine ECE", "Educational Decree of 1863", "Required at least one school for boys and one for girls in every town."],
+          ["Philippine ECE", "Act No. 74", "1901 law that established a centralized public school system."],
+          ["Philippine ECE", "Thomasites", "Americans sent to teach in the Philippines."],
+          ["Philippine ECE", "Harris Memorial School", "Opened the first kindergarten in the Philippines in 1924."],
+          ["Philippine ECE", "Miguela Solis", "Led development of public preschools and established the Children's Village in 1946."],
+          ["Philippine ECE", "ECCD Council", "Created by EO 778 in 2009; oversees early childhood care and development."],
+          ["Philippine ECE", "R.A. 10410|Early Years Act of 2013", "Law giving the ECCD Council authority over services for children aged 0-4."],
+          ["Philippine ECE", "R.A. 10157|Kindergarten Education Act", "Law making one year of preparatory education mandatory for children at least five and prerequisite to Grade 1."],
+          ["Philippine ECE", "R.A. 8980|ECCD Act", "Law ensuring Filipino children receive care and development during the most crucial stage of growth."],
+          ["Theories", "Arnold Gesell|Gesell", "Proposed the maturational-developmental theory; readiness is important."],
+          ["Theories", "Carl Rogers", "Humanistic theorist who introduced self-concept and experiential learning."],
+          ["Theories", "Sensorimotor Stage", "Piaget's stage from birth to 2 years, learning through senses and actions."],
+          ["Theories", "Preoperational Stage", "Piaget's stage (2 to 7 years) using symbols and language but struggling with logic."],
+          ["Theories", "Concrete Operational Stage", "Piaget's stage (7 to 11 years) where thinking becomes more logical."],
+          ["Theories", "Formal Operational Stage", "Piaget's stage (11+ years) of abstract thinking and hypothetical problem-solving."],
+          ["Theories", "Carol Gilligan", "Challenged Kohlberg's theory with the Ethics of Care."],
+          ["Theories", "Zone of Proximal Development|ZPD", "Vygotsky's range of tasks a learner cannot yet do alone but can do with guidance."],
+          ["Theories", "Constructivism", "Children actively build knowledge by interpreting, connecting and mentally engaging with experiences."],
+          ["Legal", "UNCRC", "Most widely-ratified international human rights treaty, with 54 articles, signed by 196 countries."],
+          ["Legal", "Article 12", "UNCRC article on respect for the views of the child."],
+          ["Legal", "Article 31", "UNCRC article on leisure, play and culture."],
+          ["Curriculum Models", "Universal Design for Learning|UDL", "Framework giving equal learning opportunities to all learners with flexible goals, materials, methods and assessments."],
+          ["Curriculum Models", "HighScope", "Model known for the plan-do-review sequence and interest areas."],
+          ["Curriculum Models", "Reggio Emilia", "Approach by Loris Malaguzzi where the environment is the 'third teacher' and an atelierista is on staff."],
+          ["Curriculum Models", "Head Start", "Model founded by Jule Sugarman and Bernice Fleiss for low-income children from birth to five."],
+          ["Curriculum Models", "Bank Street Approach", "Founded by Lucy Sprague; also called the Developmental-Interactionist Approach."],
+          ["Curriculum Models", "Creative Curriculum", "Model by Diane Trister Dodge organized around 11 interest areas."],
+          ["Curriculum Models", "Waldorf", "Model founded by Rudolf Steiner, rooted in Anthroposophy."],
+          ["Curriculum Models", "Epstein's Six Types of Involvement", "Framework: parenting, communicating, volunteering, learning at home, decision making and collaborating with community."],
+          ["Curriculum Models", "Developmentally Appropriate Practice", "Practices guided by principles such as play being a main way children learn and development proceeding at varying rates."]
+        ]
+      },
+      {
+        n: "Foundations of Special & Inclusive Education", e: "🤝", c: [
+          ["International", "Universal Declaration of Human Rights", "1948 document whose Article 26 declares that everyone has the right to education."],
+          ["International", "UNCRPD Article 24", "Provision on inclusive education of the UN Convention on the Rights of Persons with Disabilities."],
+          ["International", "Salamanca Statement", "1994 UNESCO statement adopted by 92 countries declaring inclusive education the most effective way to educate all children."],
+          ["International", "World Declaration on Education for All", "Adopted in Jomtien, Thailand in 1990."],
+          ["International", "Incheon Declaration", "2015 global roadmap for achieving SDG 4."],
+          ["International", "SDG 4", "Sustainable Development Goal on inclusive and equitable quality education."],
+          ["US Laws", "Section 504 of the Rehabilitation Act of 1973", "Federal civil rights law prohibiting disability-based discrimination in programs receiving federal funds."],
+          ["US Laws", "504 Plan", "Legally binding document ensuring equal access with accommodations like extra time; no specialized instruction."],
+          ["US Laws", "Education for All Handicapped Children Act|EAHCA", "1975 Public Law 94-142 guaranteeing FAPE and education in the LRE."],
+          ["US Laws", "Individuals with Disabilities Education Act|IDEA", "1990 reauthorized version of EAHCA specifying 13 disability categories."],
+          ["US Laws", "Americans with Disabilities Act|ADA", "1990 civil rights law prohibiting discrimination in all areas of public life."],
+          ["US Laws", "ADAAA", "Law that restored the original intent of the ADA by broadly defining disability."],
+          ["US Laws", "Architectural Barriers Act", "1968 first federal law addressing accessibility for people with disabilities."],
+          ["US Laws", "Air Carrier Access Act", "1986 law prohibiting disability discrimination in air travel."],
+          ["Philippine Laws", "R.A. 5250", "1968 ten-year training program for teachers of special and exceptional children."],
+          ["Philippine Laws", "R.A. 7277|Magna Carta for Persons with Disability", "Philippine law promoting full participation and integration of PWDs into society."],
+          ["Philippine Laws", "R.A. 9442", "2007 amendment granting at least 20% discounts and prohibiting public ridicule and vilification."],
+          ["Philippine Laws", "R.A. 10524", "2013 amendment reserving at least 1% of government positions for PWDs."],
+          ["Philippine Laws", "R.A. 10754", "2016 amendment adding VAT exemption to the 20% discount."],
+          ["Philippine Laws", "R.A. 11650|Inclusive Education Act", "2022 law establishing Inclusive Learning Resource Centers and the IEP policy."],
+          ["Philippine Laws", "Inclusive Learning Resource Center|ILRC", "At least one must be established in every city and municipality under R.A. 11650."],
+          ["Philippine Laws", "R.A. 11106|Filipino Sign Language Act", "2018 law declaring FSL as the national sign language of the Filipino Deaf."],
+          ["Philippine Laws", "Batas Pambansa 344", "1983 Accessibility Law requiring ramps, handrails and barrier-free design."],
+          ["Philippine Laws", "Batas Pambansa 232", "1982 Education Act affirming the right of all citizens to quality, accessible education."],
+          ["CHED & DepEd", "CMO No. 23, s. 2000", "Quality Education for Learners with Special Needs in HEIs."],
+          ["CHED & DepEd", "CMO No. 77, s. 2017", "Standards for the Bachelor of Special Needs Education (BSNEd)."],
+          ["CHED & DepEd", "DepEd Order 72, s. 2009", "First National Framework for Inclusive Education."],
+          ["CHED & DepEd", "DepEd Order 77, s. 2010", "Hiring and deployment of SPED personnel."],
+          ["CHED & DepEd", "DepEd Order 40, s. 2012", "Child Protection Policy."],
+          ["CHED & DepEd", "DepEd Order 44, s. 2021", "Core SPED policy: programs and services for learners with disabilities."],
+          ["CHED & DepEd", "DepEd Order 23, s. 2022", "Child Find Policy implementing R.A. 11650."],
+          ["CHED & DepEd", "13", "Number of disability categories under IDEA."]
+        ]
+      },
+      {
+        n: "Health, Nutrition & Safety", e: "🍎", c: [
+          ["Wellness", "Wellness", "A positive state of health and well-being: healthy, happy and thriving."],
+          ["Wellness", "Nutrition", "Concerns nutrients eaten, digested and absorbed and how they contribute to growth and health."],
+          ["Wellness", "Safety", "Focuses on protecting children from harm such as unintentional injury and environmental toxins."],
+          ["Wellness", "Undernutrition", "Insufficient energy or nutrients, linked to poor growth and delayed development."],
+          ["Wellness", "Overnutrition", "Excess energy intake relative to needs; can contribute to overweight or obesity."],
+          ["Wellness", "Food Insecurity", "Uncertain or limited access to enough safe, nutritious food."],
+          ["Wellness", "Food Allergy", "An immune reaction to a food that may be serious and needs an individualized plan."],
+          ["Health Practices", "Daily Health Check", "An observation, not a medical diagnosis, noticing changes from a child's usual behavior."],
+          ["Health Practices", "Hand Hygiene", "Key infection-prevention action, especially before food handling and after toileting."],
+          ["Health Practices", "Active Supervision", "Combines positioning, scanning, listening, anticipating, counting and engaging."],
+          ["Health Practices", "Seizure Response", "Protect from hazards, time it, do not restrain or place anything in the mouth."],
+          ["Health Practices", "HACCP", "Hazard Analysis and Critical Control Point; a systematic approach to food-safety hazards."],
+          ["Health Practices", "Observation", "Process of noticing strengths, patterns and changes during ordinary routines."],
+          ["Health Practices", "Screening", "A brief process to identify possible need for further evaluation."],
+          ["Health Practices", "Diagnosis", "Identification of a condition by a qualified professional; teachers do not do this."],
+          ["Policies", "R.A. 11148|Kalusugan at Nutrisyon ng Mag-Nanay Act", "Law integrating health and nutrition services across the first 1,000 days."],
+          ["Policies", "R.A. 10028|Expanded Breastfeeding Promotion Act", "Law protecting breastfeeding and lactation arrangements."],
+          ["Policies", "Executive Order 51|Milk Code", "Regulates marketing of breast-milk substitutes."],
+          ["Policies", "R.A. 7610", "Special Protection of Children Against Abuse, Exploitation and Discrimination Act."],
+          ["Policies", "R.A. 10121", "Philippine Disaster Risk Reduction and Management Act."],
+          ["Feeding", "Infants Birth to 6 Months", "Breast milk is recommended as the sole source of nutrition for about the first six months when possible."],
+          ["Feeding", "Complementary Foods", "Safe foods introduced around 6 months while continuing breastfeeding."],
+          ["Feeding", "Responsive Feeding", "Noticing and responding to hunger, fullness, fatigue and distress cues without shaming or pressuring."],
+          ["Feeding", "Carbohydrates", "Nutrient that is an important energy source, e.g., rice, corn and root crops."],
+          ["Feeding", "Protein", "Nutrient for growth and repair of tissues, e.g., eggs, fish and beans."]
+        ]
+      },
+      {
+        n: "MTB-MLE & Assessment", e: "🗣️", c: [
+          ["Language Basics", "Mother Tongue", "One's native language, the language learned by children and passed from one generation to the next."],
+          ["Language Basics", "Phonology", "The study of patterns in speech sound."],
+          ["Language Basics", "Morphology", "The smallest unit of a word that has information about meaning and purpose."],
+          ["Language Basics", "Syntax", "The set of principles governing sentence structure and word order."],
+          ["Language Basics", "Semantics", "The study of linguistic meanings."],
+          ["Language Basics", "Pragmatics", "The study of unseen or hidden meanings provided by context and prior knowledge."],
+          ["Language Basics", "Language Learning", "Conscious or intentional process that may involve studying grammar rules."],
+          ["Language Basics", "Language Acquisition", "Natural process of 'picking up' language non-consciously through exposure."],
+          ["MTB-MLE", "MTB-MLE", "Education in which the learner's mother tongue and additional languages are used in the classroom; DepEd Order 74, s. 2009."],
+          ["MTB-MLE", "Known to the Unknown", "Principle of starting with what learners already know to introduce new concepts."],
+          ["MTB-MLE", "Discovery Learning", "Principle where learners use what they know to discover and learn a new concept."],
+          ["MTB-MLE", "Active Learning", "Principle with peer interaction and the 'hear-see-do' sequence."],
+          ["MTB-MLE", "Productive Skills", "Speaking, writing and representing."],
+          ["MTB-MLE", "Receptive Skills", "Reading, listening and viewing."],
+          ["MTB-MLE", "3Cs and 3Ss", "Viewing framework for film and video: Color, Camera, Character, Story, Setting, Sound."],
+          ["MTB-MLE", "See, Think, Wonder", "Viewing routine for paintings and photographs."],
+          ["MTB-MLE", "Visual Thinking Strategies|VTS", "Students silently examine art: 'What is going on in this picture?'"],
+          ["Reading & Writing", "Decoding", "Ability to figure out the pronunciation of printed words."],
+          ["Reading & Writing", "Comprehension", "Ability to construct meaning by interacting with a text."],
+          ["Reading & Writing", "Phonics", "Focuses on the relationship between sounds and letters to decode words."],
+          ["Reading & Writing", "Language Experience Approach", "Reading instruction based on stories developed from learners' own experiences."],
+          ["Reading & Writing", "Total Physical Response|TPR", "Learning language by listening to directions and responding with physical action."],
+          ["Reading & Writing", "Audio-Lingual Method|ALM", "Language learning as habit formation using repetition and drill."],
+          ["Reading & Writing", "Emergent Writing", "Producing physical marks, attributing meaning to them and understanding how written language works."],
+          ["Reading & Writing", "Conventional Writing", "The last stage of emergent writing, showing the writer's emerging voice."],
+          ["Reading & Writing", "Shared Reading", "Teacher and children read enlarged text together."],
+          ["Reading & Writing", "Chart Stories", "Charts with pictures and stories used to develop listening, oral language and fluency."],
+          ["Reading & Writing", "Realia", "Real objects used as teaching materials."],
+          ["Assessment", "Anecdotal Record", "Brief, open narrative of a child's behavior telling what happened, when and where."],
+          ["Assessment", "Running Record", "Detailed narrative of the sequence of events with context, observation and reflection columns."],
+          ["Assessment", "Time Sampling", "Records the frequency of a behavior for a designated period."],
+          ["Assessment", "Event Sampling", "Formal observation of one specific aspect, a cause-and-effect observation."],
+          ["Assessment", "Likert Scale", "Rating scale measuring agreement or disagreement with a statement."],
+          ["Assessment", "Weighted Checklist", "Checklist where a value is allotted to each statement."],
+          ["Assessment", "Criterion-Referenced Tests", "Evaluate what students learned based on specific criteria."],
+          ["Assessment", "Norm-Referenced Tests", "Assess performance compared to others in the group."],
+          ["Assessment", "DepEd Order 8, s. 2015", "Policy Guidelines on Classroom Assessment in K to 12; qualitative grading for five-year-olds."],
+          ["Assessment", "Aptitude Tests", "Predict students' ability to succeed in future intellectual or physical activities."],
+          ["Assessment", "Achievement Tests", "Measure acquired knowledge and competencies over a period of time."]
+        ]
+      },
+      {
+        n: "Learners with Emotional & Behavioral Disabilities", e: "💗", c: [
+          ["Basics", "Emotional and Behavioral Disorder|EBD", "Condition with inability to learn not caused by intelligence, sensory or health factors, inability to maintain relationships, or inappropriate feelings or behaviors."],
+          ["Basics", "Internalizing Behaviors", "Behaviors directed inward: withdrawal, depression, anxiety, bodily complaints."],
+          ["Basics", "Externalizing Behaviors", "Behaviors directed toward the environment and others: aggression, defiance, delinquency."],
+          ["Types", "Anxiety Disorders", "Excessive worry and fear of an anticipated threat that is persistent."],
+          ["Types", "Generalized Anxiety Disorder|GAD", "Excessive, uncontrollable worry over several activities; symptoms include restlessness and insomnia."],
+          ["Types", "Selective Mutism", "Inability or refusal to talk in specific situations only, not due to a communication disorder."],
+          ["Types", "Bipolar Disorder", "Disorder causing changes in mood and energy, including mania or hypomania and depression."],
+          ["Types", "Major Depressive Disorder", "Mood disturbance with depressed mood, loss of interest, worthlessness and suicidal thoughts."],
+          ["Types", "Obsessive-Compulsive Disorder|OCD", "Characterized by repeated, persistent intrusive thoughts or urges such as fear of germs."],
+          ["Types", "Anorexia Nervosa", "Eating disorder with avoidance of food or severe food restriction."],
+          ["Types", "Bulimia Nervosa", "Eating disorder of eating enormous amounts of food then expelling it."],
+          ["Types", "Binge-Eating", "Uncontrollable eating of large amounts of food in a short time."],
+          ["Types", "Oppositional Defiant Disorder|ODD", "Pattern of angry or irritable mood and argumentative, defiant behavior."],
+          ["Types", "Conduct Disorder", "Repetitive behaviors that violate norms, rules and the rights of others."],
+          ["Screening", "Strengths and Difficulties Questionnaire", "25-item questionnaire for ages 2-17 with five subscales."],
+          ["Screening", "Student Risk Screening Scale", "12-item scale for internalizing and externalizing behaviors."],
+          ["Screening", "Behavior Assessment System for Children", "Screening system for pre-kindergarten to Grade 12; not designed to monitor progress."],
+          ["Assessment", "Strengths-Based Assessment", "Values learners' abilities, strengths and skills regardless of current functioning."],
+          ["Assessment", "Event Recording", "Counts the number of times a specific behavior occurs."],
+          ["Assessment", "Duration Recording", "Measures how long a specific behavior lasts."],
+          ["Assessment", "Latency Recording", "Measures the time between a signal to act and the beginning of the behavior."],
+          ["Assessment", "Amplitude|Magnitude", "The intensity of a specific behavior."],
+          ["Assessment", "ABC Analysis", "Antecedent-Behavior-Consequence; helps teachers see patterns in a student's behavior."],
+          ["Assessment", "Functional Behavioral Assessment|FBA", "Used to understand the reasons why students engage in certain behaviors."],
+          ["Assessment", "EATS", "Four functions of behavior: escape, attention, tangible, sensory."],
+          ["Strategies", "Tier 1", "Universal support for everyone: school-wide rules and positive reinforcement."],
+          ["Strategies", "Tier 2", "Targeted support for some, e.g., social skills groups and check-in/check-out."],
+          ["Strategies", "Tier 3", "Intensive individualized support based on an FBA, such as a Behavior Intervention Plan."],
+          ["Strategies", "Direct Instruction", "Teaching in clear small steps: I do, We do, You do, with immediate feedback."],
+          ["Strategies", "Self-Monitoring", "Students track their own behavior, emotions or work."],
+          ["Strategies", "Behavior Intervention Plan|BIP", "Personalized plan that helps replace problem behaviors with positive ones."],
+          ["Strategies", "Competing Pathways Plan", "Function-based intervention plan: setting events, antecedents, teaching appropriate behavior and modifying consequences."],
+          ["Strategies", "Setting Events", "Background conditions that make problem behavior more likely, e.g., lack of sleep."]
+        ]
+      },
+      {
+        n: "Life and Works of Jose Rizal", e: "🇵🇭", c: [
+          ["Family & Childhood", "Republic Act 1425|Rizal Law", "Law authored by Senator Claro M. Recto and signed June 12, 1956."],
+          ["Family & Childhood", "June 19, 1861", "Date of Rizal's birth."],
+          ["Family & Childhood", "Fr. Rufino Collantes", "Priest who baptized Rizal on June 22, 1861."],
+          ["Family & Childhood", "Domingo Lam-co", "Rizal's paternal Chinese ancestor from Chinchew."],
+          ["Family & Childhood", "Francisco Mercado", "Rizal's father, a prosperous landowner and sugar and rice planter."],
+          ["Family & Childhood", "Teodora Alonso", "Rizal's mother, one of the most highly educated women in the Philippines and his first teacher."],
+          ["Family & Childhood", "Narciso Claveria", "Governor General whose Royal Decree of 1849 led families to adopt new surnames."],
+          ["Family & Childhood", "Paciano", "Rizal's older brother, ten years older than Jose."],
+          ["Family & Childhood", "Saturnina", "Oldest Rizal sibling, married to Manuel Hidalgo."],
+          ["Family & Childhood", "Concepcion", "Rizal's sister who died at age 3."],
+          ["Family & Childhood", "Ute", "Rizal's nickname from his brother and sisters."],
+          ["Family & Childhood", "Sa Aking mga Kabata", "Poem Rizal wrote at age 8."],
+          ["Education", "Ateneo Municipal", "School where Rizal enrolled in 1872 and became known as the 'Pride of the Jesuits'."],
+          ["Education", "Fr. Francisco de Paula Sanchez", "Rizal's favorite Ateneo teacher."],
+          ["Education", "Count of Monte Cristo", "First foreign book Rizal read, by Alexander Dumas."],
+          ["Education", "Travels in the Philippines", "Book by Feodor Jagor that inspired Rizal to educate his countrymen."],
+          ["Education", "University of Santo Tomas|UST", "School where Rizal studied philosophy and medicine."],
+          ["Education", "Mi Ultimo Adios", "Rizal's last poem, titled by Mariano Ponce."],
+          ["Education", "S.S. Salvadora", "Ship Rizal secretly boarded on May 3, 1882 for Spain."],
+          ["Education", "Dimasalang", "Rizal's symbolic name in the Acacia Lodge No. 9 of Freemasonry, meaning untouchable."],
+          ["Education", "Maximo Viola", "Savior of Noli Me Tangere who helped with its printing."],
+          ["Education", "Valentin Ventura", "Savior of El Filibusterismo."],
+          ["Romances", "Segunda Katigbak", "Rizal's first love from Lipa, Batangas."],
+          ["Romances", "Leonor Valenzuela", "Rizal's neighbor to whom he sent notes in invisible ink."],
+          ["Romances", "Leonor Rivera", "Rizal's cousin and great love, who signed letters as Taimis."],
+          ["Romances", "Consuelo Ortiga y Perez", "The Madrid flirt, daughter of a liberal Spanish official."],
+          ["Romances", "O Sei San", "Japanese woman (Seiko Usui) with whom Rizal had a brief affair."],
+          ["Romances", "Gertrude Beckett", "Englishwoman, daughter of a London church organist, nicknamed Gettie."],
+          ["Romances", "Suzanne Jacoby", "Belgian woman Rizal met in Brussels."],
+          ["Romances", "Nellie Boustead", "Rizal almost married her after learning of Leonor Rivera's marriage."],
+          ["Romances", "Josephine Bracken", "Rizal's 'wife' and 'dulce extranjera' in Dapitan."],
+          ["Works", "Noli Me Tangere", "Rizal's first novel, finished in Berlin on February 22, 1887."],
+          ["Works", "El Filibusterismo", "Rizal's second novel, dedicated to GomBurZa and written in Ghent."],
+          ["Works", "Makamisa", "Rizal's unfinished Tagalog novel with only two chapters finished."],
+          ["Characters", "Crisostomo Ibarra", "Main character of Noli, who studied in Europe for 7 years and loved Maria Clara."],
+          ["Characters", "Elias", "Ibarra's mysterious friend, a master boater and fugitive."],
+          ["Characters", "Maria Clara", "Ibarra's sweetheart; the illegitimate daughter of Father Damaso."],
+          ["Characters", "Padre Damaso", "Franciscan friar and Maria Clara's biological father."],
+          ["Characters", "Sisa", "Mother of Basilio and Crispin who went insane after losing her sons."],
+          ["Characters", "Pilosopo Tasyo|Old Tasio", "Wise old man thought mad by the townspeople."],
+          ["Characters", "Dona Victorina", "Woman who passes herself off as a Peninsular."],
+          ["Characters", "Simoun", "Ibarra reincarnated as a wealthy jeweler bent on starting a revolution."],
+          ["Characters", "Isagani", "Poet and Basilio's best friend; Paulita Gomez's boyfriend."],
+          ["Characters", "Kabesang Tales", "Former cabeza de barangay who became the bandit Matanglawin."],
+          ["Characters", "Paulita Gomez", "Isagani's girlfriend who marries Juanito Pelaez."],
+          ["Characters", "Father Florentino", "Isagani's godfather and a secular priest."],
+          ["Characters", "Ben Zayb", "Journalist who thinks he is the only one thinking in the Philippines."],
+          ["Characters", "Quiroga", "Chinese businessman who hid Simoun's weapons in his house."]
+        ]
+      },
+      {
+        n: "Technology for Teaching & Learning", e: "💻", c: [
+          ["Basic Concepts", "Technology", "A mix of process and products used in the application of knowledge."],
+          ["Basic Concepts", "ICT Literacy", "Use of digital technology and tools to access, manage, create and communicate information."],
+          ["Basic Concepts", "Educational Technology", "The use of technology in teaching and learning."],
+          ["Basic Concepts", "Instructional Materials", "Tools used in instructional activities; also called teaching aids."],
+          ["Basic Concepts", "Wiki", "Editable website that helps quickly create, add, edit and share information."],
+          ["Basic Concepts", "Blog", "Online journal allowing a thread of discussion."],
+          ["Basic Concepts", "Padlet", "Tool for posting comments like sticky notes on a blank page."],
+          ["Basic Concepts", "Kahoot|Mentimeter|Quizlet|Plickers", "Examples of innovative computer-based formative assessment tools."],
+          ["Basic Concepts", "Podcast", "Video or audio multimedia clip about a single topic, like a radio talk show."],
+          ["Basic Concepts", "Infographic", "Visual representation of information or data; Canva offers templates."],
+          ["Basic Concepts", "Digital Citizenship", "Idea that all persons using the internet have civic rights and responsibilities."],
+          ["Basic Concepts", "Digital Etiquette", "Good manners and appropriate behavior in the digital world."],
+          ["Basic Concepts", "Digital Literacy", "Ability to find, evaluate, utilize, share and create content using technologies."],
+          ["Basic Concepts", "Digital Security", "Protecting information with privacy settings, strong passwords and backups."],
+          ["Learning Environments", "MOOC|Massive Open Online Course", "Online courses designed for large numbers of participants, open to anyone with internet connection."],
+          ["Learning Environments", "Synchronous Learning", "Students learn at the same time with live communication."],
+          ["Learning Environments", "Asynchronous Learning", "Students learn at different times; communication is not live."],
+          ["Learning Environments", "Blended Learning", "Part of a lesson delivered online and part in a physical classroom."],
+          ["Learning Environments", "Flipped Classroom", "Instructor records lectures to watch before class, with support during class."],
+          ["Learning Environments", "Modular Learning", "Distance learning using Self-Learning Modules based on essential learning competencies."],
+          ["Materials", "Rule of Six", "Each slide should have a maximum of six lines with six words."],
+          ["Materials", "Plagiarism", "A violation of the right of the author."],
+          ["Materials", "Copyright Infringement", "A violation of the right of the copyright holder."],
+          ["Materials", "Diorama", "Small scene created of layers of materials depicting a theme."],
+          ["Materials", "Nature Table", "Table with objects related to the current season or an ecosystem."],
+          ["Materials", "Zigzag Board", "Multi-board series of three or four boards joined by hinges so they fold up."],
+          ["Materials", "PPPF", "Smith and Nagel's acronym: Prepare yourself, Prepare students, Present, Follow-up."],
+          ["Frameworks", "TPACK", "Framework by Mishra and Koehler on Technological, Pedagogical and Content Knowledge."],
+          ["Frameworks", "Pedagogical Content Knowledge|PCK", "Knowing what teaching approaches fit the content."],
+          ["Frameworks", "SAMR Model", "Ruben Puentedura's model for evaluating technology integration."],
+          ["Frameworks", "Substitution", "SAMR level where technology is a direct substitute with no functional change."],
+          ["Frameworks", "Augmentation", "SAMR level where technology is a direct substitute with functional improvement."],
+          ["Frameworks", "Modification", "SAMR level where technology allows significant task redesign."],
+          ["Frameworks", "Redefinition", "SAMR level where technology allows what was previously inconceivable."],
+          ["Frameworks", "ASSURE Model", "Instructional framework developed by Heinrich and Molenda in 1999."],
+          ["Frameworks", "Edgar Dale's Cone of Experience", "Visual model of bands of experience ordered by abstraction, not difficulty."],
+          ["Frameworks", "Enactive|Direct Experience", "Bruner mode of learning corresponding to a series of actions."],
+          ["Frameworks", "Contrived Experiences", "Edited copies of direct experiences such as models and simulations."],
+          ["Frameworks", "Pantomime", "Conveying a story by bodily gestures."],
+          ["Frameworks", "Tableau", "A picture-like scene of people who do not move or speak."],
+          ["Frameworks", "Role-Playing", "Unrehearsed, spontaneous dramatization focusing on attitudinal change."],
+          ["Visuals", "Affinity Diagram", "Diagram used to cluster complex unrelated data into natural groups."],
+          ["Visuals", "Tree Diagram", "Method that defines the hierarchy of tasks and subtasks."],
+          ["Visuals", "Fishbone Diagram|Ishikawa Diagram", "Cause-and-effect diagram."],
+          ["Visuals", "Venn Diagram", "Uses circles to show relationships between two ideas."],
+          ["Visuals", "Pareto Chart", "Bar chart prioritized from left to right in decreasing order of importance."],
+          ["Visuals", "Gantt Chart", "An activity time chart."],
+          ["Visuals", "Pictorial Graph", "Visual representation of data using pictograms."],
+          ["Visuals", "Relief Map", "Map with three-dimensional representations of contours."],
+          ["Visuals", "Technology Integration Matrix", "Framework to define and evaluate technology integration with 5 levels."],
+          ["Visuals", "Transformation Level", "Highest level of the Technology Integration Matrix."]
+        ]
+      }
+    ];
+
+    /* ============ build card list ============ */
+    const CARDS = [];
+    SUBJECTS.forEach((s, si) => s.c.forEach(x => CARDS.push({ id: CARDS.length, si, subj: s.n, topic: x[0], term: x[1], def: x[2] })));
+
+    /* ============ storage ============ */
+    const KEY = "cloudCafeStudy_v1";
+    function load() { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.cards) return x } catch (e) { } return { cards: {}, hist: [] } }
+    let S = load();
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } }
+    function rec(id) { return S.cards[id] || (S.cards[id] = { c: 0, w: 0, k: null }) }
+
+    /* ============ helpers ============ */
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a }
+    function primary(t) { return t.split('|')[0] }
+    function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(the|a|an)\b/g, ' ').replace(/\s+/g, ' ').trim() }
+    function lev(a, b) { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { let c = [i]; for (let j = 1; j <= n; j++)c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c } return p[n] }
+    function isCorrect(input, term) {
+      const u = norm(input); if (!u) return false;
+      return term.split('|').some(alt => { const t = norm(alt); if (!t) return false; if (u === t) return true; const tol = t.length >= 14 ? 2 : t.length >= 6 ? 1 : 0; return lev(u, t) <= tol });
+    }
+    function pop(emoji) { const d = document.createElement('div'); d.className = 'pop'; d.textContent = emoji; document.body.appendChild(d); setTimeout(() => d.remove(), 1000) }
+
+    /* ============ background ============ */
+    (function () {
+      const sky = $('sky'); let h = '';
+      for (let i = 0; i < 7; i++) { const w = 90 + Math.random() * 120; h += `<div class="cloud" style="top:${Math.random() * 85}vh;width:${w}px;height:${w * .34}px;animation-duration:${60 + Math.random() * 70}s;animation-delay:-${Math.random() * 100}s"></div>` }
+      const sp = ['✦', '✧', '⭐', '💙', '🎀', '✨'];
+      for (let i = 0; i < 14; i++) { h += `<div class="spark" style="left:${Math.random() * 100}vw;top:${Math.random() * 100}vh;font-size:${10 + Math.random() * 14}px;animation-delay:-${Math.random() * 3}s;color:#8ec9f5">${sp[i % sp.length]}</div>` }
+      sky.innerHTML = h;
+    })();
+
+    /* ============ state ============ */
+    const U = { mode: 'flash', si: 'all', topic: 'all', len: '10', view: 'home' };
+    let F = null, Q = null;
+
+    function topicsOf(si) { const set = []; CARDS.forEach(c => { if ((si === 'all' || c.si == +si) && !set.includes(c.topic)) set.push(c.topic) }); return set }
+    function deck() { return CARDS.filter(c => (U.si === 'all' || c.si == +U.si) && (U.topic === 'all' || c.topic === U.topic)) }
+    function scopeName() { return (U.si === 'all' ? 'All Subjects' : SUBJECTS[+U.si].n) + (U.topic !== 'all' ? ' › ' + U.topic : '') }
+
+    function go(v) { U.view = v; F = null; if (v !== 'quiz') Q = null; render(); window.scrollTo(0, 0) }
+    function render() {
+      const v = U.view;
+      if (v === 'home') renderHome();
+      else if (v === 'progress') renderProgress();
+      else if (v === 'flash') renderFlash();
+      else if (v === 'quiz') renderQuiz();
+      else if (v === 'results') renderResults();
+    }
+
+    /* ============ stats ============ */
+    function totals() { let c = 0, w = 0, known = 0, learning = 0; CARDS.forEach(x => { const r = S.cards[x.id]; if (!r) return; c += r.c; w += r.w; if (r.k === 'known') known++; if (r.k === 'learning') learning++ }); return { c, w, a: c + w, known, learning } }
+    function topicStats() {
+      const map = {};
+      CARDS.forEach(x => { const k = x.si + '|' + x.topic; const t = map[k] || (map[k] = { si: x.si, topic: x.topic, total: 0, c: 0, w: 0, done: 0 }); t.total++; const r = S.cards[x.id]; if (r) { t.c += r.c; t.w += r.w; if (r.k === 'known' || r.c > 0) t.done++ } });
+      return Object.values(map);
+    }
+
+    /* ============ HOME ============ */
+    function statsHtml() {
+      const t = totals(); const acc = t.a ? Math.round(t.c / t.a * 100) : 0;
+      const ts = topicStats(); const completed = ts.filter(x => x.done === x.total).length;
+      return `<div class="stats">
+    <div class="stat"><b>${t.a}</b><span>Questions answered</span></div>
+    <div class="stat"><b>${t.c}</b><span>Correct ✔</span></div>
+    <div class="stat"><b>${t.w}</b><span>Incorrect ✖</span></div>
+    <div class="stat"><b>${acc}%</b><span>Overall accuracy</span></div>
+    <div class="stat"><b>${completed}/${ts.length}</b><span>Topics completed</span></div>
+    <div class="stat"><b>${t.known}</b><span>Flashcards mastered</span></div>
+    <div class="stat"><b>${t.learning}</b><span>Still learning</span></div>
+  </div>`;
+    }
+    function renderHome() {
+      const modes = [['flash', '🃏', 'Flashcards', 'Read the description, flip the card, reveal the answer.'], ['id', '✏️', 'Identification', 'Read the description and type the correct term.'], ['mc', '🔘', 'Multiple Choice', 'Pick the right answer from A, B, C or D.']];
+      const n = deck().length;
+      $('app').innerHTML = `
+  <div class="hero">
+    <h1>Welcome back, study buddy! ☁️</h1>
+    <p>Pick a study mode and a topic, then float through your reviewer. Every little step counts! 💙</p>
+  </div>
+  <div class="grid3">
+    ${modes.map(m => `<div class="mode ${U.mode === m[0] ? 'sel' : ''}" onclick="setMode('${m[0]}')"><div class="ic">${m[1]}</div><h3>${m[2]}</h3><p>${m[3]}</p></div>`).join('')}
+  </div>
+  <div class="card">
+    <h2 class="sec-title" style="margin-top:0">🎀 What shall we study?</h2>
+    <div class="row">
+      <div><label>Subject</label>
+        <select id="selSubj" onchange="setSubj(this.value)">
+          <option value="all">⭐ All Subjects</option>
+          ${SUBJECTS.map((s, i) => `<option value="${i}" ${U.si == i && U.si !== 'all' ? 'selected' : ''}>${s.e} ${esc(s.n)}</option>`).join('')}
+        </select></div>
+      <div><label>Topic</label>
+        <select id="selTopic" onchange="U.topic=this.value;renderHome()">
+          <option value="all">All Topics</option>
+          ${U.si === 'all' ? '' : topicsOf(U.si).map(t => `<option value="${esc(t)}" ${U.topic === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+        </select></div>
+      <div ${U.mode === 'flash' ? 'style="display:none"' : ''}><label>Questions per round</label>
+        <select onchange="U.len=this.value">
+          ${['10', '20', '30', 'all'].map(v => `<option value="${v}" ${U.len === v ? 'selected' : ''}>${v === 'all' ? 'All cards' : v}</option>`).join('')}
+        </select></div>
+    </div>
+    <p class="center mt" style="font-weight:700;color:var(--ink-soft)">${n} cards in: ${esc(scopeName())}</p>
+    ${U.si === 'all' && U.mode !== 'flash' ? '<p class="center" style="font-size:.85rem;color:var(--ink-soft);font-weight:600">Questions will be drawn evenly from every subject ✨</p>' : ''}
+    <div class="center mt"><button class="pill primary big" onclick="start()" ${n < (U.mode === 'mc' ? 4 : 1) ? 'disabled' : ''}>Start studying ☁️</button></div>
+  </div>
+  <h2 class="sec-title">📊 My Progress Overview</h2>
+  <div class="card">${statsHtml()}<div class="center mt"><button class="pill lav" onclick="go('progress')">See full dashboard 🌈</button></div></div>`;
+    }
+    function setMode(m) { U.mode = m; renderHome() }
+    function setSubj(v) { U.si = v; U.topic = 'all'; renderHome() }
+    function start() {
+      if (U.mode === 'flash') startFlash(); else startQuiz(U.mode);
+    }
+
+    /* ============ FLASHCARDS ============ */
+    function startFlash(onlyLearning) {
+      let d = deck();
+      if (onlyLearning) d = d.filter(c => (S.cards[c.id] || {}).k === 'learning');
+      if (!d.length) { alert('No cards to show here yet! 💙'); return }
+      F = { deck: d, i: 0, onlyLearning: !!onlyLearning, done: false };
+      U.view = 'flash'; render(); window.scrollTo(0, 0);
+    }
+    function renderFlash() {
+      if (!F) { go('home'); return }
+      if (F.done) {
+        const ids = F.deck.map(c => c.id); let kn = 0, le = 0; ids.forEach(id => { const k = (S.cards[id] || {}).k; if (k === 'known') kn++; if (k === 'learning') le++ });
+        $('app').innerHTML = `<div class="card big-msg"><div class="em">🎉</div><h2>Deck finished!</h2>
+      <p style="font-weight:700">You went through ${F.deck.length} cards.<br>⭐ Know it: ${kn} &nbsp; 🌱 Still learning: ${le}</p>
+      <div class="fcontrols">
+        ${le ? `<button class="pill pink big" onclick="reviewLearning()">Review Still Learning (${le})</button>` : ''}
+        <button class="pill primary" onclick="F.i=0;F.done=false;render()">Start over</button>
+        <button class="pill" onclick="go('home')">Home</button></div></div>`;
+        return;
+      }
+      const c = F.deck[F.i]; const r = S.cards[c.id] || {};
+      const pct = Math.round((F.i + 1) / F.deck.length * 100);
+      $('app').innerHTML = `
+  <div class="qhead"><div><span class="tag">${esc(c.subj)}</span> <span class="tag" style="background:var(--pink);color:#a0366a">${esc(c.topic)}</span> ${F.onlyLearning ? '<span class="tag need">Reviewing</span>' : ''}</div>
+    <b>${F.i + 1} of ${F.deck.length}</b></div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="fscene"><div class="fcard" id="fc" onclick="flipCard()">
+    <div class="face front"><div class="lbl">☁️ Description</div><div class="txt">${esc(c.def)}</div><div class="hint">tap the card to flip ✨</div></div>
+    <div class="face back"><div class="lbl">🎀 Answer</div><div class="txt">${esc(primary(c.term))}</div>${c.term.includes('|') ? `<div class="hint" style="position:static;margin-top:10px">Also: ${esc(c.term.split('|').slice(1).join(' / '))}</div>` : ''}</div>
+  </div></div>
+  <p class="center" style="font-weight:800;color:var(--ink-soft);margin:0">${r.k === 'known' ? '⭐ Marked: I know this' : r.k === 'learning' ? '🌱 Marked: still learning' : ''}</p>
+  <div class="fcontrols">
+    <button class="pill pink" onclick="markCard('learning')">🌱 Still Learning</button>
+    <button class="pill good" onclick="markCard('known')">⭐ I Know This</button>
+  </div>
+  <div class="fcontrols">
+    <button class="pill" onclick="prevCard()" ${F.i === 0 ? 'disabled' : ''}>◀ Previous</button>
+    <button class="pill lav" onclick="shuffleDeck()">🔀 Shuffle Cards</button>
+    <button class="pill" onclick="nextCard()">Next ▶</button>
+  </div>
+  <div class="fcontrols"><button class="pill" onclick="reviewLearning()">🌱 Review Still Learning</button><button class="pill" onclick="go('home')">🏠 Home</button></div>`;
+    }
+    function flipCard() { const e = $('fc'); if (e) e.classList.toggle('flipped') }
+    function nextCard() { if (F.i < F.deck.length - 1) { F.i++; renderFlash() } else { F.done = true; renderFlash() } }
+    function prevCard() { if (F.i > 0) { F.i--; renderFlash() } }
+    function shuffleDeck() { F.deck = shuffle(F.deck); F.i = 0; renderFlash() }
+    function markCard(k) { const c = F.deck[F.i]; rec(c.id).k = k; save(); pop(k === 'known' ? '⭐' : '🌱'); nextCard() }
+    function reviewLearning() {
+      const base = F ? F.deck : deck();
+      const d = base.filter(c => (S.cards[c.id] || {}).k === 'learning');
+      if (!d.length) { alert('No cards marked "Still Learning" here yet! 💙'); return }
+      F = { deck: d, i: 0, onlyLearning: true, done: false }; U.view = 'flash'; render();
+    }
+    document.addEventListener('keydown', e => {
+      if (U.view !== 'flash' || !F || F.done) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard() }
+      else if (e.key === 'ArrowRight') nextCard();
+      else if (e.key === 'ArrowLeft') prevCard();
+    });
+
+    /* ============ QUIZ (Identification & Multiple Choice) ============ */
+    function pickQuestions() {
+      let d = deck(); const n = U.len === 'all' ? d.length : parseInt(U.len);
+      if (U.si === 'all' && U.topic === 'all' && n < d.length) {
+        // distribute evenly across subjects
+        const by = {}; d.forEach(c => (by[c.si] = by[c.si] || []).push(c));
+        Object.keys(by).forEach(k => by[k] = shuffle(by[k]));
+        const keys = shuffle(Object.keys(by)); const out = []; let guard = 0;
+        while (out.length < n && guard++ < 5000) { let any = false; for (const k of keys) { if (by[k].length && out.length < n) { out.push(by[k].pop()); any = true } } if (!any) break }
+        return shuffle(out);
+      }
+      return shuffle(d).slice(0, n);
+    }
+    function startQuiz(mode) {
+      const items = pickQuestions();
+      if (items.length < (mode === 'mc' ? 4 : 1)) { alert('Not enough cards for this mode here. Choose a bigger scope! 💙'); return }
+      Q = { mode, items, i: 0, score: 0, wrong: [], answered: false, opts: null, scope: scopeName() };
+      U.view = 'quiz'; render(); window.scrollTo(0, 0);
+    }
+    function makeOptions(c) {
+      const nt = norm(primary(c.term)); const seen = new Set([nt]); const out = [];
+      const pools = [CARDS.filter(x => x.si === c.si && x.topic === c.topic), CARDS.filter(x => x.si === c.si), CARDS];
+      for (const p of pools) {
+        for (const x of shuffle(p)) {
+          const t = primary(x.term); const k = norm(t);
+          if (x.id === c.id || seen.has(k) || !k) continue;
+          seen.add(k); out.push({ t, ok: false }); if (out.length >= 3) break;
+        }
+        if (out.length >= 3) break;
+      }
+      out.push({ t: primary(c.term), ok: true });
+      return shuffle(out);
+    }
+    function renderQuiz() {
+      if (!Q) { go('home'); return }
+      const c = Q.items[Q.i]; const pct = Math.round(Q.i / Q.items.length * 100);
+      const head = `<div class="qhead"><div><span class="tag">${Q.mode === 'mc' ? 'Multiple Choice' : 'Identification'}</span> <span class="tag" style="background:var(--pink);color:#a0366a">${esc(c.subj)}</span></div><b>Question ${Q.i + 1} of ${Q.items.length} &nbsp;|&nbsp; ⭐ ${Q.score}</b></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+      if (Q.mode === 'id') {
+        $('app').innerHTML = `<div class="card qbox mt">${head}
+      <div class="qlabel">${esc(c.topic)}</div>
+      <div class="qtext">${esc(c.def)}</div>
+      <p style="margin:0 0 10px;font-weight:700;color:var(--ink-soft)">What is being described? ✏️</p>
+      <div class="ansrow"><input type="text" id="ans" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')submitId()"><button class="pill primary" id="subBtn" onclick="submitId()">Submit</button></div>
+      <div id="fbArea"></div>
+      <div class="mt"><button class="pill" onclick="if(confirm('Leave this quiz?'))go('home')">🏠 Quit</button></div></div>`;
+        setTimeout(() => { const a = $('ans'); if (a) a.focus() }, 50);
+      } else {
+        if (!Q.opts) Q.opts = makeOptions(c);
+        $('app').innerHTML = `<div class="card qbox mt">${head}
+      <div class="qlabel">${esc(c.topic)}</div>
+      <div class="qtext">${esc(c.def)}</div>
+      <p style="margin:0;font-weight:700;color:var(--ink-soft)">Which one is it? 🔘</p>
+      <div class="opts">${Q.opts.map((o, i) => `<button class="opt" onclick="pickMC(${i})"><b>${'ABCD'[i]}</b><span>${esc(o.t)}</span></button>`).join('')}</div>
+      <div id="fbArea"></div>
+      <div class="mt"><button class="pill" onclick="if(confirm('Leave this quiz?'))go('home')">🏠 Quit</button></div></div>`;
+      }
+    }
+    function recordAnswer(c, ok) {
+      const r = rec(c.id); if (ok) r.c++; else r.w++;
+      if (ok) Q.score++; else Q.wrong.push(c);
+      save();
+    }
+    function feedbackHtml(c, ok, extra) {
+      const alt = c.term.includes('|') ? `<br><small>Also accepted: ${esc(c.term.split('|').slice(1).join(' / '))}</small>` : '';
+      return `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '🎉 Correct! Great job!' : '💭 Not quite — keep floating, you\'ll get it!'}<br>Answer: <b>${esc(primary(c.term))}</b>${alt}<small>${esc(c.def)}</small>${extra || ''}</div>
+   <div class="mt"><button class="pill primary big" onclick="nextQ()">${Q.i === Q.items.length - 1 ? 'See results 🌈' : 'Next question ▶'}</button></div>`;
+    }
+    function submitId() {
+      if (Q.answered) return;
+      const inp = $('ans'); const val = inp.value.trim();
+      if (!val) { inp.focus(); return }
+      const c = Q.items[Q.i]; const ok = isCorrect(val, c.term);
+      Q.answered = true; inp.disabled = true; $('subBtn').disabled = true;
+      recordAnswer(c, ok); pop(ok ? '🎉' : '💧');
+      $('fbArea').innerHTML = (ok ? '' : `<div class="fb no" style="margin-bottom:0;background:#fff4f4;color:var(--ink)">You answered: <b>${esc(val)}</b></div>`) + feedbackHtml(c, ok);
+    }
+    function pickMC(i) {
+      if (Q.answered) return; Q.answered = true;
+      const c = Q.items[Q.i]; const o = Q.opts[i];
+      recordAnswer(c, o.ok); pop(o.ok ? '🎉' : '💧');
+      document.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (Q.opts[j].ok) b.classList.add('right'); else if (j === i) b.classList.add('wrong') });
+      $('fbArea').innerHTML = feedbackHtml(c, o.ok);
+    }
+    function nextQ() {
+      if (Q.i < Q.items.length - 1) { Q.i++; Q.answered = false; Q.opts = null; renderQuiz(); window.scrollTo(0, 0) }
+      else { finishQuiz() }
+    }
+    function finishQuiz() {
+      S.hist.unshift({ d: new Date().toISOString(), m: Q.mode, s: Q.score, t: Q.items.length, sc: Q.scope });
+      S.hist = S.hist.slice(0, 25); save();
+      U.view = 'results'; render(); window.scrollTo(0, 0);
+    }
+    function renderResults() {
+      const pct = Math.round(Q.score / Q.items.length * 100);
+      const msg = pct >= 90 ? ['🌟', 'Amazing! You are a study superstar!'] : pct >= 70 ? ['💙', 'Great work! Almost perfect!'] : pct >= 50 ? ['🌈', 'Nice try! A little more practice and you\'ll shine.'] : ['🌱', 'Good start! Let\'s review and try again.'];
+      $('app').innerHTML = `<div class="card big-msg mt"><div class="em">${msg[0]}</div><h2>${msg[1]}</h2>
+    <div class="score-ring" style="--p:${pct}%"><span>${pct}%</span></div>
+    <p style="font-weight:800">${Q.score} correct out of ${Q.items.length} &nbsp;•&nbsp; ${Q.items.length - Q.score} to review</p>
+    <p style="color:var(--ink-soft);font-weight:700;margin:0">${esc(Q.scope)}</p>
+    <div class="fcontrols"><button class="pill primary big" onclick="retry()">🔁 Retry</button>
+      ${Q.wrong.length ? `<button class="pill pink" onclick="retryWrong()">Retry missed (${Q.wrong.length})</button>` : ''}
+      <button class="pill" onclick="go('home')">🏠 Home</button><button class="pill lav" onclick="go('progress')">📊 Progress</button></div>
+    ${Q.wrong.length ? `<div class="wlist"><h3>Let's review these 🌱</h3>${Q.wrong.map(c => `<div><b>${esc(primary(c.term))}</b> — ${esc(c.def)}</div>`).join('')}</div>` : ''}
+  </div>`;
+    }
+    function retry() { startQuiz(Q.mode) }
+    function retryWrong() { const m = Q.mode, w = Q.wrong.slice(), sc = Q.scope; if (m === 'mc' && w.length < 4) { alert('Multiple choice needs at least 4 cards — starting a fresh round instead.'); startQuiz(m); return } Q = { mode: m, items: shuffle(w), i: 0, score: 0, wrong: [], answered: false, opts: null, scope: sc + ' (missed)' }; U.view = 'quiz'; render(); window.scrollTo(0, 0) }
+
+    /* ============ PROGRESS DASHBOARD ============ */
+    function renderProgress() {
+      const ts = topicStats();
+      const need = ts.filter(x => x.c + x.w >= 3 && x.c / (x.c + x.w) < 0.7).sort((a, b) => a.c / (a.c + a.w) - b.c / (b.c + b.w));
+      const bySubj = SUBJECTS.map((s, i) => ({ s, i, t: ts.filter(x => x.si === i) }));
+      const t = totals();
+      $('app').innerHTML = `
+  <div class="hero" style="padding-bottom:0"><svg class="mascot" viewBox="0 0 120 90" style="width:110px;height:88px"><use href="#mascot-sym"/></svg><h1>My Progress 🌈</h1></div>
+  <div class="card">${statsHtml()}</div>
+  <h2 class="sec-title">💗 Topics that need improvement</h2>
+  <div class="card">${need.length ? need.map(x => { const a = Math.round(x.c / (x.c + x.w) * 100); return `<div class="trow"><div class="nm">${SUBJECTS[x.si].e} ${esc(x.topic)}<br><small style="color:var(--ink-soft)">${esc(SUBJECTS[x.si].n)}</small></div><div class="bw"><div class="bar"><i style="width:${a}%;background:linear-gradient(90deg,var(--pink),var(--pink-d))"></i></div></div><div class="pc"><span class="tag need">${a}%</span></div></div>` }).join('') : '<p class="center" style="font-weight:700;color:var(--ink-soft)">Nothing here yet — answer at least 3 questions in a topic and I\'ll tell you where to focus! ☁️</p>'}</div>
+  <h2 class="sec-title">🗂️ All topics</h2>
+  ${bySubj.map(g => `<div class="card mt"><h3 style="margin:0 0 6px">${g.s.e} ${esc(g.s.n)}</h3>
+    ${g.t.map(x => { const a = x.c + x.w ? Math.round(x.c / (x.c + x.w) * 100) : 0; const dn = x.done === x.total; return `<div class="trow"><div class="nm">${esc(x.topic)} ${dn ? '<span class="tag done">complete ✔</span>' : ''}</div><div class="bw"><div class="bar"><i style="width:${Math.round(x.done / x.total * 100)}%"></i></div></div><div class="pc">${x.done}/${x.total} • ${x.c + x.w ? a + '%' : '—'}</div></div>` }).join('')}</div>`).join('')}
+  <h2 class="sec-title">🕑 Recent rounds</h2>
+  <div class="card">${S.hist.length ? S.hist.slice(0, 10).map(h => `<div class="trow"><div class="nm">${h.m === 'mc' ? '🔘 Multiple Choice' : '✏️ Identification'}<br><small style="color:var(--ink-soft)">${esc(h.sc)}</small></div><div class="pc" style="width:auto">${h.s}/${h.t} • ${new Date(h.d).toLocaleDateString()}</div></div>`).join('') : '<p class="center" style="font-weight:700;color:var(--ink-soft)">No quiz rounds yet.</p>'}</div>
+  <div class="center mt"><button class="pill primary" onclick="go('home')">🏠 Back home</button> <button class="pill pink" onclick="resetAll()">🗑️ Reset progress</button></div>
+  <p class="center" style="color:var(--ink-soft);font-size:.85rem;font-weight:700">Saved on this device in your browser — no account needed 💙</p>`;
+    }
+    function resetAll() {
+      if (confirm('Reset ALL progress, scores, and flashcard marks? This cannot be undone.')) { S = { cards: {}, hist: [] }; save(); go('progress') }
+    }
+
+    render();
+  </script>
+</body>
+
+</html>
