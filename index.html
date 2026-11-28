@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>☁️</title>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -38,7 +38,7 @@
     }
 
     body {
-      font-family: 'Nunito', 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+      font-family: 'Mali', 'Comic Sans MS', cursive;
       color: var(--ink);
       background: linear-gradient(180deg, #d8eeff 0%, #eef7ff 45%, var(--cream) 100%);
       min-height: 100vh;
@@ -49,7 +49,7 @@
     h2,
     h3,
     .fun {
-      font-family: 'Fredoka', 'Nunito', 'Trebuchet MS', system-ui, sans-serif
+      font-family: 'Mali', 'Comic Sans MS', cursive
     }
 
     button {
@@ -154,7 +154,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-family: 'Fredoka', sans-serif;
+      font-family: 'Mali', 'Comic Sans MS', cursive;
       font-weight: 700;
       font-size: 1.3rem;
       color: var(--sky-d);
@@ -372,7 +372,7 @@
 
     .stat b {
       display: block;
-      font-family: 'Fredoka', sans-serif;
+      font-family: 'Mali', 'Comic Sans MS', cursive;
       font-size: 1.8rem
     }
 
@@ -514,7 +514,7 @@
       height: 30px;
       display: grid;
       place-items: center;
-      font-family: 'Fredoka', sans-serif
+      font-family: 'Mali', 'Comic Sans MS', cursive
     }
 
     .opt.right {
@@ -632,7 +632,7 @@
     }
 
     .face.back .txt {
-      font-family: 'Fredoka', sans-serif;
+      font-family: 'Mali', 'Comic Sans MS', cursive;
       font-size: 2rem;
       color: #6b46c1
     }
@@ -669,7 +669,7 @@
       margin: 10px auto;
       display: grid;
       place-items: center;
-      font-family: 'Fredoka', sans-serif;
+      font-family: 'Mali', 'Comic Sans MS', cursive;
       font-size: 2.2rem;
       font-weight: 700;
       color: var(--sky-d);
@@ -1516,6 +1516,624 @@
     const CARDS = [];
     SUBJECTS.forEach((s, si) => s.c.forEach(x => CARDS.push({id: CARDS.length, si, subj: s.n, topic: x[0], term: x[1], def: x[2]})));
 
+    /* ============ STS additions from 0001(2).txt ============
+       Added AFTER the original cards so saved progress stays matched. */
+    (function () {
+      const si = SUBJECTS.findIndex(s => s.n === "Science, Technology & Society");
+
+      /* fuller definitions for cards that already exist: [current term, new definition, new term (optional)] */
+      [
+        ["Robert Hooke", "Discovered the cell from a cork made from the bark of an oak tree and coined the term 'cell' (cellulae), meaning small room."],
+        ["Angiosperms", "Flowering plants; the most abundant and widely distributed plants, bearing fruit that protects the seed."],
+        ["Tubers", "Underground stems storing food; the 'eyes' are stem nodes, each with a cluster of buds, e.g., potato."],
+        ["Eutrophication", "Algal bloom due to high nutrients in water; decomposing dead algae then reduce the oxygen."],
+        ["Lysosomes", "The 'suicidal bag' or garbage collector: membranous sacs of hydrolytic enzymes that digest bacteria, foreign substances and worn-out cell parts."],
+        ["R.A. 8749|Philippine Clean Air Act", "Enacted June 23, 1999 to protect and preserve the environment and ensure sustainable development of natural resources."],
+        ["R.A. 9513|Renewable Energy Act of 2008", "Law accelerating renewable energy development through fiscal and non-fiscal incentives to private investors and equipment manufacturers, fabricators and suppliers."],
+        ["R.A. 10844", "Signed May 23, 2016, it created the DICT, the primary executive body that plans, develops and promotes the national ICT development agenda."],
+        ["Arthropoda", "Animal phylum with jointed legs and segmented bodies: insects (mosquito, butterfly), crustaceans (crab, shrimp, lobster), arachnids (spider), centipedes and millipedes."],
+        ["Nematoda", "Roundworms; unsegmented, e.g., pinworm, Ascaris, hookworm and filarial worm."],
+        ["Platyhelminthes", "Flatworms with soft unsegmented tissues, e.g., flukes, tapeworms and planaria."],
+        ["Annelida", "Segmented worms such as earthworms (hermaphroditic) and leeches (which promote anticoagulation)."],
+        ["Echinodermata", "Spiny-bodied animals: sea star, sea urchin, sand dollar, sea cucumber and brittle star."],
+        ["Gymnosperms", "Cone-bearing plants, e.g., conifers, with 'naked seeds' not enclosed by fruit."],
+        ["Carpel|Pistil", "Female part of a flower: stigma, style and ovary. The ovary becomes the fruit and the ovule becomes the seed."],
+        ["Runners|Stolon", "Horizontal stems with new roots and shoots at the nodes, e.g., strawberry, Bermuda grass and bamboo grass."],
+        ["Fragmentation", "Separated pieces of the parent can develop into an individual, e.g., sea star and flatworms."],
+        ["Brain Stem", "Made of the midbrain, pons and medulla oblongata; connects brain and spinal cord and controls breathing, heart rate, blood pressure and swallowing."],
+        ["Hypertonic Solution", "Water goes outside the cell, which shrinks, shrivels or dehydrates."],
+        ["Integumentary System", "Body covering (nail, skin, hair) that protects us from UV rays; skin is the largest organ."],
+        ["Decomposers", "Organisms such as bacteria and fungi that break down dead organisms.", "Decomposers|Saprophytes"],
+        ["Phenotype", "The physical appearance of an organism, e.g., green, tall, short, straight or kinky."],
+        ["Homologous Structures", "Organs with similar structure but different functions, e.g., human arm, cat leg, seal flipper and bat wing."],
+        ["Jupiter", "The largest planet, with 92 moons, including the four Galilean moons: Io, Europa, Ganymede and Callisto."],
+        ["Meteorite", "A meteoroid that hits the land (asteroid → meteoroid → meteor → this)."],
+        ["Igneous Rock", "Rock formed from hardened magma or lava through crystallization."],
+        ["Thermosphere", "Hottest layer of the atmosphere, where auroras are observed (australis in the south, borealis in the north)."],
+        ["Stratosphere", "Atmospheric layer where the ozone (O3) layer, our protection against UV rays, is found."],
+        ["Amihan", "Philippine northeast monsoon (cold and dry), September to June."],
+        ["Habagat", "Philippine southwest monsoon (warm and humid), July to August."],
+        ["Compound", "Substance formed by chemical combination of two or more types of atoms that can be broken down chemically, e.g., water (H2O: two hydrogen, one oxygen), CO2, table sugar (C12H22O11) and table salt (NaCl)."],
+        ["Element", "Pure substance made of only one type of atom that cannot be broken down chemically, e.g., oxygen gas, hydrogen gas, sodium metal, iodine crystals and pure gold."],
+        ["Covalent Bond", "Bonding of two or more non-metals, e.g., H2O, CH4 and CO2."],
+        ["Ionic Bond", "Bonding between metals and non-metals, e.g., NaCl and NaF."],
+        ["Suspension", "Mixture with larger particles that eventually settle out, e.g., chocolate milk and orange juice."],
+        ["Plasma", "The 4th state of matter: a very hot, superheated gas of nuclei and electrons."],
+        ["Synthesis Reaction", "Two or more simple substances combine to form a single product (A + B → AB)."],
+        ["Exothermic Reaction", "Reaction that releases energy (A + B → AB + energy, or AB → A + B + energy)."],
+        ["Endothermic Reaction", "Reaction that needs energy (AB + energy → A + B, or A + B + energy → AB)."],
+        ["Law of Inertia", "Newton's first law: an object stays at rest or in uniform straight-line motion unless acted upon by an unbalanced external force."],
+        ["Dispersion", "Separation of white light by a prism into bands of colors, as in a rainbow (ROYGBIV)."],
+        ["Golgi Apparatus", "Packaging factory of the cell; its shipping and receiving center that manufactures, processes and packages macromolecules."],
+        ["Chloroplasts", "Organelles with chlorophyll (green pigment), found in plants and not animals; the sites of photosynthesis."],
+        ["Livor Mortis", "Postmortem change where blood settles because of gravity, turning skin pinkish, bluish or blotchy.", "Livor Mortis|Hypostasis"],
+        ["Rigor Mortis", "Postmortem chemical changes make muscles rigid; afterwards they break down and become flaccid."],
+        ["Nanoscience", "Study of materials of nanometer size, one billionth of a meter (Royal Society, 1994); combines solid state and synthetic chemistry, molecular biology, solid state physics, engineering and scanning tunneling microscopy."],
+        ["PAGASA", "Agency established by Presidential Decree No. 49, s. 1972, to provide environmental protection and use scientific knowledge to ensure the safety of the people."]
+      ].forEach(([term, def, newTerm]) => {
+        const c = CARDS.find(x => x.si === si && x.term === term);
+        if (c) {c.def = def; if (newTerm) c.term = newTerm}
+      });
+
+      /* new cards: [topic, term, definition] */
+      const L = "Life Science", H = "Human Systems", G = "Ecology & Genetics", A = "Astronomy & Earth", P = "Chemistry & Physics", C = "Cell & STS";
+      [
+        [L, "Hierarchy of Life", "The sequence atom, molecule, organelle, cell, tissue, organ, system and organism."],
+        [L, "Cilia", "Hair-like structures found on some cells."],
+        [L, "Flagellum|Flagella", "Tail-like structure found on some cells."],
+        [L, "Virus", "Not living; inert chemicals whose DNA or RNA is protected by a capsid."],
+        [L, "Taxonomic Classification|Levels of Taxonomy", "Domain, Kingdom, Phylum, Class, Order, Family, Genus, Species ('Dear King Philip, Come Over For Good Spaghetti')."],
+        [L, "Binomial Nomenclature", "Naming system for organisms proposed by Carolus Linnaeus."],
+        [L, "Archaebacteria", "Kingdom under Domain Archaea whose members live even in severe environments, e.g., methanogens, halophiles and thermophiles."],
+        [L, "Eubacteria|Monera", "Kingdom of the true bacteria under Domain Bacteria, e.g., Streptococcus."],
+        [L, "Eukarya|Domain Eukarya", "Domain that includes protists, fungi, animals and plants."],
+        [L, "Protista", "Kingdom of diatoms, algae, Entamoeba histolytica (amoebiasis) and Plasmodium (malaria)."],
+        [L, "Fungi", "Kingdom of molds, mushrooms, yeasts and microsporidia."],
+        [L, "Animalia", "Kingdom divided into two major groups: those with and without backbones."],
+        [L, "Invertebrates", "Animals with no backbones."],
+        [L, "Vertebrates", "Animals that have backbones."],
+        [L, "Molting|Ecdysis", "Process in which insects shed their old cuticle to grow in size."],
+        [L, "Chordata", "Phylum that includes fish, amphibians, reptiles, birds and mammals."],
+        [L, "Pisces|Fish", "Chordates with scales, gills and fins, e.g., sharks and lampreys."],
+        [L, "Amphibia|Amphibians", "Class whose name means 'two lives', e.g., frogs and salamanders."],
+        [L, "Reptilia|Reptiles", "Class whose name means 'creeping'; egg-laying, scaly animals such as crocodiles, snakes and turtles."],
+        [L, "Aves|Birds", "Class with two scaly legs, wings and feathers, e.g., penguin and ostrich."],
+        [L, "Mammalia|Mammals", "Class with mammary glands, hair and milk, e.g., human, platypus and marsupials."],
+        [L, "Walrus", "Marine mammal with long ivory tusks that lives in the arctic."],
+        [L, "Plantae", "Kingdom split into two big groups: those with and without tissues that transport water and food."],
+        [L, "Botany", "The study of plants."],
+        [L, "Nonvascular Plants", "Plants without tissues to transport water and food."],
+        [L, "Vascular Plants", "Plants with xylem and phloem; they may be seedless or seed-bearing."],
+        [L, "Seedless Vascular Plants", "Plant group with transport tissues but no seeds, e.g., ferns."],
+        [L, "Flower", "Reproductive organ of a flowering plant."],
+        [L, "Cross Pollination", "Transfer of pollen from one plant to another plant."],
+        [L, "Self Pollination", "Pollen transfer within the same flower or plant."],
+        [L, "Sepals|Calyx", "Flower parts that protect the bud before it opens."],
+        [L, "Petals|Corolla", "Flower parts that often attract a particular pollinator."],
+        [L, "Ovary", "Part of the pistil that becomes the fruit."],
+        [L, "Ovule", "Flower structure that becomes the seed."],
+        [L, "Receptacle", "Part at the base of a flower where the other flower parts are attached."],
+        [L, "Vegetative Reproduction|Asexual Reproduction", "Plant reproduction through runners, tubers, rhizomes, bulbs, corms or roots instead of sex cells."],
+        [L, "Bulbs", "Shortened, compressed underground stems, e.g., onion and garlic."],
+        [L, "Corms", "Underground stems such as taro (Colocasia)."],
+        [L, "Underground Roots|Roots", "Vegetative parts such as carrots, sweet potatoes (camote) and cassava."],
+        [L, "Anatomy", "Study of body parts and their location."],
+        [L, "Physiology", "Study of the functions of body parts."],
+        [L, "Biochemistry", "Study of chemical processes and transformations in living organisms."],
+        [L, "Microbiology", "Study of microorganisms."],
+        [L, "Mycology", "Study of fungi."],
+        [L, "Phycology", "Study of algae."],
+        [L, "Parasitology", "Study of parasites and their hosts."],
+        [L, "Zoology", "Study of animals."],
+        [L, "Ethology", "Branch of zoology on animal behavior."],
+        [L, "Ichthyology", "Branch of zoology on fishes."],
+        [L, "Ornithology", "Branch of zoology on birds."],
+        [L, "Entomology", "Branch of zoology on insects."],
+
+        [H, "Digestive System", "System that handles the physical and chemical breakdown of food."],
+        [H, "Accessory Organs", "Digestive helpers: salivary gland, liver, gall bladder and pancreas."],
+        [H, "Reproductive System", "System involving the union of sex cells (gametes) to form a zygote."],
+        [H, "Physical Digestion|Mechanical Digestion", "Breaking food down by chewing it in the mouth."],
+        [H, "Chemical Digestion", "Breakdown of large food molecules by enzymes."],
+        [H, "Mouth", "Where the digestive tract begins and food is chewed."],
+        [H, "Pharynx|Throat", "Passageway for both air and food."],
+        [H, "Esophagus", "Passes food from the throat to the stomach."],
+        [H, "Stomach", "Organ where food mixes with gastric juices."],
+        [H, "Chyme", "Mixed food and gastric juices."],
+        [H, "Large Intestine|Colon", "Absorbs water, is where vitamin K is produced, and ends in the rectum."],
+        [H, "Anus", "Passageway in defecation."],
+        [H, "Salivary Gland", "Accessory digestive organ that produces saliva."],
+        [H, "Circulatory System", "System that transports blood to the parts of the body."],
+        [H, "Heart", "Organ that pumps blood."],
+        [H, "Vein", "Vessel that brings blood back to the heart."],
+        [H, "Artery", "Vessel that brings blood away from the heart."],
+        [H, "Blood", "Contains RBCs, WBCs, platelets and plasma."],
+        [H, "Hemoglobin", "Makes red blood cells (red corpuscles) red."],
+        [H, "Vitamin K", "Vitamin needed for blood clotting."],
+        [H, "Calcium", "Mineral needed for blood clotting."],
+        [H, "Vitamin B12", "Vitamin needed for red blood cell production."],
+        [H, "Respiratory System", "Supplies the body with oxygen and releases CO2 as waste."],
+        [H, "Inspiration|Inhalation", "Breathing in; takes in oxygen."],
+        [H, "Expiration|Exhalation", "Breathing out; releases CO2."],
+        [H, "Nose", "Warms and moistens air and traps dirt."],
+        [H, "Larynx|Voice Box", "Contains the vocal cords; forms the Adam's apple in males."],
+        [H, "Trachea|Windpipe", "Tube that carries air from the voice box toward the lungs."],
+        [H, "Lungs", "Main organ of the respiratory system."],
+        [H, "Endocrine System", "Regulates the body and maintains homeostasis through hormones, e.g., insulin from the pancreas."],
+        [H, "Fertilization", "Union of sperm and egg (ovum), the gametes, forming a zygote."],
+        [H, "In Vitro Fertilization|IVF", "Sperm and ovum meet inside a test tube."],
+        [H, "In Vivo Fertilization", "Sperm and ovum meet inside the body."],
+        [H, "Nervous System", "Controls sensory and motor functions, memory and emotions; includes the brain and spinal cord."],
+        [H, "Neurons", "Basic units of the nervous system."],
+        [H, "Skeletal System", "Protects and supports the body, makes blood cells in the marrow, and stores calcium and phosphorus; 206 bones in adults."],
+        [H, "Muscular System", "Moves limbs and other body parts, and moves substances through the body."],
+        [H, "Skeletal Muscle", "Voluntary muscle found in the limbs."],
+        [H, "Excretory System", "Removes metabolic waste from the body."],
+        [H, "Kidney", "Main excretory organ; produces urine."],
+        [H, "Isotonic Solution", "Solution with no net movement of water into or out of the cell."],
+
+        [G, "Ecology", "The study of ecosystems."],
+        [G, "Ecosystem", "Relationship between living and non-living things."],
+        [G, "Biotic Components|Biotic", "The living parts of an ecosystem."],
+        [G, "Abiotic Components|Abiotic", "The non-living parts of an ecosystem."],
+        [G, "Consumers|Heterotrophs", "Organisms that obtain food from other organisms."],
+        [G, "Herbivores", "Plant eaters."],
+        [G, "Carnivores", "Animals that feed on other animals."],
+        [G, "Omnivores", "Animals that feed on both plants and animals."],
+        [G, "Scavengers", "Feed on decaying and necrotic matter, e.g., vultures."],
+        [G, "Competition", "Ecological relationship in which organisms vie for the same limited resources."],
+        [G, "Predation", "Ecological relationship in which one organism hunts and eats another."],
+        [G, "Symbiosis", "Close relationship that includes mutualism, parasitism and commensalism."],
+        [G, "Genetics", "Study of genes and heredity."],
+        [G, "Homozygous", "Having two identical alleles, e.g., HH, TT or tt."],
+        [G, "Heterozygous", "Having two different alleles, e.g., Hh or Tt."],
+        [G, "Law of Dominance", "Mendel's law: with S (straight) dominant over s (kinky), SS and Ss are straight and only ss is kinky."],
+        [G, "Dominant Gene", "The 'working gene' that prevents the expression of the other gene."],
+        [G, "Recessive Gene", "The 'non-working gene' that is masked, showing only when homozygous."],
+        [G, "Biotechnology", "Modification of biological processes through human intervention."],
+        [G, "Genetic Engineering", "Biotechnology that produces GMOs or transgenic organisms."],
+
+        [A, "Astronomy", "Study of everything in the universe."],
+        [A, "Revolution", "Planetary motion around the sun: eastward (west to east, counterclockwise)."],
+        [A, "Rotation", "Spinning on an axis: eastward for planets except Venus and Uranus."],
+        [A, "Terrestrial Planets|Inner Planets", "Group made up of Mercury, Venus, Earth and Mars."],
+        [A, "Jovian Planets|Outer Planets|Gas Planets", "Group made up of Jupiter, Saturn, Uranus and Neptune."],
+        [A, "Earth", "Third planet, whose shape is an oblate spheroid."],
+        [A, "Mars", "The red planet, with two small moons: Phobos and Deimos."],
+        [A, "Asteroid Belt", "Region located between Mars and Jupiter."],
+        [A, "Saturn", "Planet with spectacular rings of ice, rocks and dust; it has 83 moons."],
+        [A, "Uranus", "Outer planet that, along with Venus, is the exception to eastward rotation."],
+        [A, "Neptune", "The eighth planet from the sun."],
+        [A, "Pluto", "Counted as a planet from 1930 to 2006, now a dwarf planet in the Kuiper belt with 5 moons: Charon, Nix, Hydra, Kerberos and Styx."],
+        [A, "Moon|Luna", "Has 1/6 of Earth's gravity and about 1/4 of its size."],
+        [A, "Phases of the Moon", "New, waxing crescent, first quarter, waxing gibbous, full, waning gibbous, last quarter and waning crescent."],
+        [A, "Spring Tide", "Tide that brings the highest high tide and lowest low tide."],
+        [A, "Neap Tide", "Tide with lower high tides and higher low tides."],
+        [A, "Apogee", "When the moon is farthest from Earth."],
+        [A, "Apollo 11", "First successful manned mission to the moon."],
+        [A, "Neil Armstrong and Buzz Aldrin|Armstrong and Aldrin", "The first men on the moon (July 16, 1969, 8:18 PM)."],
+        [A, "Sun", "Medium-sized star that is white in color."],
+        [A, "Nuclear Fusion", "Process that powers the sun: H + H = He + energy."],
+        [A, "Perihelion", "When Earth is closest to the sun."],
+        [A, "Aphelion", "When Earth is farthest from the sun."],
+        [A, "Asteroid", "Rocky body from which meteoroids are chipped off."],
+        [A, "Meteoroid", "Small debris chipped off from an asteroid."],
+        [A, "Meteor", "What a meteoroid is called when it enters the atmosphere."],
+        [A, "Comet", "Small body of rock, iron, ice, methane, ammonia and CO2 orbiting the sun, with a tail pointing away from it."],
+        [A, "Halley's Comet", "Appears every 76 years."],
+        [A, "Star", "A ball of hydrogen and helium."],
+        [A, "Blue", "The hottest star color."],
+        [A, "Red", "The coolest star color."],
+        [A, "Constellation", "Group of stars forming a recognizable pattern, e.g., Ursa Minor and Orion."],
+        [A, "Polaris|Northern Star|North Star", "Star of Ursa Minor (Little Bear)."],
+        [A, "Stephenson 2-18", "The largest known star."],
+        [A, "Triassic Period|Triassic", "Period (248-213 million years ago) that saw the appearance of the first dinosaurs and mammals."],
+        [A, "Jurassic Period|Jurassic", "The Age of Dinosaurs, 213-145 million years ago."],
+        [A, "Crust", "Outermost layer of the solid Earth; either oceanic or continental."],
+        [A, "Mantle", "Rocky layer of the Earth made up of Si, O, Fe, Mg and Ca."],
+        [A, "Lithosphere", "The crust plus the upper mantle."],
+        [A, "Core", "Innermost central part of the Earth."],
+        [A, "Outer Core", "Liquid layer made primarily of iron and nickel."],
+        [A, "Inner Core", "Solid, innermost layer made primarily of iron."],
+        [A, "Continental Drift Theory", "Wegener's theory, supported by the jigsaw-like shapes of South America and Africa."],
+        [A, "Pangaea|Pangea", "The supercontinent."],
+        [A, "Earthquake", "Any ground movement due to volcanic eruption or tectonic plate movement."],
+        [A, "Foreshock", "Shaking that comes before the main quake (first in the three-part sequence)."],
+        [A, "Mainshock", "The principal quake in an earthquake sequence."],
+        [A, "Aftershock", "Shaking that follows the main quake (last in the three-part sequence)."],
+        [A, "Focus", "Point of origin where fault movement happens."],
+        [A, "Magnitude", "Measurement of the energy released by an earthquake."],
+        [A, "Intensity", "Measure of an earthquake's damage and people's reaction."],
+        [A, "Mineral", "Naturally occurring inorganic crystalline substance with an ordered arrangement of atoms and a specific chemical composition."],
+        [A, "Hardness", "A mineral's resistance to scratching."],
+        [A, "Mohs Scale of Hardness|Moh's Scale|Mohs Scale", "1 talc, 2 gypsum, 3 calcite, 4 fluorite, 5 apatite, 6 orthoclase, 7 quartz, 8 topaz, 9 corundum, 10 diamond."],
+        [A, "Talc", "Softest mineral on the hardness scale (1)."],
+        [A, "Diamond", "Hardest mineral on the hardness scale (10)."],
+        [A, "Rocks", "Generally classified into igneous, sedimentary and metamorphic."],
+        [A, "Sedimentary Rock", "Rock formed by layers of sediments; coal is an example."],
+        [A, "Peat", "Decayed vegetation; a stage of coal."],
+        [A, "Lignite", "Soft brown coal, the lowest rank."],
+        [A, "Bituminous Coal|Bituminous", "Black coal ranked between the soft brown and the highest-heat types."],
+        [A, "Weathering", "The breaking of rocks."],
+        [A, "Erosion", "Removal of solids, usually through transport by wind and water."],
+        [A, "Hydrosphere", "Earth's water, including its oceans."],
+        [A, "Five Oceans|PAISA", "Pacific, Atlantic, Indian, Southern (Antarctic) and Arctic."],
+        [A, "Meteorology", "Study of the atmosphere."],
+        [A, "Troposphere", "Lowermost layer of the atmosphere."],
+        [A, "Exosphere", "Outermost layer of the atmosphere."],
+        [A, "CFCs|Chlorofluorocarbons", "Chemicals that destroy the ozone layer."],
+        [A, "HFCs|Hydrofluorocarbons", "Alternative chemicals that replaced the ozone-destroying ones."],
+        [A, "Magnetosphere", "Earth's magnetic field that protects it from charged particles such as solar flares and solar winds."],
+        [A, "Typhoon", "Storm name used in the Pacific Ocean."],
+        [A, "Cyclone", "Storm name used in the Indian Ocean."],
+        [A, "Hurricane", "Storm name used in the Atlantic Ocean."],
+        [A, "Clouds", "Made of water and classified by shape and altitude."],
+        [A, "Cumulonimbus", "Clouds that bring thunderstorms."],
+        [A, "Monsoons", "Seasonal changes due to changing winds."],
+        [A, "Acid Rain", "Air pollution effect caused by NOx and SOx."],
+        [A, "Greenhouse Effect", "A thermal blanket: CO2 and other gases accumulate and trap heat from the sun."],
+        [A, "Global Warming", "Rapid temperature increase from rising atmospheric CO2."],
+        [A, "Point Source Pollution", "Water pollution with an easily identified source, such as factory pipelines or septic tanks."],
+        [A, "Non-point Source Pollution", "Water pollution whose source cannot be identified or comes from many places."],
+
+        [P, "Atom", "Building block of matter, with protons (+), neutrons (0) and electrons (-)."],
+        [P, "Non-Matter", "Does not occupy space and has no mass."],
+        [P, "Pure Substance", "Matter made of the same type of atom or molecule, with exact properties and composition (elements and compounds)."],
+        [P, "Oganesson|Og", "Element number 118."],
+        [P, "Metals", "Usually solid, good conductors of heat and electricity, e.g., copper and iron; all exist as solids except mercury and gallium."],
+        [P, "Non-metals", "Poor conductors of heat and electricity, e.g., oxygen, carbon, bromine and sulfur."],
+        [P, "Metalloids", "Elements with properties of both metals and non-metals."],
+        [P, "Alcohol", "Class of organic compound with a hydroxyl group bonded to an alkyl group."],
+        [P, "Mixture", "Two or more substances physically combined without chemical bonding."],
+        [P, "Homogeneous Mixture", "Combination with a single phase, e.g., sugar or salt solution."],
+        [P, "Heterogeneous Mixture", "Combination whose components are visibly distinct, e.g., salad, gravel, macaroni, soup and cake."],
+        [P, "Solid", "Definite shape and volume; tightly packed particles with very little energy that vibrate in place."],
+        [P, "Liquid", "Definite volume but no definite shape; loosely packed particles with medium energy that flow around each other."],
+        [P, "Gas", "No definite shape or volume; particles move freely with lots of energy."],
+        [P, "Physical Change", "Chemical composition stays the same; only size, shape, amount or state changes, e.g., tearing paper, chopping wood or breaking rock."],
+        [P, "Chemical Change", "Composition is altered by a reaction, e.g., iron reacting with oxygen in the air to form rust."],
+        [P, "Freezing", "Change of state from liquid to solid."],
+        [P, "Melting", "Change of state from solid to liquid."],
+        [P, "Evaporation", "Change of state from liquid to gas."],
+        [P, "Condensation", "Change of state from gas to liquid, as in cloud formation before precipitation."],
+        [P, "Decomposition Reaction|Decomposition", "A single reactant breaks into two or more products (AB → A + B)."],
+        [P, "Substitution Reaction|Substitution|Single Replacement", "A more active element replaces a less active one (AB + C → AC + B)."],
+        [P, "Double Decomposition|Double Replacement", "Two substances interchange parts to form two new ones (AB + CD → AD + CB)."],
+        [P, "Acids", "Substances with a pH below 7."],
+        [P, "Bases", "Substances with a pH above 7."],
+        [P, "Neutral", "Describes a pH value of exactly 7."],
+        [P, "Physics", "Study of matter and energy and their relationship."],
+        [P, "Second", "Base unit of time (symbol s)."],
+        [P, "Gram|Grams", "Basic unit for measuring mass."],
+        [P, "Meter|Metre", "Base unit of distance (symbol m)."],
+        [P, "Pascal", "Basic unit of pressure (symbol Pa)."],
+        [P, "Mass", "Quantity of matter in an object, measured in kg."],
+        [P, "Weight", "The pull of gravity, measured in newtons."],
+        [P, "Motion", "A continuous change in position."],
+        [P, "Law of Acceleration", "Newton's second law: when enough force is applied, the object accelerates."],
+        [P, "Energy", "The capacity to do work."],
+        [P, "Potential Energy", "Energy at rest, with the potential to fall or move."],
+        [P, "Kinetic Energy", "Energy in motion."],
+        [P, "Conservation of Energy|Law of Conservation of Energy", "Energy cannot be created or destroyed, only transformed."],
+        [P, "Thermodynamics", "Study of heat and its transformation into other forms of energy."],
+        [P, "Heat|Thermal Energy", "Transfers from an object of higher temperature to one of lower temperature."],
+        [P, "Radiation", "Heat transfer through rays or waves from a very hot object."],
+        [P, "Light", "Travels at 3.0 x 10^8 m/s, faster than sound; fastest in a vacuum, then gas, liquid and solid."],
+        [P, "Scattering", "Spreading of violet and blue light that makes the sky blue; red is scattered at sunrise and sunset."],
+        [P, "Diffraction", "Bending of light as it passes an obstruction such as a small slit."],
+        [P, "Interference", "Overlapping of light waves, seen in the colors of soap bubbles and oil films."],
+        [P, "Reflection", "Light bouncing off an object."],
+        [P, "Refraction", "Light changing direction as it passes through a medium."],
+        [P, "Sound", "Mechanical wave that is fastest in solids, then liquids, then gases, and cannot travel in a vacuum."],
+
+        [C, "Science", "Intellectual and practical activity of systematically studying the structure and behavior of the physical and natural world."],
+        [C, "R.A. 2067|Science Act of 1958", "Law to integrate, coordinate and intensify scientific and technological research and development and to foster invention."],
+        [C, "R.A. 3589", "1963 law amending the Science Act: modified the national science board, institute and atomic energy commission, and extended tax exemptions to private schools for scientific purposes."],
+        [C, "R.A. 5207", "Law on licensing and regulating atomic energy facilities and materials, including liability for nuclear damage."],
+        [C, "P.D. 334|Presidential Decree No. 334", "1973 decree creating the Philippine National Oil Company."],
+        [C, "R.A. 8792|Electronic Commerce Act|E-Commerce Act", "2000 law recognizing electronic commercial and non-commercial transactions and documents, with penalties for unlawful use."],
+        [C, "R.A. 10612", "Law expanding the S&T Scholarship Program and strengthening science and math teaching in secondary schools."],
+        [C, "Robot", "Actuated mechanism programmable in two or more axes, with some autonomy, that moves in its environment to do tasks."],
+        [C, "Service Robot", "Performs useful tasks for humans or equipment, excluding industrial automation."],
+        [C, "Personal Robot", "Robot for non-commercial tasks, usually used by laypersons."],
+        [C, "Environmental Education", "Process of exploring environmental issues, problem solving and acting to improve the environment through informed decisions."],
+        [C, "CHON|Carbon Hydrogen Oxygen Nitrogen", "Four elements that make up about 98% of living matter."],
+        [C, "Oxygen", "Most abundant element in the cell."],
+        [C, "Macromolecules", "Carbohydrates, nucleic acids, proteins and lipids."],
+        [C, "Chemical Substances|Chemicals", "According to the chemical basis of life, the cell consists entirely of these."],
+        [C, "Plasma Membrane|Cell Membrane", "Semipermeable boundary that controls the passage of nutrients and waste."],
+        [C, "Nucleus", "Genetic library and command center; holds most genes and is the largest organelle in an animal cell."],
+        [C, "Nucleolus", "Structure inside the nucleus that synthesizes ribosomes."],
+        [C, "Cytoplasm|Cytosol", "Jelly-like fluid of water, salts, proteins, fats and carbohydrates where organelles are located."],
+        [C, "Ribosomes", "Protein factories of the cell."],
+        [C, "Free Ribosomes", "Make proteins needed in the cytosol."],
+        [C, "Bound Ribosomes", "Make proteins for membranes and for export outside the cell."],
+        [C, "Endoplasmic Reticulum", "Biosynthetic factory: folded membranes continuous with the nuclear envelope that serve as transport channels."],
+        [C, "ATP|Adenosine Triphosphate", "Energy currency of the cell."],
+        [C, "Cellular Respiration", "Process that releases energy from food."],
+        [C, "Photosynthesis", "Uses sunlight, water and CO2 to make glucose, releasing oxygen as waste."],
+        [C, "Cell Wall", "Protective layer located outside the cell membrane."],
+        [C, "Cellulose", "Material of the plant cell wall."],
+        [C, "Central Vacuole", "Plant structure storing water and organic compounds; can take up 30-90% of cell volume."],
+        [C, "Cytoskeleton", "Network of fibers giving mechanical support."],
+        [C, "Microfilament|Actin Filament", "Thinnest cytoskeleton fiber (actin), used in cytokinesis, amoeboid movement and shape changes."],
+        [C, "Intermediate Filament", "Cytoskeleton fiber made of keratin."],
+        [C, "Microtubules", "Cytoskeleton fibers made of tubulin."],
+        [C, "Algor Mortis", "Cooling of the body to the temperature of the environment."]
+      ].forEach(([topic, term, def]) => CARDS.push({id: CARDS.length, si, subj: SUBJECTS[si].n, topic, term, def}));
+    })();
+
+    /* ============ additions from BECED SESSION 1 AM (March 2027) ============
+       Added AFTER the earlier cards so saved progress stays matched. */
+    (function () {
+      const si = SUBJECTS.findIndex(s => s.n === "Early Math, Literature & Literacy");
+      const find = term => CARDS.find(x => x.si === si && x.term === term);
+
+      /* listening cards get their own topic */
+      ["Appreciative Listening", "Empathic Listening", "Discerning Listening", "Comprehensive Listening", "Evaluative Listening"]
+        .forEach(t => {const c = find(t); if (c) c.topic = "Listening Proficiency"});
+
+      /* fuller definitions for cards that already exist: [current term, new definition, new term (optional)] */
+      [
+        ["Rational Counting", "Matching each numeral name in order to an object in a group: one number name per object, in the correct order, starting with any item, and the last name used tells how many."],
+        ["Kumon Method", "Math method developed in 1954 by Toru Kumon, a father whose self-study worksheets let his son master high-school math independently; very small steps from basic counting to high-school topics, without direct instruction."],
+        ["Montessori Mathematics", "Curriculum using sensitive periods (especially ages 2-6) and hands-on materials, with lessons that adapt to all learning styles and abilities so there is neither boredom nor frustration."],
+        ["Alphabet Books", "Books that teach letter recognition, letter sounds, vocabulary and language, showing upper and lowercase letters, e.g., Chicka Chicka Boom Boom, Eating the Alphabet, I Stink."],
+        ["Big Books", "Oversized picture books for group reading, best read on a story easel; fragile, often expensive and common in preschool."],
+        ["Board Books|Tactile Books", "Small, durable cardboard books for infants and toddlers, sometimes with textures or flaps, e.g., Black on White, Baby Faces, Pat the Bunny, Where Is Baby's Belly Button?"],
+        ["Concept Books", "Simple, visual, sometimes wordless books on ideas such as color, shape, size, opposites and time, e.g., Lemons Are Not Red; Up, Down and Around."],
+        ["Counting Books", "Books presenting numbers numerically and in words with pictures of quantity and grouping, e.g., Fish Eyes, Pete the Cat and His Four Groovy Buttons, Ten Black Dots."],
+        ["Easy-to-Read Books", "Low-vocabulary, well-illustrated stories for new decoders that build fluency, confidence and enjoyment, e.g., Hop on Pop, Can I Play Too?, Bob Books."],
+        ["Picture Books", "Fully illustrated books (usually 32 pages) where text and images tell a story, e.g., Pete the Cat, Brown Bear Brown Bear, Goodnight Moon."],
+        ["Toy Books|Moveable Books", "Interactive pop-up, lift-the-flap or sound books that need supervision due to small parts, e.g., Peek-a-Baby, Builder Bugs, Gallop!"],
+        ["Picture Dictionary", "Books presenting words by theme with pictures to build vocabulary and sight words, e.g., Richard Scarry's Best Word Book Ever.", "Picture Dictionary|Word Books"],
+        ["Traditional Literature", "Literature with no known author, handed down orally, explaining a personal or historical event with lessons to learn."],
+        ["Folktale", "Story handed down orally that grows out of people's lives and imaginations, e.g., Ibong Adarna and Alibaba and the 40 Thieves."],
+        ["Fairy Tale", "Magic tale with enchanted characters, plots or settings (fairies, elves, witches, talking mirrors), usually ending 'happily ever after'."],
+        ["Myth", "Creation story explaining the origins of the world and natural phenomena, often with gods and goddesses, e.g., Malakas at Maganda."],
+        ["Epic", "Long narrative cycle clustering around a single hero, originally featuring gods, e.g., Biag ni Lam-ang and the Odyssey."],
+        ["Fable", "Simple animal tale teaching a moral lesson or universal truth at its close, traditionally attributed to Aesop."],
+        ["Riddle", "A statement, question or phrase with a double or veiled meaning, e.g., 'Kaisa-isang plato, kita sa mundo.'"],
+        ["Nursery Rhyme", "The simplest form of poetry for children, e.g., Mother Goose rhymes, The Wheels on the Bus, Jack and Jill."],
+        ["Narrative Poem", "Poem that tells a story in verse, often ancient and meant to be recited, e.g., The Iliad, The Odyssey and Annabel Lee."],
+        ["Fiction", "A deliberately fabricated account of something; a literary work based on imagination rather than fact."],
+        ["Biography", "All the events occurring in a person's life, e.g., accounts of Abraham Lincoln or Jose Rizal."],
+        ["Aldhelm", "First man who wrote lesson books for children, called De Septenario (Anglo-Saxon Period, 640-709)."],
+        ["Johann Gutenberg|Gutenberg", "Invented the printing press in the 15th century.", "Johann Gutenberg|Gutenberg|John Gutenberg"],
+        ["William Caxton|Caxton", "Published the Boke of Curtayse on proper manners and morals; also produced Aesop's Fables, Robin Hood and King Arthur."],
+        ["Hornbook", "16th-century wooden paddle covered with transparent horn, bearing the alphabet, letter combinations and the Lord's Prayer on parchment."],
+        ["Chapbooks", "'Corruptions of cheapbooks' sold by itinerant peddlers in the 17th-18th centuries; forerunners of comic books."],
+        ["Orbis Sensualium Pictus", "'The World in Pictures' by Johann Amos Comenius, the first illustrated children's book, written in German and Latin."],
+        ["Doctrina Cristiana", "First printed book in the Philippines, by Fr. Domingo Nieva, O.P., written in Spanish and containing prayers."],
+        ["Severino Reyes", "Author known as Lola Basyang (American Regime)."],
+        ["John Newbery|Newbery", "Published Little Pretty Pocket Books (17th-18th centuries), considered the first children's book for appreciation and enjoyment; earned the title 'Father of Children's Literature'."],
+        ["Ceres Alabado", "Called the 'godmother of Philippine children's literature'.", "Ceres Alabado|Ceres S.C. Alabado"],
+        ["National Children's Book Awards|NCBA", "Leading Philippine children's and young adult book award with up to 10 unranked 'Best Reads'; highlights teamwork, industry awareness and creativity."],
+        ["Palanca Awards", "The country's longest-running, most prestigious literary award, for Filipino and English works, with children's literature categories."],
+        ["Caldecott Medal", "US award given yearly to the illustrator of the most distinguished American picture book; named after English illustrator Randolph Caldecott."],
+        ["Newbery Medal", "One of the oldest, most respected children's book awards, given yearly to the author of the previous year's best American children's book."],
+        ["Hans Christian Andersen Award", "Highest international distinction in children's literature, given every two years by IBBY (International Board on Books for Young People) to an author and illustrator for lifelong contribution."],
+        ["Kate Greenaway Medal", "British award given annually by CILIP (Chartered Institute of Library and Information Professionals) for outstanding children's book illustration."],
+        ["Phonological Awareness", "Hearing and manipulating sounds in words (rhymes, syllables) and understanding that letters represent those sounds."],
+        ["Holophrases", "Single words said by about 12 months, e.g., 'go' to mean 'I want to leave now'."],
+        ["Overrestriction", "Toddlers use a general word for a specific person or object.", "Overrestriction|Over Restrict"],
+        ["Telegraphic Sentences", "Sentences that express meaning in as few words as possible, including duo and multiple-word sentences."],
+        ["Four-Pronged Approach", "Basilisa Manhit's (UP-Diliman) holistic, literature-based approach: love for reading, critical thinking, oral language mastery and beginning reading."],
+        ["Marungko Approach", "Step-by-step reading method with a teacher guide that teaches letter sounds (not names) in order (m, s, a, i, o...), building to syllables and words."],
+        ["Whole Language Approach", "Treats language as a complete meaning-making system learned 'whole to part' through authentic texts instead of narrow skill drills."],
+        ["DISTAR Approach", "Direct Instructional System for Teaching and Remediation: scripted lessons for struggling or at-risk children (low income, limited English) that teach letter sounds and delay irregular words."],
+        ["Plot", "The sequence of events that pulls readers through a story, e.g., the mounting tension in Shirley Jackson's 'The Lottery'."],
+        ["Setting", "The time ('when') and place ('where') of a story, from general (a small farming community) to precise (a white mansion on Calle Seminario); 'The Lottery' omits clues to feel timeless."],
+        ["Conflict", "The central struggle driving the plot: external (person vs. person, nature or society) or internal (person vs. self), e.g., a lifeboat ordeal vs. wrestling with guilt."],
+        ["Symbol", "A tangible object representing a deeper idea, e.g., a rose for love, a dove for freedom, an apple for knowledge."],
+        ["Point of View", "The narrator's lens on the story.", "Point of View|POV"],
+        ["Theme", "The underlying message or universal truth, broader than a topic, e.g., 'People can heal broken relationships through empathy.'"],
+        ["Evaluative Listening", "Listening to judge or decide based on the information's accuracy and significance, e.g., evaluating a political speech."],
+        ["Comprehensive Listening", "Listening to understand and organize information for deep comprehension, e.g., following detailed instructions."],
+        ["Empathic Listening", "Listening to support and understand another's feelings, e.g., consoling a friend."]
+      ].forEach(([term, def, newTerm]) => {const c = find(term); if (c) {c.def = def; if (newTerm) c.term = newTerm}});
+
+      /* new cards: [topic, term, definition] */
+      const M = "Early Math", B = "Children's Literature", T = "Literary Types", W = "Literary Works", H = "Literary History", D = "Literacy Development", E = "Elements of Fiction", N = "Listening Proficiency";
+      [
+        [M, "Hands-on Meaningful Activities|Hands-on Activities", "Children learn math best when it is woven into these rather than worksheets or flash cards."],
+        [M, "Real Objects", "Materials such as blocks, beads, clocks and measuring tools used in early math."],
+        [M, "Everyday Routines", "Where kindergarteners learn to use math, e.g., sorting snacks by size, measuring water for plants and reading the clock for snack time."],
+        [M, "Manipulative Tasks", "Varied tasks that help children see relationships (two half-cups make a whole), recognize repeating patterns and build transferable problem-solving skills."],
+        [M, "Attribute Blocks", "Manipulative for sorting and classifying, patterns and attributes of figures."],
+        [M, "Base-10 Blocks|Base Ten Blocks", "Manipulative for place value, whole number operations and comparing numbers."],
+        [M, "Bar Diagram|Bar Model", "Shows an unknown value using one of the four operations to solve word problems, e.g., 6 stamps added to make 18: how many before?"],
+        [M, "Counters", "Manipulative used for sorting and counting."],
+        [M, "Paper Clips|Paperclips", "Used to measure objects, with each piece serving as one unit of measure."],
+        [M, "Kindergarten", "By the end of this level, children count to 100 by 1s and 10s, write 0 to 20, count 20 objects and compare groups by matching or counting."],
+        [M, "Indirect Preparation", "Montessori Practical Life and Sensorial work, such as sequencing and classification."],
+        [M, "Direct Preparation", "Montessori concrete materials giving tactile experience of number, place value, operations, measurement and algebraic thinking."],
+        [M, "Sequential Material Progression", "Montessori materials presenting concepts in small steps, repeated until automaticity and confidence are achieved."],
+        [M, "Sandpaper Numerals and Spindle Boxes|Spindle Boxes|Sandpaper Numerals", "Montessori 'Numbers to Ten' materials that introduce symbol-quantity correspondence."],
+        [M, "Bead Bars and Cards|Bead Bars", "Montessori materials that for the Decimal System and Teens/Tens, make place value and zero concrete, leading to the four operations on bead frames."],
+        [M, "Singapore Math", "Developed in the early 1980s by Singapore's Ministry of Education to raise achievement on international assessments."],
+        [M, "Concrete Stage|Concrete", "First CPA step: children manipulate physical objects such as counters and blocks to build intuition."],
+        [M, "Pictorial Stage|Pictorial", "Second CPA step: children draw or interpret pictures, most famously bar models."],
+        [M, "Abstract Stage|Abstract", "Third CPA step: students work with symbols and numbers alone."],
+
+        [B, "Literature", "Body of written works (stories, poems, plays, essays) expressing ideas, emotions and experiences, reflecting culture, imagination and creativity."],
+        [B, "Children's Literature", "Written works and illustrations produced to entertain or instruct young people; they give meaningful texts so children learn to read by reading."],
+        [B, "Tomlinson and Lynch-Brown", "They defined works for young readers by an age range: infancy to adolescence (2002)."],
+        [B, "Information Books|Easy Information Books", "Nonfiction portraying real people, places or things with photos or realistic art, e.g., What Do You Do With a Tail Like This?, First the Egg, Book of Trucks."],
+
+        [T, "Poetry", "Artistic writing that stirs imagination or emotions, expressing ideas and feelings in rhythmical composition."],
+        [T, "Ballad", "The most accessible kind of narrative poem for children."],
+        [T, "Adventure", "Fast-paced stories of danger or risky situations."],
+        [T, "Mystery|Thriller|Mystery/Thriller", "Stories with puzzles to be solved and negative consequences at stake."],
+        [T, "Science Fiction", "Imaginative content that is based on science."],
+        [T, "Nonfiction", "Content that purports in good faith to represent truth and accuracy."],
+        [T, "Reference Books", "Dictionaries, encyclopedias, atlases and handbooks."],
+
+        [W, "Ibong Adarna", "Folktale of a magic bird whose song can heal the king, so three princes make a dangerous journey and face betrayal."],
+        [W, "Alibaba and the 40 Thieves|Ali Baba", "A poor, honest woodcutter finds a den of treasure and enters with 'open sesame'."],
+        [W, "Cinderella", "Kind girl serving a cruel stepfamily goes to the royal ball with a fairy godmother's help, loses a glass slipper and is found by the prince."],
+        [W, "Rumpelstiltskin", "A strange little man helps a miller's daughter spin straw into gold, then demands her first child unless she guesses his name."],
+        [W, "Malakas at Maganda", "Philippine origin story of the first man and woman."],
+        [W, "Mariang Makiling", "Mountain spirit who watches over the people nearby but disappears when her love story ends."],
+        [W, "Biag ni Lam-ang", "The first Philippine folk epic to be recorded in written form."],
+        [W, "Odyssey|The Odyssey", "The hero Odysseus faces monsters, gods and many dangers while trying to get home after the Trojan War."],
+        [W, "The Crow and the Pitcher", "A thirsty bird drops stones into a container to raise the water level."],
+        [W, "The Ugly Duckling", "A baby bird teased for looking different leaves to find where he belongs and grows into a beautiful swan."],
+        [W, "The Prodigal Son", "A child leaves home, wastes his money, returns sorry and is welcomed back by his father."],
+        [W, "The Good Samaritan", "A beaten man left on the road is ignored by passersby until a kind stranger cares for him."],
+        [W, "Edgar Allan Poe|Poe", "Author of the narrative poem Annabel Lee."],
+        [W, "Gulliver's Travels", "A man sails to lands of tiny people, giants and strange creatures and learns their odd ways."],
+        [W, "The Adventures of Huckleberry Finn|Huckleberry Finn", "A boy escapes home and floats down the Mississippi River with a runaway slave, learning about life and friendship."],
+        [W, "The Strange Case of Dr. Jekyll and Mr. Hyde|Dr. Jekyll and Mr. Hyde", "A doctor's potion turns him into an evil self whose actions spiral out of control."],
+        [W, "Coraline", "A girl finds a secret door to a seemingly perfect but scary world and must save her parents."],
+        [W, "A Wrinkle in Time", "Meg and Charles travel through space and time with three guides to rescue their missing father."],
+        [W, "Back to the Future", "A teen goes back in a time-traveling car and must help his parents fall in love."],
+        [W, "Number the Stars", "A girl in Denmark during World War II helps her Jewish friend escape the Nazis."],
+        [W, "The Boy in the Striped Pajamas", "A Nazi officer's son secretly befriends a Jewish boy through a camp fence."],
+        [W, "Bridge to Terabithia", "Two best friends create a make-believe kingdom in the woods and face a heartbreaking loss."],
+        [W, "From the Mixed-up Files of Mrs. Basil E. Frankweiler", "Two siblings run away to the Metropolitan Museum of Art and solve a statue mystery."],
+        [W, "The Catcher in the Rye|Catcher in the Rye", "J.D. Salinger's autobiography example: a teenage boy kicked out of school wanders New York City feeling lonely."],
+
+        [H, "Oral Storytelling", "Before the printing press, adventures, animal movements and imaginary creatures were passed on this way."],
+        [H, "Lesson Books", "The first books, begun in churches where monks used them to teach children."],
+        [H, "Primers|ABC Books", "16th-century books used for private devotions."],
+        [H, "Charles Perrault|Perrault", "17th-18th centuries: published Tales of Mother Goose, including Sleeping Beauty and Little Red Riding Hood."],
+        [H, "Jean Jacques Rousseau|Rousseau", "Enlightenment and Romantic era: wrote Emile, emphasizing the child's freedom to grow and experience life."],
+        [H, "Jacob and Wilhelm Grimm|Brothers Grimm|Grimm", "Enlightenment and Romantic era: created the fairy tale collection known in English as 'Popular Stories'."],
+        [H, "Hans Christian Andersen|Andersen", "Enlightenment and Romantic era: published Fairy Tales including Thumbelina, The Ugly Duckling and The Princess and the Pea."],
+        [H, "Lewis Carroll|Carroll", "Mid-to-late 19th century: wrote Alice's Adventures in Wonderland."],
+        [H, "Louisa M. Alcott|Louisa May Alcott|Alcott", "Mid-to-late 19th century: wrote Little Women."],
+        [H, "Carlo Collodi|Collodi", "Mid-to-late 19th century: wrote The Adventures of Pinocchio."],
+        [H, "L. Frank Baum|Baum", "Turn of the 20th century: wrote The Wonderful Wizard of Oz."],
+        [H, "Beatrix Potter|Potter", "Turn of the 20th century: wrote The Tale of Peter Rabbit."],
+        [H, "A.A. Milne|Milne", "20th century classics: wrote Winnie-the-Pooh."],
+        [H, "C.S. Lewis|Lewis", "20th century classics: wrote The Lion, the Witch and the Wardrobe, first of the Narnia Chronicles."],
+        [H, "Anne Frank", "20th century classics: her diary of a young girl is a Holocaust story."],
+        [H, "Baybayin", "Oldest writing system in the Philippines."],
+        [H, "Babaylan Chants", "Precolonial songs, verses and incantations for burials, courtship, harvest and rituals."],
+        [H, "Tulog Anay", "Visayan term for a lullaby."],
+        [H, "Oyayi|Paghele", "Tagalog term for a lullaby."],
+        [H, "Jose Rizal|Rizal", "Spanish colonial period: translated Grimm's folktales into Tagalog; wrote 'Sa Aking Mga Kababata', The Monkey and the Turtle, and The Kite and the Hen."],
+        [H, "Hugo Miller", "American Regime: his Philippine Folklore Series was published locally by Ginn & Company."],
+        [H, "Pepe and Pilar", "American-era reading series that served as the local Dick and Jane."],
+        [H, "Ang Plawtin ni Periking|Ang Plautin ni Periking", "Lola Basyang story of a boy's adventure with a magical flute and flying carpet."],
+        [H, "Loreto Paras-Sulit", "Wrote English short stories for children after World War II."],
+        [H, "Juan T. Gatbonton|Juan T. Gatoonton|Gatbonton", "First recipient of the Carlos Palanca Memorial Awards."],
+        [H, "Albert Gamos and Ibarra Crisostomo|Gamos and Crisostomo", "Pioneers of illustration who worked with Adarna House."],
+        [H, "Nick Joaquin", "Coined 'Joaquinesque' and wrote The Woman Who Had Two Navels."],
+
+        [D, "Literacy", "The ability to decode and produce text to make meaning; both a science and a skill that provides the structures enabling literature to exist."],
+        [D, "Oral Language", "Emergent literacy component: developing listening, speaking and vocabulary."],
+        [D, "Book Knowledge", "Knowing what books are for and how to 'read' them: turning pages and following text left to right."],
+        [D, "Alphabet Knowledge", "Recognizing and naming letters, which sets the stage for phonics."],
+        [D, "Literacy, Language and Communication", "Gaining confidence and positive attitudes toward reading and writing in the first language, with self-expression in a print-rich setting."],
+        [D, "Crying, Cooing, Babbling|Crying Cooing and Babbling", "The ways infants begin to communicate."],
+        [D, "Substitute Words", "Using a known word for objects or people the child cannot recall."],
+
+        [E, "Character", "The individuals in a story, judged by what they say, do and what others say; a 'brave' one must show it through action."],
+        [E, "First-Person Protagonist", "Narrator is the main character telling their own tale as 'I', as in Huckleberry Finn."],
+        [E, "First-Person Observer", "A secondary character narrates, as Dr. Watson does in the Sherlock Holmes stories."],
+        [E, "Third-Person Omniscient", "An all-knowing 'invisible author' who can relay any character's thoughts."],
+        [E, "Third-Person Dramatic|Third-Person Objective", "Narration limited to observable actions and dialogue, like a camera."],
+
+        [N, "Goh and Yusnaida", "Authors of the guided listening lesson sequence (2006)."],
+        [N, "Pre-listening", "Guided listening step 1: students predict words or phrases they will hear."],
+        [N, "First Listen", "Guided listening step 2: underline or circle predicted words and note new information."],
+        [N, "Pair Discussion", "Guided listening step 3: compare understandings and identify confusion."],
+        [N, "Second Listen", "Guided listening step 4: focus on confusing segments and update notes."],
+        [N, "Whole-class Discussion", "Guided listening step 5: the teacher confirms comprehension and discusses strategies used."]
+      ].forEach(([topic, term, def]) => CARDS.push({id: CARDS.length, si, subj: SUBJECTS[si].n, topic, term, def}));
+    })();
+
+    /* ============ additions from CHILD DEVELOPMENT(2).txt ============
+       Added AFTER the earlier cards so saved progress stays matched. */
+    (function () {
+      const si = SUBJECTS.findIndex(s => s.n === "Child Development");
+
+      /* fuller definitions for cards that already exist: [current term, new definition] */
+      [
+        ["Child Development", "A science that aims to understand and explore how a child develops, the factors affecting it, changes in those factors that might affect behavior, and a child's behavioral patterns."],
+        ["Socio-Demographic Context", "Context covering factors such as income, the parent's educational attainment, discipline and the size of the household."],
+        ["Fetal Period", "Weeks 9-40: the brain keeps developing (nearly doubling in size between weeks 16 and 28) and the body gains size and weight until full term."],
+        ["Teratogens", "Agents (viruses, drugs, chemicals, stressors, malnutrition) that can impair prenatal development and cause birth defects or death; harm depends on timing, dose and genetics, not exposure alone."],
+        ["Maternal Diabetes", "Maternal metabolic condition that, when poorly controlled, increases the risk of congenital abnormalities and other pregnancy complications."],
+        ["Phenylketonuria|PKU", "Disorder in which the body cannot properly break down phenylalanine; if uncontrolled before and during pregnancy, it can harm the fetal brain, causing intellectual disabilities and other problems."],
+        ["Alcohol", "Can cause FASD, with characteristic facial features, slow growth, impaired intellect and lifelong learning or behavior difficulties; no safe amount or period has been established."],
+        ["Tobacco", "Prenatal exposure increases the risk of poor fetal growth, low birth weight, premature birth and other complications."],
+        ["Reflexes", "Inborn, automatic, involuntary responses to stimulation, controlled from the brainstem; they aid survival and are usually inhibited by 4-6 months (ages vary) as voluntary movement takes over."],
+        ["Rooting Reflex", "Stroking the cheek or mouth corner makes the baby turn, open the mouth and try to suck; helps find the nipple. Absent in depressed infants; fades about 3-4 months."],
+        ["Sucking Reflex", "Touching the roof of the mouth triggers coordinated sucking, breathing and swallowing; develops about 1 month before birth, and oral reflexes later wane (sources vary)."],
+        ["Moro Reflex|Startle Reflex", "Loud sound or loss of head support: arms and legs extend, arms return to the middle, baby cries. Absence or weakness signals serious central nervous system disturbance; fades 2-6 months."],
+        ["Palmar Grasp", "Pressing a rod or finger on the palm makes the fingers close around it; weak or absent in depressed infants; fades about 5-6 months."],
+        ["Plantar Grasp", "Pressing a finger against the ball of the foot makes all toes curl under; absent in infants with lower spinal cord defects."],
+        ["Tonic Neck Reflex|Fencing Posture", "When the head is turned to one side, the arm on that side extends while the opposite arm flexes; fades 3-7 months."],
+        ["Babinski Reflex", "Stroking the sole produces a reaction in the foot; fades about 12 months (up to 2 years in some sources). First described by Joseph Babinski in 1896."],
+        ["Stepping Reflex", "Held upright with bare feet on a flat surface, the baby makes walking-like steps; absent in depressed infants, fades about 2-4 months and may reappear when walking is learned."],
+        ["Babkin Reflex", "Pressure on both palms while lying back makes the baby open the mouth, close the eyes and turn the head to midline; inhibited by general depression of the central nervous system."],
+        ["Social Smile", "Smiling in response to adult smiles and interaction at about 6-10 weeks, often with cooing and mouthing; later appears in other contexts, such as seeing a favorite toy."],
+        ["Laughter", "Emerges about 3-4 months with cognitive development (e.g., tummy kiss, peek-a-boo) and supports reciprocal interaction and social development."],
+        ["Temperament", "Inborn predispositions and a relatively stable behavioral style, noticeable early in life, that form the foundation of personality."]
+      ].forEach(([term, def]) => {const c = CARDS.find(x => x.si === si && x.term === term); if (c) c.def = def});
+
+      /* new cards: [topic, term, definition] */
+      const C = "Contexts & Prenatal", T = "Teratogens", R = "Newborn Reflexes", S = "Senses & States", M = "Motor Development", G = "Cognitive Development", E = "Emotional Development", A = "Attachment & Temperament";
+      [
+        [C, "Contexts of Child Development", "Areas wherein development occurs that go hand in hand with the child's development."],
+
+        [T, "Physical Agents", "Teratogen category of environmental factors that can harm the fetus, such as radiation and overheating."],
+        [T, "Maternal Metabolic Conditions", "Teratogen category of conditions affecting the mother's metabolism that may interfere with fetal growth."],
+        [T, "Infections", "Teratogen category whose agents can cross the placenta or otherwise affect the fetus."],
+        [T, "Drugs and Alcohol", "Teratogen category that can interfere with organ formation, fetal growth and brain development."],
+        [T, "Fetal Alcohol Spectrum Disorders|FASD", "Group of conditions caused by prenatal drinking, including fetal alcohol syndrome."],
+        [T, "Marijuana", "Prenatal exposure raises concerns about fetal development and later attention, learning and behavior difficulties."],
+
+        [S, "Behavioral States|States of Consciousness", "Newborn levels of wakefulness and sleep, five in all: regular sleep, irregular sleep, drowsiness, quiet alertness, and waking activity and crying."],
+        [S, "Drowsiness", "Newborn state in which the eyes may open or close but look dull; its duration varies."],
+        [S, "Waking Activity and Crying", "Newborn state with intense crying and uncoordinated activity."],
+        [S, "Crying", "A newborn's only way to communicate; differs in quality, amount and intensity."],
+        [S, "Vision", "Sense in which newborns respond to their parents' faces more than a stranger's."],
+        [S, "20/20|20/20 Vision", "Level of eyesight infants reach at around eight months of age."],
+        [S, "Object Unity|Object Boundaries and Unity", "Along with edges between things, infants start perceiving this by 3-5 months."],
+        [S, "Hearing", "Sense well developed at birth, although the newborn experiences a temporary impairment in it."],
+        [S, "Taste and Smell|Smell and Taste", "Senses present since birth; some preferences are innately organized, and responses depend on stimulus intensity and quality."],
+
+        [M, "Lifts Self by Arms", "When lying on the stomach: average age 2 months (range 3 weeks to 4 months)."],
+        [M, "Rolls from Side to Back", "Average age 2 months (range 3 weeks to 5 months)."],
+        [M, "Rolls from Back to Side", "Average age 4 and a half months (range 2 to 7 months)."],
+        [M, "Walks Alone", "Average age 11 months 3 weeks (range 9 to 17 months)."],
+        [M, "2-3 Years|2 to 3|2-3", "Walks rhythmically, hurries into a run, jumps, hops, throws and catches; holds a pencil, attempts circles, lines and dots, uses pincer grasp, builds block towers, turns pages singly."],
+        [M, "3-4 Years|3 to 4|3-4", "Walks upstairs alternating feet, throws and catches, pedals and steers a tricycle; threads large wooden beads, controls a pencil, uses scissors and copies shapes."],
+        [M, "4-5 Years|4 to 5|4-5", "Walks downstairs alternating feet, runs smoothly, gallops and skips; tripod grip, fastens a zipper, threads small beads, builds a tall tower of bricks."],
+        [M, "5-6 Years|5 to 6|5-6", "Runs faster, throws and catches maturely, rides a bicycle with training wheels; draws a complete person, sews large stitches, good pencil and paintbrush control."],
+        [M, "7-12 Years|7 to 12|7-12", "Faster running, fluid skipping, better jumping, throwing and kicking; writes well, sews neatly, prefers pens and pencils, fewer letter reversals, may learn musical instruments."],
+
+        [G, "Secondary Circular Reaction", "Cognitive attainment listed for birth to 1 month."],
+        [G, "Object Permanence", "Attainment listed at 1 to 4 months, together with short-delay imitation and perceptual categorization."],
+        [G, "Deferred Imitation", "Copying an adult's behavior after a delay: one day at 1-4 months, one to three days at 4-8 months."],
+        [G, "1 to 4 Months|1-4 Months", "Age with object permanence, imitation of facial expression after one day, and perceptual categorization of objects."],
+        [G, "4 to 8 Months|4-8 Months", "Age with improved physical knowledge and categorization based on subtle sets of features."],
+        [G, "Joint Attention", "When parent and infant attend to each other and to the object the parent refers to."],
+
+        [E, "Emotion", "A feeling or affect that influences well-being."],
+        [E, "Basic Emotions|Four Basic Emotions", "Happiness, anger, sadness and fear, listed for the first six months of life."],
+        [E, "Anger", "Often expressed through crying, it is more common than sadness from about 7-12 months."],
+        [E, "Fear", "Can emerge when unfamiliar events are compared with familiar expectations."],
+        [E, "7-12 Months", "Age when fear, disgust, anger and separation distress become more evident."],
+        [E, "2 Years|2", "Age when language becomes an important means of actively controlling feelings."],
+        [E, "3-6 Years|3-6", "Uses active regulation strategies, learns display rules by observing adults, better understands causes and consequences of emotions, and empathy becomes more reflective."],
+        [E, "7-12 Years|7-12", "Uses internal strategies and wider self-regulation skills, understands mixed feelings, and empathy increases."],
+        [E, "Display Rules", "Cultural guidelines on showing emotions that 3-6 year olds learn."],
+
+        [A, "Affectional Bond", "A unique, enduring tie to another person."],
+        [A, "Schaffer and Emerson", "Researchers who described the phases of attachment."],
+        [A, "Indiscriminate Attachment", "Phase from about 6 weeks to 7 months: enjoys company but does not strongly distinguish among people."],
+        [A, "Multiple Attachments", "Phase from 9-18 months: bonds form with additional people."],
+        [A, "Thomas and Chess", "Researchers who identified three basic temperament types."],
+        [A, "Boyd and Bee", "Source cited for the Big Five personality traits."],
+        [A, "Openness|Intellect|Openness / Intellect", "Big Five trait of depth and complexity of mental life; artistic, curious, imaginative."]
+      ].forEach(([topic, term, def]) => CARDS.push({id: CARDS.length, si, subj: SUBJECTS[si].n, topic, term, def}));
+    })();
+
     /* ============ storage ============ */
     const KEY = "cloudCafeStudy_v1";
     function load() {try {const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.cards) return x} catch (e) { } return {cards: {}, hist: []}}
@@ -1532,7 +2150,7 @@
     function lev(a, b) {const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = Array.from({length: n + 1}, (_, i) => i); for (let i = 1; i <= m; i++) {let c = [i]; for (let j = 1; j <= n; j++)c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c} return p[n]}
     function isCorrect(input, term) {
       const u = norm(input); if (!u) return false;
-      return term.split('|').some(alt => {const t = norm(alt); if (!t) return false; if (u === t) return true; const tol = t.length >= 14 ? 2 : t.length >= 6 ? 1 : 0; return lev(u, t) <= tol});
+      return term.split('|').some(alt => {const t = norm(alt); if (!t) return false; if (u === t) return true; if (u.replace(/\D/g, '') !== t.replace(/\D/g, '') || (/\b[a-z]$/.test(t) && u.slice(-1) !== t.slice(-1))) return false; const tol = t.length >= 14 ? 2 : t.length >= 6 ? 1 : 0; return lev(u, t) <= tol});
     }
     function pop(emoji) {const d = document.createElement('div'); d.className = 'pop'; d.textContent = emoji; document.body.appendChild(d); setTimeout(() => d.remove(), 1000)}
 
