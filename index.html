@@ -5264,7 +5264,7 @@
       const c = F.deck[F.i]; const r = S.cards[c.id] || {};
       const pct = Math.round((F.i + 1) / F.deck.length * 100);
       $('app').innerHTML = `
-  <div class="qhead"><div><span class="tag">${esc(c.subj)}</span> <span class="tag" style="background:var(--pink);color:#a0366a">${esc(c.topic)}</span> ${F.onlyLearning ? '<span class="tag need">Reviewing</span>' : ''}</div>
+  <div class="qhead"><div><span class="tag">${esc(c.subj)}</span> ${F.onlyLearning ? '<span class="tag need">Reviewing</span>' : ''}</div>
     <b>${F.i + 1} of ${F.deck.length}</b></div>
   <div class="bar"><i style="width:${pct}%"></i></div>
   <div class="fscene"><div class="fcard" id="fc" onclick="flipCard()">
@@ -6567,7 +6567,6 @@ Eukaryotic Cells|Animal Cells
       const head = `<div class="qhead"><div><span class="tag">${Q.mode === 'mc' ? 'Multiple Choice' : 'Identification'}</span> <span class="tag" style="background:var(--pink);color:#a0366a">${esc(c.subj)}</span></div><b>Question ${Q.i + 1} of ${Q.items.length} &nbsp;|&nbsp; ⭐ ${Q.score}</b></div><div class="bar"><i style="width:${pct}%"></i></div>`;
       if (Q.mode === 'id') {
         $('app').innerHTML = `<div class="card qbox mt">${head}
-      <div class="qlabel">${esc(c.topic)}</div>
       <div class="qtext">${esc(c.def)}</div>
       <p style="margin:0 0 10px;font-weight:700;color:var(--ink-soft)">What is being described? ✏️</p>
       <div class="ansrow"><input type="text" id="ans" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')submitId()"><button class="pill primary" id="subBtn" onclick="submitId()">Submit</button></div>
@@ -6577,7 +6576,6 @@ Eukaryotic Cells|Animal Cells
       } else {
         if (!Q.opts) Q.opts = makeOptions(c);
         $('app').innerHTML = `<div class="card qbox mt">${head}
-      <div class="qlabel">${esc(c.topic)}</div>
       <div class="qtext">${esc(mcStem(c))}</div>
       <p style="margin:0;font-weight:700;color:var(--ink-soft)">Which one is it? 🔘</p>
       <div class="opts">${Q.opts.map((o, i) => `<button class="opt" onclick="pickMC(${i})"><b>${'ABCD'[i]}</b><span>${esc(o.t)}</span></button>`).join('')}</div>
