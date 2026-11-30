@@ -5331,25 +5331,1235 @@
       if (w.length <= 3) return 'low2';
       return 'long';
     }
+    /* ============ MULTIPLE CHOICE: confusion groups ============
+       One line = terms of the same category that learners can mix up (separated by |).
+       Wrong choices come only from the lines that contain the correct answer.
+       To improve a question, edit or add a line under its subject number. */
+    const GROUPS = {
+      0: `Family Context|Neighborhood Context|Socio-Demographic Context|Cultural Context
+Child Development|Contexts of Child Development|Human Growth|Maturation|Developmental Domains
+Germinal Period|Embryonic Period|Fetal Period|Neonatal Period
+Cephalocaudal|Proximodistal|Mass-to-Specific|Orthogenetic Principle
+Teratology|Embryology|Teratogens|Mutagens|Neonatology
+Ionizing Radiation|Hyperthermia|Physical Agents|Infections|Maternal Metabolic Conditions|Drugs and Alcohol
+Maternal Diabetes|Phenylketonuria|Rubella|Toxoplasmosis|Cytomegalovirus|Hypothyroidism
+Alcohol|Tobacco|Marijuana|Cocaine|Caffeine
+Fetal Alcohol Spectrum Disorders|Neonatal Abstinence Syndrome|Congenital Rubella Syndrome|Down Syndrome|Fragile X Syndrome
+Blink Reflex|Rooting Reflex|Sucking Reflex|Moro Reflex|Palmar Grasp|Plantar Grasp|Tonic Neck Reflex|Babinski Reflex|Stepping Reflex|Babkin Reflex
+Reflexes|Fixed Action Patterns|Voluntary Movements|Rhythmic Stereotypies|Motor Milestones
+Quiet Alertness|Regular Sleep|Irregular Sleep|Drowsiness|Waking Activity and Crying|Crying
+Behavioral States|Sleep Cycles|Temperament|Reflexes|Arousal Patterns
+Colic|Reflux|Failure to Thrive|Sudden Infant Death Syndrome
+Hyperopia|Myopia|Astigmatism|Strabismus|Amblyopia
+Cutaneous Senses|Vision|Hearing|Taste and Smell|Vestibular Sense
+20/20|20/40|20/100|20/200|20/600
+Object Unity|Object Permanence|Size Constancy|Shape Constancy|Depth Perception
+Sits Alone and Crawls|Stands Alone|Walks on Tiptoe|Walks Alone|Lifts Self by Arms|Rolls from Side to Back|Rolls from Back to Side
+Pincer Grasp|Palmar Grasp|Ulnar Grasp|Raking Grasp|Tripod Grasp
+2-3 Years|3-4 Years|4-5 Years|5-6 Years|7-12 Years
+7-12 Months|2 Years|3-6 Years|7-12 Years|0-6 Months
+Social Smile|Laughter|Stranger Anxiety|Separation Anxiety|Social Referencing|Reflexive Smile
+Self-Conscious Emotions|Self-Evaluative Emotions|Basic Emotions|Emotion|Empathic Emotions
+Anger|Fear|Sadness|Disgust|Surprise
+Emotional Development|Socialization of Emotion|Display Rules|Emotional Self-Regulation|Social Referencing|Emotional Display Scripts
+Secure Attachment|Avoidant Attachment|Resistant Attachment|Disorganized Attachment
+Asocial Phase|Indiscriminate Attachment|Specific Attachment|Multiple Attachments
+Attachment|Affectional Bond|Bonding|Imprinting|Dependency
+Temperament|Personality|Character|Disposition|Self-Concept
+Easy Child|Difficult Child|Slow-to-Warm-Up Child|Average Child
+Extraversion|Agreeableness|Conscientiousness|Neuroticism|Openness
+Schaffer and Emerson|Thomas and Chess|Boyd and Bee|Bowlby and Ainsworth|Harlow and Zimmermann|Rothbart and Bates
+Secondary Circular Reaction|Primary Circular Reaction|Tertiary Circular Reaction|Coordination of Secondary Schemes
+Object Permanence|Deferred Imitation|Joint Attention|Object Unity|Mental Representation|A-not-B Error
+1 to 4 Months|4 to 8 Months|8 to 12 Months|12 to 18 Months|Birth to 1 Month
+Cephalocaudal|Proximodistal|Mass-to-Specific|Orthogenetic Principle|Hierarchical Integration
+Easy Child|Difficult Child|Slow-to-Warm-Up Child|Average Child|Behaviorally Inhibited Child
+Emotion|Temperament|Mood|Affect|Personality`,
+      1: `Socrates|Plato|Aristotle|St. Augustine|St. Thomas Aquinas
+Rene Descartes|John Locke|Immanuel Kant|David Hume|George Berkeley
+Maurice Merleau-Ponty|Gilbert Ryle|Paul Churchland|Edmund Husserl|Jean-Paul Sartre|Daniel Dennett
+Tripartite Soul|Golden Mean|Body-Mind Dualism|Tabula Rasa|Categorical Imperative|Materialism|Workshop Possession of Knowledge
+Rational Soul|Spirited Part|Appetitive Part|Vegetative Soul|Sensitive Soul
+Materialism|Body-Mind Dualism|Idealism|Empiricism|Rationalism|Behaviorism
+Knowing How|Knowing That|Knowing Why|Knowing by Acquaintance
+Body|Soul|Reason|Senses|Mind
+Physical Realm|Ideal Realm|Spiritual Realm|Phenomenal Self
+Immaterial Mind|Material Body|Inner Self|Outer Self|Transcendental Ego
+Ignorance|Know Thyself|Practical Knowledge|Human Happiness|The Unexamined Life
+George Herbert Mead|Charles Cooley|Erving Goffman|Emile Durkheim|William James
+Me|I|Generalized Other|Looking-Glass Self|Significant Others
+Socialization|Enculturation|Internalization|Acculturation|Looking-Glass Self
+Holistic Approach|Stratigraphic Approach|Reductionism|Relativism|Functionalism
+Egocentric Self|Sociocentric Self|Independent Self|Interdependent Self
+Naomi Quinn|Clifford Geertz|Margaret Mead|Catherine Ewing|Marcel Mauss
+Anthropology|Psychology|Sociology|Philosophy
+Social Self|Spiritual Self|Material Self|Pure Ego|Self-as-Object
+William James|Carl Rogers|Sigmund Freud|George Herbert Mead|Charles Cooley
+Multilevel System|Unitary Self|Self-Schema System|Hierarchical Self-Concept
+Collectivism|Individualism|Oriental View of Self|Western View of Self
+Wolffian System|Mullerian System|SRY Gene|Anti-Mullerian Hormone|Testosterone|Dihydrotestosterone
+Androgen|Estrogen|Testosterone|Estradiol|Dihydrotestosterone|Progesterone|Anti-Mullerian Hormone|Growth Hormone
+Gonadotropin-Releasing Hormone|Follicle-Stimulating Hormone|Luteinizing Hormone|Growth Hormone|Prolactin|Oxytocin
+Androgen Insensitivity Syndrome|Androgenital Syndrome|5-Alpha-Reductase Deficiency|Congenital Adrenal Hyperplasia|Klinefelter Syndrome|Turner Syndrome
+Sex|Gender|Gender Identity|Gender Expression|Sexual Orientation
+Cisgender|Genderqueer|Intersex|Transgender Man|Transgender Woman|Asexual
+Asexual|Bisexual|Homosexual|Heterosexual|Pansexual
+Lesbian|Gay|Queer|Bisexual|Intersex|Asexual
+Ovaries|Glans|Urethral Folds|Lateral Bodies|Labioscrotal Swellings|Genital Tubercle
+Puberty|Adrenarche|Menarche|Spermarche|Adolescence
+Secondary Sex Characteristics|Primary Sex Characteristics|Masculinization|Feminization
+Hypothalamus|Pituitary Gland|Adrenal Gland|Thyroid Gland|Amygdala
+Maternal Immune Hypothesis|Older-Brothers Effect|Prenatal Hormone Theory|Exotic Becomes Erotic Theory
+Biological Factor|Environmental Factor|Social Cognitive Theories|Psychodynamic Theories
+Physical Self|Material Self|Body Self|Extra-Corporeal Self|Social Self|Digital Self|Political Self
+MAMAWA|Social Constructionism|Gender Schema Theory|Social Role Theory
+Roland Barthes|Ferdinand de Saussure|Charles Sanders Peirce|Russell Belk|Jean Baudrillard
+Signifier|Signified|Sign|Referent|Symbol
+Spirituality|Religiosity|Faith|Ritual|Theology
+Political Self|Self-Categorization|Collective Self|National Identity|Ethnic Identity|Linguistic Identity
+Affect|Normative Contents|Self-Categorization|Ethnic Distinctiveness
+Ethnocentrism|Blind Patriotism|Constructive Patriotism|Nationalism|Xenocentrism
+National Symbols|Surface Values|Core Value|Pivotal Interpersonal Value|Foundation of Human Value
+Kapwa|Hiya|Utang na Loob|Pakikisama|Pakikiramdam|Kagandahang-loob|Karangalan|Paggalang
+Bahala Na|Sama ng Loob|Lakas ng Loob|Pakikibaka|Hiya|Utang na Loob|Pakikisama
+Pakikitungo|Pakikisalamuha|Pakikilahok|Pakikisama|Pakikipagpalagayang-loob|Pakikisangkot|Pakikiisa
+Ibang Tao|Hindi Ibang Tao|Kapwa|Tayo
+Maka-Diyos|Maka-Tao|Makabansa|Makakalikasan
+Virgilio Enriquez|Zeus Salazar|Prospero Covar|F. Landa Jocano|Frank Lynch
+Digital Self|Online Self|Real Self|Digital Identity|Ideal Self
+Selective Self-Representation|Self-Presentation|Self-Representation|Digital Footprint|Digital Identity
+Internet Trolls|Cyberbullying|Cyberstalking|Phishing|Doxxing|Flaming
+Estranged Friends and Intimate Strangers|Alone Together|Weak Ties and Strong Ties|Parasocial Relationships
+Declarative Knowledge|Procedural Knowledge|Conditional Knowledge|Metacognitive Knowledge
+Knowledge of Cognition|Regulation of Cognition|Metacognition|Self-Regulated Learning|Self-Efficacy
+Person Variable|Task Variable|Strategy Variable|Context Variable
+PQ4R|SQ3R|KWL|SQ4R
+Preview|Question|Read|Reflect|Recite|Review
+Growth Mindset|Fixed Mindset|Self-Efficacy|Self-Compassion|Self-Esteem
+Mastery Experiences|Social Modeling|Social Persuasion|States of Physiology
+Internalization|Adherence|Identification|Compliance
+Goal-Setting Theory|Self-Determination Theory|Expectancy-Value Theory|Attribution Theory|Social Cognitive Theory
+Clarity|Challenge|Commitment|Feedback|Task Complexity|Purpose and Goals
+Sympathetic Nervous System|Parasympathetic Nervous System|Autonomic Nervous System|Somatic Nervous System|Central Nervous System
+Stress|Acute Stress|Episodic Acute Stress|Chronic Stress|Eustress
+Coping Strategy|Defense Mechanism|Relaxation Response|Self-Compassion
+Compassion|Empathy|Sympathy|Self-Compassion|Pity
+Knowing How|Knowing That|Knowing Why|Knowing by Acquaintance|Knowing by Description
+Egocentric Self|Sociocentric Self|Independent Self|Interdependent Self|Relational Self
+Sex|Gender|Gender Identity|Gender Expression|Sexual Orientation|Gender Role
+Stress|Acute Stress|Episodic Acute Stress|Chronic Stress|Eustress|Distress|Burnout
+Labioscrotal Swellings|Urethral Folds|Genital Tubercle|Lateral Bodies|Urogenital Groove
+Ibang Tao|Hindi Ibang Tao|Pakikitungo|Pakikipagpalagayang-loob|Pakikisangkot
+Pakikitungo|Pakikisalamuha|Pakikilahok|Pakikiisa|Pakikibagay
+Real Self|Online Self|Ideal Self|Digital Self|Looking-Glass Self|Social Self
+Sex|Gender|Sexuality|Sexual Orientation`,
+      2: `Number Sense|Subitizing|Cardinality Rule|One-to-One Correspondence|Seriation|Classification
+Subitizing|Perceptual Subitizing|Conceptual Subitizing|Rote Counting|Rational Counting
+Rote Counting|Rational Counting|Cardinality Rule|Stable-Order Principle|One-to-One Correspondence|Counting On
+Concrete Stage|Pictorial Stage|Abstract Stage|Symbolic Stage|Enactive Stage
+Concrete-Pictorial-Abstract|Spiral Reinforcement|Hands-on Meaningful Activities|Manipulative Tasks|Everyday Routines
+Kumon Method|Montessori Mathematics|Singapore Math|Waldorf Mathematics
+Real Objects|Everyday Routines|Manipulative Tasks|Hands-on Meaningful Activities
+Attribute Blocks|Base-10 Blocks|Bar Diagram|Counters|Paper Clips|Number Rods|Pattern Blocks
+Sandpaper Numerals and Spindle Boxes|Bead Bars and Cards|Number Rods|Golden Bead Material|Cards and Counters
+Indirect Preparation|Direct Preparation|Sequential Material Progression|Spiral Reinforcement
+Kindergarten|Preschool|Nursery|Grade 1
+Alphabet Books|Big Books|Board Books|Concept Books|Counting Books|Easy-to-Read Books|Picture Books|Toy Books|Picture Dictionary
+Literature|Children's Literature|Traditional Literature|Oral Storytelling|Information Books
+Folktale|Fairy Tale|Myth|Epic|Fable|Parable|Legend
+Riddle|Nursery Rhyme|Haiku|Narrative Poem|Ballad|Limerick|Poetry
+Fiction|Historical Fiction|Realistic Fiction|Science Fiction|Adventure|Mystery|Fantasy
+Biography|Autobiography|Nonfiction|Reference Books|Information Books|Memoir
+Aldhelm|Johann Gutenberg|William Caxton|John Newbery|John Amos Comenius
+Charles Perrault|Jacob and Wilhelm Grimm|Hans Christian Andersen|Lewis Carroll|Carlo Collodi|Jean Jacques Rousseau
+Louisa M. Alcott|L. Frank Baum|Beatrix Potter|A.A. Milne|C.S. Lewis|Anne Frank|Lewis Carroll
+Hornbook|Chapbooks|Orbis Sensualium Pictus|Primers|Lesson Books|Doctrina Cristiana
+Severino Reyes|Jose Rizal|Hugo Miller|Loreto Paras-Sulit|Juan T. Gatbonton|Nick Joaquin|Ceres Alabado
+Albert Gamos and Ibarra Crisostomo|Rene Villanueva|Virgilio Almario|Eugene Evasco
+Pepe and Pilar|Ang Plawtin ni Periking|The Monkey and the Turtle|Mga Kuwento ni Lola Basyang
+Baybayin|Babaylan Chants|Tulog Anay|Oyayi|Kundiman|Bugtong
+Oral Storytelling|Lesson Books|Primers|Chapbooks|Hornbook
+National Children's Book Awards|Palanca Awards|Caldecott Medal|Newbery Medal|Hans Christian Andersen Award|Kate Greenaway Medal|Bologna Ragazzi Award
+Emergent Literacy|Print Awareness|Phonological Awareness|Alphabet Knowledge|Book Knowledge|Oral Language|Literacy
+Literacy, Language and Communication|Emergent Literacy|Early Numeracy|Oral Language
+Holophrases|Overrestriction|Telegraphic Sentences|Overextension|Overregularization|Substitute Words
+Crying, Cooing, Babbling|Holophrases|Telegraphic Sentences|Complex Sentences
+Four-Pronged Approach|Marungko Approach|Whole Language Approach|DISTAR Approach|Language Experience Approach|Fuller Approach
+Plot|Setting|Conflict|Symbol|Point of View|Theme|Character
+First-Person Protagonist|First-Person Observer|Third-Person Omniscient|Third-Person Dramatic|Third-Person Limited
+Appreciative Listening|Empathic Listening|Discerning Listening|Comprehensive Listening|Evaluative Listening
+Pre-listening|First Listen|Pair Discussion|Second Listen|Whole-class Discussion
+Goh and Yusnaida|Vandergrift and Goh|Flowerdew and Miller|Rost and Wilson
+Ibong Adarna|Biag ni Lam-ang|Malakas at Maganda|Mariang Makiling|Odyssey|Alibaba and the 40 Thieves
+Cinderella|Rumpelstiltskin|The Ugly Duckling|Alibaba and the 40 Thieves|The Crow and the Pitcher
+The Prodigal Son|The Good Samaritan|The Lost Sheep|The Crow and the Pitcher|The Sower
+Gulliver's Travels|The Adventures of Huckleberry Finn|The Strange Case of Dr. Jekyll and Mr. Hyde|The Catcher in the Rye
+Coraline|A Wrinkle in Time|Back to the Future|Bridge to Terabithia|From the Mixed-up Files of Mrs. Basil E. Frankweiler
+Number the Stars|The Boy in the Striped Pajamas|Bridge to Terabithia|The Diary of a Young Girl|The Book Thief
+Edgar Allan Poe|Arthur Conan Doyle|Mark Twain|Robert Louis Stevenson
+Tomlinson and Lynch-Brown|Goh and Yusnaida|Norton and Norton|Huck and Hepler
+Literature|Children's Literature|Traditional Literature|Oral Language|Literacy`,
+      3: `Biology|Cytology|Taxonomy|Botany|Zoology|Anatomy|Physiology|Biochemistry|Microbiology|Ecology|Genetics
+Mycology|Phycology|Parasitology|Ethology|Ichthyology|Ornithology|Entomology|Herpetology
+Prokaryotic Cells|Eukaryotic Cells|Plant Cells|Animal Cells
+Robert Hooke|Robert Brown|Anton van Leeuwenhoek|Matthias Schleiden|Theodor Schwann|Rudolf Virchow
+Carolus Linnaeus|Gregor Mendel|Charles Darwin|Alfred Wegener|Claude Shannon|Louis Pasteur
+Cnidaria|Arthropoda|Nematoda|Platyhelminthes|Annelida|Mollusca|Echinodermata|Chordata|Porifera
+Pisces|Amphibia|Reptilia|Aves|Mammalia
+Walrus|Dolphin|Seal|Penguin|Sea Turtle
+Archaebacteria|Eubacteria|Eukarya|Protista|Fungi|Animalia|Plantae
+Invertebrates|Vertebrates|Chordata|Arthropoda
+Virus|Bacterium|Prion|Protist|Fungi
+Capsid|Envelope|Cell Wall|Plasmid|Nucleoid
+Taxonomic Classification|Binomial Nomenclature|Hierarchy of Life|Phylogeny|Systematics
+Xylem|Phloem|Cambium|Stomata|Cortex
+Angiosperms|Gymnosperms|Seedless Vascular Plants|Nonvascular Plants|Vascular Plants
+Pollination|Cross Pollination|Self Pollination|Fertilization|Germination
+Stamen|Carpel|Sepals|Petals|Ovary|Ovule|Receptacle|Flower|Anther|Stigma
+Runners|Tubers|Rhizomes|Bulbs|Corms|Underground Roots
+Budding|Fragmentation|Binary Fission|Vegetative Reproduction|Spore Formation|Regeneration
+Cilia|Flagellum|Pseudopodia|Pili
+Molting|Metamorphosis|Hibernation|Regeneration
+Small Intestine|Large Intestine|Stomach|Esophagus|Mouth|Pharynx|Anus
+Liver|Gall Bladder|Pancreas|Salivary Gland|Spleen|Kidney
+Digestive System|Circulatory System|Respiratory System|Endocrine System|Nervous System|Skeletal System|Muscular System|Excretory System|Integumentary System|Reproductive System
+Accessory Organs|Alimentary Canal|Vestigial Organs|Endocrine Glands
+Physical Digestion|Chemical Digestion|Peristalsis|Absorption
+Chyme|Bolus|Bile|Feces
+Epiglottis|Larynx|Trachea|Pharynx|Nose|Lungs|Bronchi|Alveoli
+Inspiration|Expiration|Diffusion|Ventilation|Cellular Respiration
+Cerebrum|Cerebellum|Brain Stem|Spinal Cord|Hypothalamus
+Smooth Muscle|Cardiac Muscle|Skeletal Muscle
+Osmosis|Diffusion|Active Transport|Facilitated Diffusion|Endocytosis
+Hypotonic Solution|Hypertonic Solution|Isotonic Solution|Saturated Solution
+Heart|Vein|Artery|Capillary|Blood
+Hemoglobin|Fibrinogen|Albumin|Myoglobin|Insulin
+Vitamin K|Calcium|Vitamin B12|Vitamin D|Iron|Vitamin C
+Fertilization|In Vitro Fertilization|In Vivo Fertilization|Artificial Insemination|Implantation
+Neurons|Neuroglia|Nephrons|Synapses
+Producers|Decomposers|Consumers|Herbivores|Carnivores|Omnivores|Scavengers
+Mutualism|Parasitism|Commensalism|Competition|Predation|Symbiosis|Amensalism
+Ecology|Ecosystem|Biotic Components|Abiotic Components|Community|Population|Biome
+Phenotype|Genotype|Homozygous|Heterozygous|Dominant Gene|Recessive Gene|Allele
+Law of Dominance|Law of Segregation|Law of Independent Assortment|Codominance|Incomplete Dominance
+Homologous Structures|Analogous Structures|Vestigial Structures|Convergent Structures
+Bioremediation|Biotechnology|Genetic Engineering|Biomagnification|Phytoremediation
+Mercury|Venus|Earth|Mars|Jupiter|Saturn|Uranus|Neptune|Pluto
+Terrestrial Planets|Jovian Planets|Dwarf Planets|Asteroid Belt|Kuiper Belt
+Asteroid|Meteoroid|Meteor|Meteorite|Comet|Halley's Comet
+Lunar Eclipse|Solar Eclipse|Tidal Lock|Phases of the Moon|Moon
+Spring Tide|Neap Tide|High Tide|Low Tide
+Perigee|Apogee|Perihelion|Aphelion|Equinox|Solstice
+Revolution|Rotation|Precession|Tidal Lock
+Sirius|Proxima Centauri|Polaris|Stephenson 2-18|Betelgeuse|Sun|Alpha Centauri
+Blue|Red|Yellow|White|Orange
+Star|Constellation|Galaxy|Nebula|Sun
+Apollo 11|Apollo 13|Sputnik 1|Vostok 1|Apollo 8
+Neil Armstrong and Buzz Aldrin|Yuri Gagarin and Valentina Tereshkova|Michael Collins and Jim Lovell|John Glenn and Alan Shepard
+Nuclear Fusion|Nuclear Fission|Radioactive Decay|Combustion
+Astronomy|Meteorology|Geology|Cosmology|Astrology|Seismology
+Alfred Wegener|Charles Richter|Giuseppe Mercalli|Harry Hess|James Hutton|Friedrich Mohs
+Continental Drift Theory|Plate Tectonics Theory|Seafloor Spreading Theory|Pangaea|Land Bridge Theory
+Triassic Period|Jurassic Period|Cretaceous Period|Permian Period
+Crust|Mantle|Core|Outer Core|Inner Core|Lithosphere|Asthenosphere
+Epicenter|Focus|Fault|Seismic Wave
+Foreshock|Mainshock|Aftershock|Earthquake|Tremor
+Magnitude|Intensity|Richter Scale|Mercalli Intensity Scale|Moment Magnitude Scale
+Mineral|Rocks|Hardness|Mohs Scale of Hardness|Luster
+Talc|Diamond|Quartz|Corundum|Gypsum|Calcite
+Igneous Rock|Metamorphic Rock|Sedimentary Rock
+Peat|Lignite|Bituminous Coal|Anthracite
+Weathering|Erosion|Deposition|Sedimentation
+Troposphere|Stratosphere|Mesosphere|Thermosphere|Exosphere|Magnetosphere|Ionosphere|Hydrosphere
+Five Oceans|Hydrosphere|Lithosphere|Biosphere|Atmosphere
+CFCs|HFCs|Methane|Nitrous Oxide|Sulfur Dioxide
+Amihan|Habagat|Monsoons|Trade Winds|Easterlies
+Typhoon|Cyclone|Hurricane|Tornado|Monsoons
+Clouds|Cumulonimbus|Cirrus|Stratus|Nimbostratus|Cumulus
+Eutrophication|Biomagnification|Acid Rain|Greenhouse Effect|Global Warming|Ozone Depletion
+Point Source Pollution|Non-point Source Pollution|Thermal Pollution|Secondary Pollution
+Matter|Non-Matter|Energy|Mass|Pure Substance|Mixture
+Element|Compound|Mixture|Atom|Molecule|Pure Substance
+Homogeneous Mixture|Heterogeneous Mixture|Colloid|Suspension|Solution
+Covalent Bond|Ionic Bond|Metallic Bond|Hydrogen Bond
+Solid|Liquid|Gas|Plasma|Bose-Einstein Condensate
+Sublimation|Deposition|Freezing|Melting|Evaporation|Condensation
+Physical Change|Chemical Change|Phase Change|Nuclear Change
+Synthesis Reaction|Decomposition Reaction|Substitution Reaction|Double Decomposition|Combustion Reaction
+Exothermic Reaction|Endothermic Reaction|Neutralization Reaction|Redox Reaction
+Oganesson|Tennessine|Livermorium|Moscovium|Uranium
+Metals|Non-metals|Metalloids|Noble Gases
+Acids|Bases|Neutral|Salts
+Alcohol|Mercury|Gasoline|Water
+Law of Inertia|Law of Acceleration|Law of Interaction|Law of Universal Gravitation|Conservation of Energy
+Conduction|Convection|Radiation|Heat|Thermodynamics|Insulation
+Dispersion|Scattering|Diffraction|Interference|Reflection|Refraction
+Second|Gram|Meter|Pascal|Newton|Joule|Kelvin
+Mass|Weight|Volume|Density|Inertia
+Motion|Energy|Potential Energy|Kinetic Energy|Thermal Energy|Mechanical Energy
+Physics|Chemistry|Mechanics|Thermodynamics|Optics
+Light|Sound|Heat|Radiation
+Mitochondria|Lysosomes|Golgi Apparatus|Chloroplasts|Ribosomes|Endoplasmic Reticulum|Central Vacuole|Nucleus|Nucleolus|Cytoplasm|Plasma Membrane|Cell Wall|Cytoskeleton|Peroxisomes
+Free Ribosomes|Bound Ribosomes|Rough Endoplasmic Reticulum|Smooth Endoplasmic Reticulum
+Microfilament|Intermediate Filament|Microtubules|Cytoskeleton|Centrioles
+Peptidoglycan|Chitin|Cellulose|Glycogen|Starch
+Livor Mortis|Rigor Mortis|Algor Mortis|Pallor Mortis
+ATP|ADP|DNA|RNA|Glucose
+Cellular Respiration|Photosynthesis|Fermentation|Glycolysis
+CHON|CHNOPS|CHO|NPK
+Oxygen|Carbon|Hydrogen|Nitrogen
+Macromolecules|Chemical Substances|Monomers|Organelles
+R.A. 8749|R.A. 9513|R.A. 10175|R.A. 10844|R.A. 8792|R.A. 10612|R.A. 9275|R.A. 9003
+R.A. 2067|R.A. 3589|R.A. 5207|P.D. 334|P.D. 1152
+Claude Shannon|Alan Turing|Tim Berners-Lee|Norbert Wiener|John von Neumann
+Nanoscience|Nanotechnology|Biotechnology|Robotics|Materials Science
+Robot|Service Robot|Personal Robot|Industrial Robot|Humanoid Robot
+Environmentalism|Environmental Education|Conservationism|Ecology
+Science|Technology|Society|Research
+PAGASA|PHIVOLCS|DOST|DENR|NDRRMC
+Prokaryotic Cells|Eukaryotic Cells|Plant Cells|Animal Cells|Fungal Cells
+Smooth Muscle|Cardiac Muscle|Skeletal Muscle|Voluntary Muscle|Connective Tissue
+Pollination|Fertilization|Germination|Seed Dispersal|Transpiration
+Lunar Eclipse|Solar Eclipse|Tidal Lock|Phases of the Moon|Lunar Transit
+Richter Scale|Mercalli Intensity Scale|Moment Magnitude Scale|PHIVOLCS Earthquake Intensity Scale|Mohs Scale of Hardness
+Magnitude|Intensity|Epicenter|Focus|Amplitude
+Igneous Rock|Metamorphic Rock|Sedimentary Rock|Volcanic Glass|Mineral
+Sublimation|Deposition|Freezing|Melting|Evaporation|Condensation
+Exothermic Reaction|Endothermic Reaction|Neutralization Reaction|Redox Reaction|Synthesis Reaction|Decomposition Reaction
+Peptidoglycan|Chitin|Cellulose|Glycogen|Starch|Lignin
+Cilia|Flagellum|Pseudopodia|Pili|Microvilli
+Invertebrates|Vertebrates|Protochordates|Mammalia
+Typhoon|Cyclone|Hurricane|Tornado|Waterspout|Storm Surge
+Freezing|Melting|Evaporation|Sublimation|Condensation
+In Vitro Fertilization|In Vivo Fertilization|Artificial Insemination|External Fertilization|Implantation
+Biology|Chemistry|Physics|Geology
+Cytology|Taxonomy|Botany|Zoology|Anatomy|Physiology|Biochemistry|Microbiology|Genetics|Histology|Embryology
+Motion|Force|Energy|Inertia|Momentum
+Robot|Drone|Computer|Artificial Intelligence|Automaton
+Freezing|Melting|Evaporation|Condensation|Boiling|Sublimation|Deposition
+Eukaryotic Cells|Prokaryotic Cells|Bacterial Cells|Archaeal Cells`,
+      4: `Inclusive Education|Special Education|Mainstreaming|Integration|Curriculum Adaptation
+Curriculum|Pedagogy|Inclusive Pedagogy|Andragogy|Instruction
+Curriculum Adaptation|Differentiated Instruction|Modified Curriculum|Inclusive Pedagogy|Universal Design for Learning
+Recommended Curriculum|Written Curriculum|Taught Curriculum|Supported Curriculum|Assessed Curriculum|Learned Curriculum|Hidden Curriculum
+Regular Curriculum|Modified Curriculum|Special Curriculum|General Curriculum|Specialized Curriculum
+Individualized Education Program|FAPE|LRE|Response to Intervention|Child Find
+No Filipino Child Left Behind Act of 2010|No Child Left Behind Act|Every Student Succeeds Act|Education for All Handicapped Children Act|R.A. 7277|Individuals with Disabilities Education Act
+Visually Impaired|Hearing Impaired|Behavior Problems|Physically Handicapped|Intellectual Disability
+Total Communication|Pilipino Sign Language|Oral Method|Bilingual-Bicultural Approach|Braille
+Creative and Multi-dimensional|Vocational and Technical Training|Community-Based and Home-Based|Low-Cost and Indigenous Materials
+Curriculum Plans|Lesson Plans|Curriculum Guides|Individualized Education Program
+Differentiated Instruction|Reciprocal Learning|Response to Intervention|Cooperative Learning|Universal Design for Learning
+Carol Ann Tomlinson|Howard Gardner|David Rose|Susan Winebrenner|Diane Heacox
+Content|Process|Projects|Learning Environment|Product
+Flexibility|Learning Goal|Small Work Groups|Continual Assessment|Respectful Tasks
+Specialized Curriculum|Academic Remediation|Life Skills|Apprenticeship|Social Skills|Vocational Training
+Child-Centered Pedagogy|Project-Based Learning|STEAM Education|Gamification|Inquiry-Based Learning|Game-Based Learning
+Barkadahan Circle Time|Peer Buddy System|Cooperative Learning|Morning Meeting
+Online Learning|Blended Learning|Synchronous Learning|Asynchronous Learning|Mobile Learning|Adaptive Learning|Collaborative Learning|Distance Education`,
+      5: `Sir Thomas More|Martin Luther|John Amos Comenius|John Locke|Jean Jacques Rousseau|Johann Heinrich Pestalozzi|Friedrich Froebel|Maria Montessori
+Athens|Sparta|Rome|Corinth
+Casa dei Bambini|Children's Village|Kindergarten|Dame School
+Orbis Sensualium Pictus|Emile|Utopia|The Great Didactic
+Tabula Rasa|Object Teaching|Noble Savage|Natural Education
+Middle Ages|Renaissance|Reformation|Enlightenment
+Monasteries and Chantries|Guilds and Universities|Dame Schools|Cathedral Schools
+Precolonial Period|Spanish Occupation|American Period|Japanese Period
+Baybayin|Cartilla|Pagina de la Infancia|Doctrina Cristiana|Caton
+Babaylan|Datu|Panday|Bagani
+Oral Tradition|Apprenticeship|Baybayin|Ritual Instruction
+Educational Decree of 1863|Act No. 74|R.A. 10410|R.A. 10157|R.A. 8980|E.O. 778
+Thomasites|Pensionados|Friars|Peace Corps Volunteers
+Harris Memorial School|Philippine Normal School|Philippine Women's College|Silliman Institute
+Miguela Solis|Librada Avelino|Rosa Sevilla|Pura Kalaw
+ECCD Council|Council for the Welfare of Children|Department of Social Welfare and Development|National Federation of Women's Clubs
+Protestant and Catholic Groups|National Federation of Women's Clubs|Thomasites|Catholic Religious Orders
+Commission of Education, Health, and Public Welfare|Ministry of Education|Department of Public Instruction|Department of Education, Culture and Sports
+1947|1924|1952|1972|1987
+K to 12 Basic Education|Universal Kindergarten|Education for All|Mother Tongue-Based Multilingual Education
+Arnold Gesell|Carl Rogers|Jean Piaget|Lev Vygotsky|Carol Gilligan|Erik Erikson|Jerome Bruner|Lawrence Kohlberg
+Sensorimotor Stage|Preoperational Stage|Concrete Operational Stage|Formal Operational Stage
+Zone of Proximal Development|Scaffolding|Equilibration|Self-Concept|Readiness
+Constructivism|Maturational-Developmental Theory|Humanistic Theory|Behaviorism|Sociocultural Theory
+Internal Factors|External Factors|Genetic Factors|Environmental Factors
+Cognitive Learning|Experiential Learning|Affective Learning|Discovery Learning
+Ethics of Care|Ethics of Justice|Moral Realism|Virtue Ethics
+UNCRC|UNCRPD|Universal Declaration of Human Rights|Salamanca Statement
+Article 1|Article 2|Article 3|Article 5|Article 6|Article 7|Article 8|Article 9|Article 12|Article 14|Article 15|Article 16|Article 17|Article 18|Article 19|Article 20|Article 21|Article 22|Article 23|Article 24|Article 25|Article 27|Article 28|Article 30|Article 31|Article 32|Article 33|Article 34|Article 35|Article 36|Article 37|Article 38|Article 40|Articles 43-54
+Universal Design for Learning|HighScope|Reggio Emilia|Head Start|Bank Street Approach|Creative Curriculum|Waldorf|Montessori Method
+Multiple Means of Representation|Multiple Means of Action and Expression|Multiple Means of Engagement|Universal Design
+David Weikart|Loris Malaguzzi|Lucy Sprague|Diane Trister Dodge|Rudolf Steiner|Maria Montessori
+High|Scope|Plan|Review
+Interest Areas|11 Interest Areas|Plan-Do-Review|Sensitive Period|Didactic Materials
+Atelierista|Pedagogista|Directress|Facilitator
+Third Teacher|Atelierista|Prepared Environment|Hundred Languages
+Anthroposophy|Theosophy|Humanism|Progressivism
+Epstein's Six Types of Involvement|Developmentally Appropriate Practice|Bronfenbrenner's Ecological Systems|Hornby's Model
+Parenting|Communicating|Volunteering|Learning at Home|Decision Making|Collaborating with Community
+Private Schools|Non-Profit Schools|Public Schools|Charter Schools
+All Domains Are Important|Documented Sequences|Varying Rates|Maturation and Experience|Early Experiences|Greater Complexity|Secure Relationships|Social and Cultural Contexts|Variety of Ways|Play|Challenge and Practice|Dispositions and Behavior`,
+      6: `Universal Declaration of Human Rights|UNCRPD Article 24|Salamanca Statement|World Declaration on Education for All|Incheon Declaration|SDG 4|UNCRPD
+Section 504 of the Rehabilitation Act of 1973|Education for All Handicapped Children Act|Individuals with Disabilities Education Act|Americans with Disabilities Act|ADAAA|Architectural Barriers Act|Air Carrier Access Act|Fair Housing Act|Public Law 94-142
+504 Plan|Individualized Education Program|Individualized Transition Plan|Behavior Intervention Plan
+Employment|State and Local Government|Public Accommodations|Telecommunications|Miscellaneous Provisions
+Major Life Activities|Episodic or In Remission|Substantially Limits|Mitigating Measures|Uncorrected Vision Testing|Regarded As|Reasonable Modifications|Protected Person under Section 504
+13|3|6|14|18|21
+R.A. 5250|R.A. 7277|R.A. 9442|R.A. 10524|R.A. 10754|R.A. 11650|R.A. 11106|Batas Pambansa 344|Batas Pambansa 232
+Inclusive Learning Resource Center|SPED Center|Resource Room|Child Development Center
+Inclusion Policy|Individualized Education Plan|Zero Reject Policy|Child Find
+CMO No. 23, s. 2000|CMO No. 77, s. 2017|CMO No. 39, s. 2013|CMO No. 63, s. 2017|CMO No. 74, s. 2017
+DepEd Order 72, s. 2009|DepEd Order 77, s. 2010|DepEd Order 40, s. 2012|DepEd Order 44, s. 2021|DepEd Order 23, s. 2022|DepEd Order 10, s. 2017|DepEd Order 21, s. 2019
+Declaration of Policy|Equal Opportunity for Employment|Access to Quality Education|Assistance to Disabled Students|Barrier-Free Environment|Mobility|Access to Public Transport Facilities|Benefits and Privileges
+PESFA|TESDA|CHED|UniFAST
+Section 14|Section 12|Section 5|Section 32
+State Universities and Colleges|Private Higher Education Institutions|Local Colleges|Technical-Vocational Institutes
+Broadcast Media|Print Media|Social Media|Public Libraries
+VAT Exemption|Income Tax Exemption|Excise Tax Exemption|Franchise Tax Exemption
+Public Ridicule|Vilification|Harassment|Discrimination
+Penal Clause|Declaration of Policy|Separability Clause|Repealing Clause
+P50,000 to P100,000|P100,000 to P200,000|P5,000 to P50,000|P200,000 to P500,000
+P50,000 to P100,000|P100,000 to P200,000|P5,000 to P50,000|P200,000 to P500,000|P10,000 to P20,000`,
+      7: `Wellness|Nutrition|Safety|Health|Physical Movement
+Undernutrition|Overnutrition|Food Insecurity|Food Allergy|Adequate Nutrition|Food Intolerance
+Physical Movement|Developmentally Appropriate Movement|Active Play|Structured Exercise
+Daily Health Check|Observation|Screening|Diagnosis|Assessment|Immunization
+Hand Hygiene|Layered Approach|Immunization|Modes of Infection Spread|Surface Disinfection
+Seizure Response|Food Allergy Response|Injury Emergency Response|Medication Administration|Medicine Storage|Asthma
+Fever or Unusual Lethargy|Vomiting or Diarrhea|Rashes|Asthma|Urgent Warning Signs
+HACCP|GMP|FIFO|HAZOP
+Active Supervision|Risk Management|Head Counts|Toy and Equipment Check|Passive Supervision
+Indoor Safety|Outdoor Safety|Water Safety|Safe Sleep Practices|Toy and Equipment Check
+Sign-In and Sign-Out|Authorized Adults|Head Counts|Emergency Information and Supplies
+Assess Immediate Danger|Alert and Call|Protect and Account|Provide Trained Care|Communicate|Reunify Safely|Document and Recover
+Written Emergency Plans|Evacuation Planning|Emergency Information and Supplies|Assigned Emergency Roles|Inclusive Emergency Planning|Emergency Drills|Risk Management
+R.A. 11148|R.A. 10028|Executive Order 51|R.A. 7610|R.A. 10121|R.A. 8976
+Infants Birth to 6 Months|Toddlers|Preschoolers|Primary-Age Children
+Complementary Foods|Responsive Feeding|Exclusive Breastfeeding|Meal Planning
+Carbohydrates|Protein|Fats|Vitamins|Minerals|Water
+Emotional Security|Prosocial Environment|Inclusive Environment|Secure Attachment
+Indicators of Abuse|Disclosure|Secrecy|Recording Concerns|Reporting Concerns|Independent Investigation|Confidentiality
+Communicating Concerns|Neutral Language|Promise of Diagnosis|Two-Way Communication|Recording Concerns
+Families|Educators|Health Professionals and Community Agencies|Barangay Officials
+Family and Community Partnership|Community Services Coordination|Orientation Materials|Health Records|Confidentiality|Two-Way Communication|Equity`,
+      8: `Mother Tongue|L1|L2|Language|Lingua Franca
+Phonology|Morphology|Syntax|Semantics|Pragmatics
+Language Learning|Language Acquisition|Language Transfer|Language Socialization
+MTB-MLE|Bilingual Education Policy|Immersion Program|Submersion Program
+Known to the Unknown|Discovery Learning|Active Learning|Inquiry Learning
+Productive Skills|Receptive Skills|Macro Skills|Micro Skills
+Listening|Speaking|Viewing|Reading|Writing
+3Cs and 3Ss|See, Think, Wonder|Visual Thinking Strategies|Think-Pair-Share|KWL Chart
+Benefits of MTB-MLE|Language and Academic Development|Cognitive Development|Affective Component
+DepEd Order 74, s. 2009|DepEd Order 16, s. 2012|DepEd Order 28, s. 2013|DepEd Order 31, s. 2012|DepEd Order 8, s. 2015|DepEd Order 55, s. 2016
+Eight Major Languages|Four Other Languages|Seven Additional Languages|Nineteen Languages
+Meaning and Accuracy|Language Transfer|Affective Component|Cognitive Development
+Bottom-Up Listening Skills|Top-Down Listening Skills|Interactive Listening Skills|Metacognitive Listening Skills
+Pre-Viewing|During Viewing|After Viewing|Free Viewing
+Color|Camera|Character|Story|Setting|Sound
+Decoding|Comprehension|Phonics|Spelling|Mechanics|Composition|Orthographic Knowledge
+Language Experience Approach|Total Physical Response|Audio-Lingual Method|Whole Language|Balanced Method|Phonics|Direct Method|Grammar-Translation Method
+Part-to-Whole|Whole-to-Part|Balanced Method|Interactive Model
+Emergent Writing|Conventional Writing|Early Phonetic Writing|Phonetic Writing|Drawing and Imitative Writing|Drawing and Strings of Letters|Copying Words
+Shared Reading|Modeled Reading|Guided Reading|Independent Reading|Shared Reading Story Steps
+Chart Stories|Realia|Big Books|Small Books|Alphabet Chart|Alphabet Primer|Picture File|Activity Cards
+Meaning Track|Accuracy Track|Fluency Track|Primer Track
+Keyword Picture|Syllable Activity|Break the Word|Make the Word|Big Box|Break the Sentence|Make the Sentence|Letter Writing Practice
+Reading Level 1|Reading Level 2|Reading Level 3|Reading Level 4
+Reading|Writing|Spelling|Composition
+Anecdotal Record|Running Record|Time Sampling|Event Sampling|Checklists|Rating Scales|Observation
+Likert Scale|Guttman Scale|Graphic Rating Scale|Semantic Differential Scale|Thurstone Scale
+Weighted Checklist|Forced Choice Checklist|Simple Checklist|Behaviorally Anchored Rating Scale
+Criterion-Referenced Tests|Norm-Referenced Tests|Aptitude Tests|Achievement Tests|Psychological Tests|College Admission Tests|International Comparison Tests
+Major Goals of Assessment|Monitor Learning|Developmental Needs|Ways to Report|Advantages of Standardized Testing|Disadvantages of Standardized Testing
+Beginning of the Year|Ongoing Assessment|End of Reporting Periods|End of the School Year
+Regular Basis|Confidential|Qualitative|Family and Community
+Teacher-Designed Strategies|Performance-Based Strategies|Standardized Tests|Observation
+Content Standards|Performance Standards|Learning Area Standards|Key Stage Standards|Grade Level Standards
+Standards-Based Planning Steps|Outcomes-Based Planning Steps|Resource-Based Planning Steps|Content-Based Planning Steps
+Backward Design|Task-Based Language Teaching|Content-Based Instruction|Communicative Language Teaching|Language Domains
+Culture-Based Education|Sense-Making|Artifacts|Groups|Funds of Knowledge
+Ivatan Languages|Sambalic Languages|Cordilleran Languages|Dumagat Languages|Classification of Philippine Languages
+Northern Cordillera Languages|Central Cordilleran Languages|Southern Cordilleran Languages|Cordilleran Languages
+Meso-Philippine Languages|North Mangyan|South Mangyan|Palawan Languages|Central Philippine Languages
+West Bisayan Languages|Central Bisayan Languages|South Bisayan Languages|East Mindanao Languages
+Subanon Languages|Danao Languages|Manobo Languages|Sama Languages|Southern Mindanao Languages
+North Manobo|Central Manobo|South Manobo|East Manobo
+Ybanag|Ivatan|Sambal|Ilokano|Pangasinan|Ilongot|Umirey Dumagat
+Aklanon|Kinaray-a|Hiligaynon|Cebuano|Kuyunon|West Binisaya|Banton|Romblon|Butuanon|Surigaonon|Kagayanen|Kinamigin
+Tagalog|Bikol|Rinconada Bikol|Albay Bikol|Catanduanes Bikol
+Yakan|Tausug|Maranao|Maguindanao|Ilanum|Subanon|Kalibugan|Sangil
+Mamanwa|Kamayo|Davaweno|Mandaya|Kalagan|Tagakaulu|Bagobo|Blaan|Tiboli|Tiruray|Sangil
+Binukid|Agusan Manobo|Raja Kabungsuan Manobo|Ata Manobo|Tigwa Manobo|West Bukidnon Manobo|Ilianen Manobo|Obo Manobo|Dibabawon|Tagbanwa|Sarangani Manobo|Cotabato Manobo
+Sibuguey Sama|North Sama|West Sama|Central Sama|South Sama|Jama Mapun|Abaknon
+Ways to Report Grades|Ways to Report|Major Goals of Assessment|Standards-Based Planning Steps
+L1|L2|Lingua Franca|L3|Mother Tongue
+Meaning Track|Accuracy Track|Fluency Track|Primer Track|Oral Language Track
+Northern Cordillera Languages|Central Cordilleran Languages|Southern Cordilleran Languages|Ivatan Languages|Sambalic Languages
+Tagalog|Bikol|Cebuano|Hiligaynon|Pangasinan|Ilokano
+Ways to Report Grades|Major Goals of Assessment|Standards-Based Planning Steps|Advantages of Standardized Testing|Language Domains`,
+      9: `Emotional and Behavioral Disorder|Learning Difficulties|Intellectual Disability|Attention-Deficit/Hyperactivity Disorder|Autism Spectrum Disorder
+Internalizing Behaviors|Externalizing Behaviors|Self-Stimulatory Behaviors|Adaptive Behaviors
+Risk Factors|Protective Factors|Prenatal and Perinatal Care|Setting Events
+Anxiety Disorders|Depressive Disorders|Eating Disorders|Bipolar Disorder|Conduct Disorder
+Generalized Anxiety Disorder|Selective Mutism|Obsessive-Compulsive Disorder|Separation Anxiety Disorder|Social Anxiety Disorder|Panic Disorder
+Bipolar Disorder|Major Depressive Disorder|Persistent Depressive Disorder|Disruptive Mood Dysregulation Disorder
+Anorexia Nervosa|Bulimia Nervosa|Binge-Eating|Pica|Avoidant/Restrictive Food Intake Disorder
+Oppositional Defiant Disorder|Conduct Disorder|Intermittent Explosive Disorder|Attention-Deficit/Hyperactivity Disorder
+Strengths and Difficulties Questionnaire|Student Risk Screening Scale|Behavior Assessment System for Children|Child Behavior Checklist|Systematic Screening for Behavior Disorders
+Event Recording|Duration Recording|Latency Recording|Amplitude|Interval Recording|Time Sampling
+ABC Analysis|Functional Behavioral Assessment|Direct Observation|Running Record|Anecdotal Record|Gather Indirect Data|EATS
+Strengths-Based Assessment|Educational Assessment|Screening|Diagnostic Assessment|Formative Assessment|Summative Assessment|Alternative Assessment|Authentic Assessment|Performance-Based Assessment|Portfolio Assessment
+Standardized Curriculum-Based Assessment|Non-Standardized Curriculum-Based Assessment|Performance-Based Assessment|Norm-Referenced Assessment
+Antecedents|Target Behavior|Consequences|Setting Events|Replacement Skills
+Escape|Attention|Tangible|Sensory
+Tier 1|Tier 2|Tier 3|Tier 4
+Direct Instruction|Self-Monitoring|Social Skills Instruction|Immediate Feedback|Cooperative Learning
+Behavior Intervention Plan|Competing Pathways Plan|Crisis Plan|Individualized Education Program|Safety Plan
+Manipulate Antecedents|Teach Appropriate Behavior|Modify Consequences|Replacement Skills
+Three-Tiered Model of Prevention|Universal Design for Learning|Response to Intervention|Functional Behavioral Assessment
+Multiple Means of Engagement|Multiple Means of Representation|Multiple Means of Action and Expression|Multiple Means of Assessment
+Modeling|Guided Practice|Independent Practice|Immediate Feedback|Direct Instruction
+Curricular Priorities|Literacy Curriculum|Curricular Goals|Role of Teachers in Assessment|Assessment Tools and Strategies`,
+      10: `June 19, 1861|June 22, 1861|June 12, 1956|June 10, 1872|July 5, 1887|February 22, 1887|December 30, 1896
+Republic Act 1425|Republic Act 229|Republic Act 1700|Republic Act 1325
+Francisco Mercado|Teodora Alonso|Paciano|Domingo Lam-co|Captain Juan Mercado|Eugenio Ursua|Manuel de Quintos
+Saturnina|Narcisa|Olympia|Lucia|Maria|Josefa|Trinidad|Soledad|Concepcion
+Teodora Alonso|Cirila Alejandra|Brigida de Quintos|Inez de la Rosa|Regina Ochoa
+Agustin Chinco and Jacinta Rafaela|Domingo Lam-co and Inez de la Rosa|Eugenio Ursua and Benigna|Francisco Mercado and Teodora Alonso
+Fr. Rufino Collantes|Fr. Pedro Casanas|Fr. Francisco de Paula Sanchez|Fr. Magin Ferrando|Fr. Leoncio Lopez|Fr. Jose Bech
+Maestro Celestino|Maestro Lucas Padua|Leon Monroy|Maestro Justiniano Aquino Cruz
+Dr. Justiniano Aquino Cruz|Jose Bech|Fr. Magin Ferrando|Fr. Francisco de Paula Sanchez|Professor Marquis Busto
+Narciso Claveria|Rafael Izquierdo|Carlos Maria de la Torre|Ramon Blanco|Camilo de Polavieja
+Jose Protacio Realonda Alonso Mercado Rizal|Jose Protacio Rizal Mercado y Alonso Realonda|Francisco Engracio Rizal Mercado y Alejandro|Paciano Rizal Mercado y Alonso Realonda|Teodora Alonso Realonda y Quintos
+Rizal|Ricial|Mercado|Realonda|Pepe
+Ute|Pepe|Moy|Titay|Orang
+Genealogy|Catalogo Alfabetico de Apellidos|Historia Sagrada|Boxer Codex
+Sa Aking mga Kabata|Mi Primera Inspiracion|A La Juventud Filipina|In Memory of My Village|Mi Ultimo Adios
+Taft Commission|Schurman Commission|Philippine Assembly|Wood-Forbes Mission
+Malayan Ancestors|Chinese Ancestors|Spanish Ancestors|Japanese Ancestors
+Father|Mother|Paciano|Saturnina
+Comedy|Poetry|Drama|Zarzuela
+7th|5th|6th|8th|11th
+Mother's Birthday|Father's Birthday|Town Fiesta|Christmas Day
+Ateneo Municipal|University of Santo Tomas|Universidad Central de Madrid|University of Heidelberg|Escuela Pia|Colegio de San Juan de Letran|Santa Isabel College
+Santa Isabel College|La Concordia College|Santa Rosa College|Santa Catalina College
+Academy of San Carlos|Academia de Bellas Artes de San Fernando|Ateneo Municipal|Escuela Pia
+Professor Marquis Busto|Professor Haes|Dr. Louis de Wecker|Dr. Otto Becker|Dr. Karl Ullmer
+Ferdinand Blumentritt|Maximo Viola|Valentin Ventura|Dr. Karl Ullmer|Adolf Bernhard Meyer|Reinhold Rost
+Count of Monte Cristo|Travels in the Philippines|Uncle Tom's Cabin|The Wandering Jew|Universal History
+S.S. Salvadora|S.S. Djemnah|S.S. Melbourne|S.S. Venus
+Dimasalang|Laong Laan|Agno|Plaridel
+Freemasonry|La Liga Filipina|Compañerismo|Propaganda Movement
+Acacia Lodge No. 9|Lodge Solidaridad|Lodge Nilad|Lodge Lopez de Villalobos
+Manuel Xerez-Burgos|Antonio Rivera|Pedro A. Paterno|Gregorio Sancianco
+Caraballo Street|Escolta Street|Calle Azcarraga|Calle Magallanes
+Pride of the Jesuits|Pride of the Malay Race|Great Malayan|First Filipino
+Roman Empire|Carthaginian Empire|Greek Empire|Persian Empire
+Marseilles|Barcelona|Berlin|Ghent|Dapitan|Madrid|Paris|Heidelberg
+Noli Me Tangere|El Filibusterismo|Makamisa|Mi Ultimo Adios|The Philippines a Century Hence
+A La Juventud Filipina|Por La Educacion Recibe Lustre la Patria|Alianza Intima la Religion y la Educacion|A la Virgen Maria|Al Nino Jesus|Mi Primera Inspiracion|In Memory of My Village|Council of the Gods
+Octava Real|Sonnet|Decima|Redondilla
+Elias and Salome|Ibarra and Maria Clara|Basilio and Crispin|Isagani and Paulita
+GomBurZa|La Liga Filipina|La Solidaridad|Katipunan
+Segunda Katigbak|Leonor Valenzuela|Leonor Rivera|Consuelo Ortiga y Perez|O Sei San|Gertrude Beckett|Suzanne Jacoby|Nellie Boustead|Josephine Bracken
+Mariano Katigbak|Manuel Luz|Antonio Rivera|Henry Kipping|Eduardo de Lete|Vicente Abad
+Orang|Taimis|Orange|Gettie
+Francisco|Jose|Pepito|Peter
+Crisostomo Ibarra|Elias|Simoun|Isagani|Basilio|Linares|Juanito Pelaez|Placido Penitente
+Padre Damaso|Padre Salvi|Padre Sibyla|Father Florentino|Father Fernandez
+Maria Clara|Sisa|Dona Victorina|Dona Consolacion|Paulita Gomez|Huli
+Pilosopo Tasyo|Kapitan Tiago|Don Filipo|Captain Pablo|Captain General|Alferez|Don Tiburcio
+Tarcilo and Bruno|Basilio and Crispin|Elias and Salome|Isagani and Basilio
+Kabesang Tales|Old Man Selo|Tano|Pedro|Don Custodio|Ben Zayb|Quiroga|Attorney Pasta
+Basilio|Crispin|Tano|Pedro
+Jose Protacio Realonda Alonso Mercado Rizal|Jose Protacio Rizal Mercado y Alonso Realonda|Francisco Engracio Rizal Mercado y Alejandro|Paciano Rizal Mercado y Alonso Realonda|Teodora Alonso Realonda y Quintos
+Academy of San Carlos|Academia de Bellas Artes de San Fernando|Universidad Central de Madrid|University of Heidelberg|Ateneo Municipal|University of Santo Tomas`,
+      11: `Technology|ICT Literacy|Educational Technology|Technology in Education|Digital Learning|Digital Literacy
+Instructional Materials|Print Materials|Non-print Materials|Electronic Materials|Non-Digital Materials
+Wiki|Blog|Padlet|Kahoot|Podcast|Infographic|Canva|Wikispace|Google Group|Skype|Google Docs|WordPress|Moodle
+Online Digital Tools and Apps|Off-line Digital Tools and Apps|Collaborative Tools|Presentation Software
+Canary Learning|Microlearning|Blended Learning|Mobile Learning
+Internet|World Wide Web|Intranet|Web Browser
+Digital Citizenship|Digital Etiquette|Digital Literacy|Digital Security|Digital Access|Digital Commerce|Digital Communication|Digital Law|Digital Rights and Responsibilities|Digital Health and Wellness
+RA 10929|RA 10175|RA 10173|RA 8792|RA 8293
+MOOC|Synchronous Learning|Asynchronous Learning|Blended Learning|Flipped Classroom|Modular Learning|Online Distance Learning|Flexible Learning Environment|Traditional Classroom|Self-Learning Modules
+Learning Management System|Moodle|Video Conferencing|Email|Content Management System
+Massive|Open|Online|Course
+Rule of Six|Rule of Thirds|10-20-30 Rule|Six-by-Six Rule
+Plagiarism|Copyright Infringement|Piracy|Fair Use|Citation
+Plagiarism but not Copyright Infringement|Copyright Infringement but not Plagiarism|Both Plagiarism and Copyright Infringement|Neither Plagiarism nor Copyright Infringement
+Diorama|Nature Table|Zigzag Board|Writing Board|Flip Chart|Rope and Pole Display Board|Mockup
+PPPF|ASSURE Model|ADDIE Model|Rule of Six
+Prepare Yourself|Prepare Your Students|Present the Materials|Follow-Up
+Key Words or Phrases|Complete Sentences|Full Paragraphs|Bulleted Essays
+36-40|18-20|24-28|44-48
+32|18|24|12
+Sans Serif|Serif|Script|Decorative
+Dark Text on Light Background|Light Text on Light Background|Dark Text on Dark Background|Patterned Background
+Animation|Transition|Hyperlink|Template
+Correct, Current, Complete|Clear, Concise, Coherent|Accurate, Brief, Clear|Relevant, Reliable, Recent
+Hayden Smith and Thomas Nagel|Heinrich and Molenda|Mishra and Koehler|Smaldino and Russell
+TPACK|Pedagogical Content Knowledge|SAMR Model|ASSURE Model|Technology Integration Matrix|ADDIE Model
+Technological Knowledge|Pedagogical Knowledge|Content Knowledge|Technological Content Knowledge|Technological Pedagogical Knowledge|Pedagogical Content Knowledge|TPACK
+Substitution|Augmentation|Modification|Redefinition
+Enhancement (SAMR)|Transformation (SAMR)|Infusion Level|Adaptation Level
+Mishra and Koehler|Heinrich and Molenda|Ruben Puentedura|Lee Shulman|Edgar Dale
+Analyze Learners|State Objectives|Select Methods, Media, and Materials|Utilize Methods, Media, and Materials|Require Learner Participation|Evaluate and Revise
+Digital Storytelling|Blogging|Podcasting|Gamification
+Enactive|Iconic|Symbolic|Concrete
+Edgar Dale|Jerome Bruner|Jean Piaget|Robert Gagne|Benjamin Bloom
+Edgar Dale's Cone of Experience|Bruner's Modes of Representation|Bloom's Taxonomy|Gagne's Nine Events of Instruction
+Direct Purposeful Experiences|Contrived Experiences|Dramatized Experiences|Demonstrations|Study Trips|Exhibits|Educational Television|Motion Pictures|Still Pictures, Recordings and Radio|Visual Symbols|Verbal Symbols
+Pantomime|Tableau|Role-Playing|Plays|Pageants|Puppets|Simulation|Games
+Model|Mockup|Specimen|Object|Diorama|Simulation
+10%|20%|30%|50%|70%|90%
+Affinity Diagram|Tree Diagram|Fishbone Diagram|Venn Diagram|Pareto Chart|Gantt Chart|Flowchart|Organizational Chart
+Time Chart|Tree or Stream Chart|Flowchart|Organizational Chart|Gantt Chart
+Pictorial Graph|Circle Graph|Line Graph|Bar Graph
+Relief Map|Physical Map|Commercial Map|Political Map
+Diagrams|Charts|Graphs|Maps
+Transformation Level|Entry Level|Adoption Level|Adaptation Level|Infusion Level
+Active|Collaborative|Constructive|Authentic|Goal-Directed
+Decorative|Motivational|Informational|Instructional
+Effective Communication|Attractiveness|Balance|Unity|Interactivity|Legibility|Correctness|Durability
+Appropriateness|Clarity|Completeness|Motivation|Organization
+Minor Misuse of ICT|Major Misuse of ICT|Gross Misconduct|Acceptable Use
+Downloading Irrelevant Materials|Misconduct with Subject Logins|Leaving a Mobile Phone On|Unauthorized Taking of Pictures
+I.R. 1.0|I.R. 2.0|I.R. 3.0|I.R. 4.0
+Entry-Active|Adoption-Active|Adaptation-Active|Infusion-Active|Transformation-Active
+Entry-Collaborative|Adoption-Collaborative|Adaptation-Collaborative|Infusion-Collaborative|Transformation-Collaborative
+Entry-Constructive|Adoption-Constructive|Adaptation-Constructive|Infusion-Constructive|Transformation-Constructive
+Entry-Authentic|Adoption-Authentic|Adaptation-Authentic|Infusion-Authentic|Transformation-Authentic
+Entry-Goal Directed|Adoption-Goal Directed|Adaptation-Goal Directed|Infusion-Goal Directed|Transformation-Goal Directed
+World Wide Web|Internet|Intranet|Web Browser|Search Engine
+Sans Serif|Serif|Script|Decorative|Monospace
+Enactive|Iconic|Symbolic|Concrete|Abstract
+10%|20%|30%|50%|70%|90%
+10%|20%|30%|40%|50%|60%`,
+      12: `Traditional Curriculum|Progressive Curriculum|Hidden Curriculum|Written Curriculum
+Curricularist|Initiator|Innovator|Implementer|Evaluator|Knower|Writer|Planner
+Robert Hutchins|Arthur Bestor|Joseph Schwab|Phillip Phenix|William Bagley
+John Dewey|Caswell and Campbell|Smith, Stanley, and Shore|Marsh and Willis|Saylor and Alexander
+Permanent Studies|Intellectual Training|Learning by Doing|Guidance|Logical Sequencing|No Random Learning
+Content|Process|Product|Learning Environment
+Differentiating Content|Differentiating Process|Differentiating Product|Differentiating Environment
+Balance|Articulation|Vertical Alignment|Horizontal Alignment|Sequence|Integration|Continuity|Scope
+Validity|Significance|Balance|Self-Sufficiency|Interest|Utility|Learnability|Feasibility
+Curriculum Development|Planning|Designing|Implementing|Evaluating
+Ralph Tyler|Hilda Taba|Saylor and Alexander|DK Wheeler|Peter Oliva
+Tyler Model|Taba Model|Deductive Approach|Inductive Approach|Cyclic Model
+Franklin Bobbit|Werret Charters|William Kilpatrick|Harold Rugg|Hollis Caswell|Ralph Tyler|Hilda Taba|Peter Oliva
+John Dewey|Alvin Toffler|Paulo Freire|John Goodland|William Pinar
+Project Method|Problem-Posing Approach|Learn, Unlearn, and Relearn|Future Shock|Learning by Doing
+Historical Foundations|Sociological Foundations|Philosophical Foundations|Psychological Foundations
+Robert Hutchins|Arthur Bestor|Joseph Schwab|Phillip Phenix|William Bagley|Mortimer Adler
+Content|Process|Product|Learning Environment|Affect`,
+      13: `Land Bridge Theory|Volcanic Origin|Pacific Ring of Fire|Continental Drift Theory|Pangaea
+Bailey Willis|James Churchward|Alfred Wegener|Henry Otley Beyer|Felipe Landa Jocano
+Legend of Mu or Lemuria|Atlantis|Legend of Manaul|Pangaea
+Manaul|Kaptan and Magauayan|Malakas and Maganda|Sikalak and Sibkahay|Bathala
+Creation Theory|Migration Theory|Evolution Theory|Land Bridge Theory
+Genesis 1:1-31|Genesis 2-2-4 to 2-25|Genesis 3:1-24|Genesis 4:1-16
+Dawnmen|Aetas or Negritos|Indonesians|Malays|Tabon Man
+Tabon Caves|Callao Cave|Angono Cave|Musang Cave
+Henry Otley Beyer|Felipe Landa Jocano|Robert Fox and Manuel Santiago|Bailey Willis|Peter Bellwood
+Ma-I (Present day Mindoro)|Islas de San Lazaro (Archipelago of St. Lazarus)|Filipinas|Pearl of the Orient Seas|Philippine Island|Republic of the Philippines|Rizaline Republic|Maharlika
+Pearl of the Orient|Pearl of the Orient Seas|Land of the Morning|Perla del Mar de Oriente
+Barangay|Chiefdom|Datu or Raja|Sultanate
+Decentralized|Centralized|Federal|Theocratic
+Executive, Legislative and Judicial Powers|Executive Powers Only|Judicial and Religious Powers|Military and Economic Powers
+Trial by Ordeal|Residencia|Visita|Sanduguan
+Hunting, Gathering and Banter System|Industry|Agriculture|Trade and Commerce
+Datu Class|Maharlika|Timagua|Alipin
+Hutang|Aliping Namamahay|Aliping Sagigilid|Gilid|Timagua
+Boxer Codex|Doctrina Cristiana|Maragtas Code|Code of Kalantiaw
+Baybayin|Sanskrit|Abecedario|Kavi Script
+Informal Education through Apprenticeship|Domestic Chores and Practical/Occupational Honing of Skills|Theoretical/Moral and Spiritual Awakening|Formal Schooling under Religious Orders
+God, Gold and Glory|FADE|Cross and Sword|Gold, Spices and Land
+Ferdinand Magellan|Juan Sebastian Elcano|Sebastian Cabot|Alvaro de Sayavedra|Ruy Lopez de Villalobos|Father Juan Garcia Jofre De Loaysa|Miguel Lopez de Legaspi
+Fr. Pedro de Valderrama|Antonio Pigafetta|Duarte de Barbosa|Enrique of Malacca|Juan Sebastian Elcano
+Rajah Kolambu|Rajah Humabon|Lapu-Lapu|Sikatuna|Rajah Tupas|Rajah Sulayman
+March 16, 1521|March 31, 1521|April 27, 1521|April 7, 1521|March 17, 1521
+Homonhon|Mazaua or Limasawa|Mactan|Suluan|Cebu
+Archipelago of St. Lazaruz|Las Islas Filipinas|Ma-I|Islas del Poniente
+Trinidad, Concepcion, Santiago, San Antonio and Victoria|Niña, Pinta and Santa Maria|San Pedro, San Pablo, San Juan and San Lucas|Santiago, San Felipe, San Juan and Victoria
+San Miguel|Santissimo Nombre de Jesus (City of the Most Holy Name of Jesus)|Villa Fernandina|Nueva Caceres
+Miguel Lopez de Legaspi|De Goite|Juan de Salcedo|Ruy Lopez de Villalobos|Andres de Urdaneta
+1571|1565|1521|1543|1595
+Centralized|Council of Indies|Reduccion Plan of Fr. Juan de Plasencia|Cabeceras|Audiencia
+Governor-General|Audiencia|Vice Royal Patron|Cumplase|Residencia|Visitador-General|Audiencia Real or Royal Audiencia (Supreme Court)|I obey but do not comply
+Economic Policies of Spain|Taxation|Forced Labor|Encomienda|Galleon Trade of Manila-Acapulco|Tobacco Monopoly
+Jose Basco y Vargas|Narciso Clavería y Zaldúa|Rafael Izquierdo|Simon de Anda|Carlos Maria de la Torre
+Augustinians|Franciscans|Jesuits|Dominicans|Recollects|Benedictines
+Augustinians, Franciscans, Jesuits, Dominicans, Recollects and Benedictines|Catholicism|Friars|Secular Clergy
+New Years Day|Semana Santa|Day of the Dead|Nochebuena|Christmas
+Narciso Clavería y Zaldúa|Clavería Decree|Catálogo Alfabetico de Apellidos|For Easy Collection of Taxes
+For Easy Collection of Taxes|To Spread the Christian Faith|To Recruit Soldiers for Spain|To Limit Chinese Immigration
+Status Symbol|Civic Duty|Religious Obligation|Military Requirement
+Educational Decree of 1863|Clavería Decree|Maura Law|Moret Decrees
+Fr. Manuel Blanco|Fr. Juan de Plasencia|Domingo Salazar|Fr. Andres de Urdaneta
+Flora de Filipinas|Boxer Codex|Doctrina Cristiana|Sucesos de las Islas Filipinas
+University of Sto. Tomas|College of San Ignacio|College of Santa Potenciana|Colegio de San Jose|College of Santa Isabel
+Peninsulares|Insulares|Tornatras|Mestizo de Español|Mestizo de Sangley|Sangley|Indio|Illustrados
+Province headed by a Governor|City Mayor|Municipal Mayor|Barangay Captain
+Alcalde Mayor|Corregidors|Alcaldes|Gobernadorcillo|Cabeza de Barangay|Encomenderos|Datus
+Alcaldia|Corregimientos|Ayuntamiento|Pueblos|Encomiendas
+Rajah Humabon and Rajah Kolambu|Rajah Tupas and Sikatuna|Lakandula and Sulayman|Lapu-Lapu and Zula
+Martin Lakandula|Rajah Humabon|Rajah Tupas|Agustin de Legazpi
+Rodrigo Duterte|Joseph Estrada|Fidel V. Ramos|Ferdinand Marcos
+Battle of Mactan|Revolt of Esteban Taes|Battle of Bangkusay|Cavite Mutiny
+Miguel Lopez de Legaspi|Domingo Salazar|Luis Rodriguez Varela|Deodato Arellano|Fr. Pedro de Valderrama
+Domingo Salazar|Fr. Pedro de Valderrama|Fr. Juan de Plasencia|Fr. Andres de Urdaneta
+Malolos Republic|Biak-na-Bato Republic|Commonwealth of the Philippines|Second Philippine Republic
+General Artemio Ricarte|General Antonio Luna|General Miguel Malvar|General Gregorio del Pilar
+William Howard Taft|Cayetano Arellano|Sergio Osmeña|Geronima Pecson|Pedro Paterno
+Union Obrera Democratica|Congreso Obrero de Filipinas|La Liga Filipina|Katipunan
+Antonio de Morga|Antonio Pigafetta|Fr. Pedro Chirino|Miguel de Loarca
+Moros|Cimarrón|Pintados|Igorot|Conquistadores
+La Conquista|Presidio|Capitanía|Cabildo|Doctrina|Confianza|Leyenda Negra
+Legua|Real Hacienda|Tributo|Regidor|Oidor|Cabildo
+Rajah Sulayman|Rajah Matanda|Lakandula|Rajah Tupas
+San Agustin Church|Manila Cathedral|Santo Domingo Church|Paoay Church
+Dalagang Bukid|Walang Sugat|Ibong Adarna|Urbana at Feliza
+Genesis 1:1-31|Genesis 2-2-4 to 2-25|Genesis 3:1-24|Genesis 4:1-16|Genesis 6:9-22
+Dawnmen|Aetas or Negritos|Indonesians|Malays|Tabon Man|Callao Man
+Pearl of the Orient|Maharlika|Filipinas|Rizaline Republic|Land of the Morning
+Datu Class|Maharlika|Timagua|Alipin
+City Mayor|Municipal Mayor|Barangay Captain|Province headed by a Governor|District headed by a Representative
+Dawnmen|Aetas or Negritos|Indonesians|Malays|Austronesians`,
+      14: `Lakandula and Sulayman|Magalat's Revolt|Sumoroy's Rebellion|Maniago's Revolt|Diego Silang's Revolt|Gabriela Silang's Revolt|Palaris Revolt|Basi Revolt
+Tamblot's Revolt|Bankaw's Revolt|Tapar's Revolt|Dagohoy's Revolt|Revolt of Hermano Pule|Sumoroy's Rebellion|Maniago's Revolt|Magalat's Revolt
+Nationalism|Spread of Liberalism|Racial Prejudice|Secularization Controversy|Cavite Mutiny of 1872
+Sergeant Lamadrid|Sergeant La Madrid|Fr. Mariano Gomez|Francisco Zaldua|Joaquin Pardo de Tavera
+Rafael Izquierdo|Carlos Maria de la Torre|Ramon Blanco|Camilo de Polavieja|Fernando Primo de Rivera
+February 17, 1872|January 20, 1872|December 30, 1896|July 7, 1892|June 10, 1872
+Propaganda Movement|La Liga Filipina|Katipunan|Reform Association
+Make the Philippines a province of Spain|Equality of Filipinos and Spaniards|Representation in the Spanish Cortes|Secularization of Parishes|Freedom of Speech and Press
+Triumvirate of Propaganda|GomBurza|La Solidaridad|Compromisarios
+La Solidaridad|Diariong Tagalog|Kalayaan|La Independencia|El Heraldo de la Revolucion
+Graciano Lopez Jaena|Marcelo H. Del Pilar|Mariano Ponce|Antonio Luna|Jose Ma. Panganiban
+Fray Botod and Diego Laura|Plaridel, Dolores Manapat, Piping Dilat and Pupdoh|taga-ilog|Jomapa|Dimasalang at Laun-Laan|tikbalang, Naning, at Kalipulako|Dimas-ilaw
+Paralitiko|Agapito Bagumbahay|Potacio|Husengsisiw|Madlang-awa|Dimas-ilaw|Pingkian
+Tandang Sora|Lakambini|Gregoria de Jesus|Dimas-ilaw
+La Liga Filipina|Katipunan|La Solidaridad|Association Hispano-Filipina
+To unite the whole archipelago into one vigorous and homogenous organization|Mutual protection in every want and necessity|Defense against all violence and injustice|Encouragement of instruction, agriculture, and commerce|Study the application of reforms
+Unus Instar Omnium|Fraternidad y Progreso|Libertad o Muerte|Pro Patria
+Kataastaasang Kagalanggalangang Katipunan ng mga Anak ng Bayan|La Liga Filipina|Kapisanan sa Paglilingkod sa Bagong Pilipinas (KALIBAPI)|Hukbong Bayan Laban sa Hapon
+Deodato Arellano|Ladislao Diwa|Valentin Diaz|Teodoro Plata|Roman Basa|Andres Bonifacio|Emilio Jacinto|Apolinario Mabini
+Political, Economic and Civic|Political, Moral and Civic|Social, Religious and Economic|Political, Military and Cultural
+Kalayaan|La Solidaridad|La Independencia|Diariong Tagalog
+El Verdadero Decalogo|Kartilya|Kalayaan|Decalogue of the Sons of the People
+Katipon|Kawal|Bayani|Anak ng Bayan
+Gregoria de Jesus|Melchora Aquino|Marina Dizon|Trinidad Rizal
+Foundation of La Liga Filipina|Foundation of KKK|Cry of Pugad Lawin|Execution of Rizal|Tejeros Convention|Execution of Bonifacio brothers|Pact of Biak-na-Bato
+Teodoro Patiño|Fr. Mariano Gil|Juan Ramos|Teodoro Plata|Apolonio de la Cruz
+Ramon Blanco|Fernando Primo de Rivera|Camilo de Polavieja|Basilio Augustin
+Baldomero Aguinaldo|Mariano Alvarez|Mariano Trias|Daniel Tirona|Artemio Ricarte
+Biak-na-Bato Republic|Jimaguayu Constitution|Pact of Biak-na-Bato|Malolos Constitution|Tejeros Convention
+Felix Ferrer and Isabelo Artacho|Felipe Calderon and Apolinario Mabini|Edilberto Evangelista and Antonio Montenegro|Pedro Paterno and Felipe Buencamino
+April 25, 1898|May 19, 1898|May 24, 1898|June 12, 1898|May 1, 1898|August 13, 1898
+Battleship Maine|USS Olympia|USS Baltimore|USS McCulloch
+George Dewey|Wesley Merrit|Elwell Otis|Arthur MacArthur|Frederick Funston
+Marcela Agoncillo|Delfina Herbosa|Lorenza Agoncillo|Josefa Rizal
+Julian Felipe|Jose Palma|Julio Nakpil|Antonio Molina
+Marcha Nacional Filipina|Marangal na Dalit ng Katagalugan|Alerta Katipunan|Filipinas
+Ambrosio Rianzares Bautista|Apolinario Mabini|Felipe Agoncillo|Pedro Paterno|Felipe Calderon
+Revolutionary Government|Dictatorial Government|Republican Government|Military Government (1898-1901)
+Mock Battle of Manila|Battle of Manila Bay|Battle of Tirad Pass|Battle of Zapote Bridge
+Diego de los Rios|Fermin Jaudenes|Basilio Augustin|Miguel Primo de Rivera
+Treaty of Paris|Treaty of Versailles|Pact of Biak-na-Bato|Treaty of Washington
+Benevolent Assimilation|Manifest Destiny|Filipinization|White Man's Burden
+Malolos Congress|Tejeros Convention|Philippine Assembly (Filipinos)|Biak-na-Bato Republic
+Malolos Constitution|Jimaguayu Constitution|Biak-na-Bato Constitution|The 1935 Constitution
+Pedro Paterno|Felipe Calderon|Apolinario Mabini|Pablo Ocampo|Benito Legarda
+EL Heraldo de la Revolucion|La Independencia|La Solidaridad|Kalayaan
+William Grayson|Frederick Funston|Wesley Merrit|Jacob Smith
+Macabebe Scouts|Philippine Constabulary|Thomasites|Rough Riders
+April 1, 1901|March 23, 1901|July 4, 1902|February 4, 1899|April 19, 1901
+Proclamation of Formal Surrender|Benevolent Assimilation|Oath of Allegiance|Amnesty Proclamation
+Miguel Malvar|Simeon Ola|Macario Sakay|Vicente Lukban|Artemio Ricarte
+Republika ng Katagalugan|Republic of Zamboanga|Republic of Negros|Biak-na-Bato Republic
+Philippine-American War|Spanish-American War|Philippine Revolution|Moro Rebellion
+Military Government (1898-1901)|Civil Government|Commonwealth Government|Revolutionary Government
+Jacob Schurman|William Howard Taft|Frank Murphy|Francis Burton Harrison|Leonard Wood
+First Philippine Commission (Schurman Commission)|Second Philippine Commission (Taft Commission)|Wood-Forbes Mission|Commission on Independence
+The Philippines for the Filipinos|Benevolent Assimilation|Filipinization|Filipino First
+Philippine Commission|Philippine Assembly (Filipinos)|Senate (Filipinos)|House of Representatives (Filipinos)
+Philippine Bill/Organic Act of 1902 or Cooper Act|Jones Law or Philippine Autonomy Act|Hare-Hawes-Cutting Act|Tydings-McDuffie Law or Independence Law
+Flag Law|Sedition Law|Brigandage Act|Reconcentration Act|Gabaldon Act
+Pablo Ocampo|Benito Legarda|Sergio Osmeña|Manuel L. Quezon|Manuel Quezon|Manuel Roxas|Cayetano Arellano
+Federal Party|Nacionalista Party|Liberal Party|Progresista Party
+Francis Burton Harrison|Leonard Wood|Frank Murphy|William Howard Taft|William Atkinson Jones
+Filipinization|Americanization|Benevolent Assimilation|Commonwealth
+Cabinet Crisis of 1923|Wood-Forbes Mission|OSROX Mission|Commission on Independence
+Act No. 74|Gabaldon Act|Act No. 1870|Act No. 82
+Compulsory teaching of English|Use of the Vernacular|Compulsory Catechism|Bilingual Instruction
+Thomasites|Pensionados|Peace Corps Volunteers|Friars
+Gregorio Perfecto|Claro M. Recto|Jose P. Laurel|Manuel Roxas
+September 17, 1935|May 14, 1935|November 15, 1935|February 8, 1935|March 24, 1934
+Court of Industrial Relations|Eight-hour Labor Act and the Minimum Wage Law|Anti-Dummy Law|Philippine Immigration Law
+Sakdalism|Colorum Movement|Hukbalahap Movement|Ricarte Movement
+Benigno Ramos|Luis Taruc|Pedro Abad Santos|Artemio Ricarte
+Pearl Harbor|Clark Field|Corregidor|Bataan
+USAFFE|Hukbong Bayan Laban sa Hapon|Kempeitai|Kapisanan sa Paglilingkod sa Bagong Pilipinas (KALIBAPI)
+Masaharu Homma|Tomoyuki Yamashita|Hideki Tojo|Shigenori Kuroda
+December 26, 1941|December 8, 1941|January 2, 1942|April 9, 1942|May 6, 1942
+I shall return|I have returned|The Philippines for the Filipinos|Old soldiers never die
+Edward King|Wainwright|Douglas MacArthur|William Sharp
+Death March|Fall of Corregidor|Liberation of Manila|Battle of Bataan
+Japanese Military Administration|Japanese-sponsored Republic of the Philippines|Philippine Executive Commission|Commonwealth Government
+Liwayway|Tribune|Taliba|La Vanguardia
+Luis Taruc and Castro Alejandrino|Pedro Abad Santos and Juan Feleo|Benigno Ramos and Artemio Ricarte|Jose Laurel and Jorge Vargas
+Battle of the Philippine Sea|Battle of Leyte Gulf|Battle of Midway|Battle of the Coral Sea
+Palo Beach, Leyte|Lingayen Gulf, Pangasinan|Corregidor, Cavite|Mariveles, Bataan
+July 4, 1945|July 5, 1945|September 2, 1945|February 3, 1945|July 4, 1946
+August 6, 1945|August 9, 1945|August 15, 1945|September 2, 1945
+Rizal|Burgos|Bonifacio|Mabini
+Malolos Republic|Biak-na-Bato Republic|Commonwealth of the Philippines|Republika ng Katagalugan
+Miguel Lopez De Legaspi|Ferdinand Magellan|Ruy Lopez de Villalobos|Juan de Salcedo
+Diego Delos Rios|Diego de los Rios|Fermin Jaudenes|Basilio Augustin
+Union Obrera Democratica|Congreso Obrero de Filipinas|Court of Industrial Relations|Nacionalista Party
+Katipon|Kawal|Bayani|Anak ng Bayan
+Katipon|Kawal|Bayani|Maharlika
+Lakambini|Tandang Sora|Dimas-ilaw|Plaridel
+Diego Delos Rios|Fermin Jaudenes|Basilio Augustin|Ramon Blanco|Camilo de Polavieja
+Philippine Commission|Philippine Assembly (Filipinos)|Senate (Filipinos)|House of Representatives (Filipinos)|National Assembly
+Edward King|Wainwright|Douglas MacArthur|William Sharp
+Eight-hour Labor Act and the Minimum Wage Law|Philippine Immigration Law|Anti-Dummy Law|Court of Industrial Relations
+Katipon|Kawal|Bayani|Maginoo|Anak ng Bayan
+Marcha Nacional Filipina|Jocelynang Baliwag|Alerta Katipunan|Marangal na Dalit ng Katagalugan`,
+      15: `Emilio Aguinaldo|Manuel L. Quezon|Jose P. Laurel|Sergio Osmena, Sr.|Sergio Osmeña|Manuel Roxas|Elpidio Quirino|Ramon Magsaysay|Carlos P. Garcia
+Carlos P. Garcia|Diosdado Macapagal|Ferdinand Marcos|Corazon C. Aquino|Corazon Aquino|Fidel V. Ramos|Joseph Estrada|Elpidio Quirino|Ramon Magsaysay
+Corazon C. Aquino|Fidel V. Ramos|Joseph Estrada|Gloria Macapagal Arroyo|Gloria M. Arroyo|Gloria Macapagal-Arroyo|Benigno Aquino III|Rodrigo Duterte|BongBong Marcos
+Treaty of General Relations|Parity Rights|Philippine Trade Act|Philippine Rehabilitation Act|Underwood-Simmons|Payne Aldrich|Military Base Agreement
+LASEDECO|PACSA|ACCFA|NARRA|Social Security Commission|Rural Banks|Total Economic Mobilization Program|Land Bank of the Philippines
+Filipino First Policy|Austerity Program|Social Reform Agenda|Philippines 2000|Total Economic Mobilization Program|Strong Republic
+RA 3844|RA 1160|RA 6657|RA 1199|RA 10963
+MAPHILINDO|ASEAN|SEATO|ASA
+Harry Stonehill Scandal|Hello Garci Scandal|Fertilizer Scam, ZTE Broadband Deal and Jueteng|Pork Barrel Scam
+Constitution of 1973|Proclamation No. 1081|Proclamation #216|Executive Order No. 1
+Benigno Aquino|Jose Diokno|Jovito Salonga|Aquilino Pimentel Jr|Lorenzo Tañada
+EDSA Revolution|People Power II|Battle of Marawi|First Quarter Storm
+PCGG|Constitutional Commission|Truth Commission|Sandiganbayan
+Family Code of 1987 and 1991 Local Government Code|Cooperative Code and Tax Reform Code|Civil Code of 1950 and Labor Code of 1974|Administrative Code and Revised Penal Code
+Philippine Stock Exchange|Securities and Exchange Commission|Bangko Sentral ng Pilipinas|Land Bank of the Philippines
+Change is Coming|Daang Matuwid|Strong Republic|Unity
+No Wang-Wang Policy|Daang Matuwid|K-12 Education|Pantawid Pamilya Program
+RA 10963|RA 10931|RA 11054|RA 11055
+KADIWA Program|Agrarian Emancipation Act|Build Better More Program|Food Stamp Program (FSP)|Balik-Scientist Program|eGov PH app|MATATAG Agenda|Mega-Bridge Program|Luzon Spine Expressway Network|Maharlika Investment Fund`,
+      16: `Oikonomia|Polis|Nomos|Oikos
+Economics|Sociology|Political Science|Accountancy
+Scarcity|Shortage|Surplus|Opportunity Cost|Trade-off
+The Malthusian Theory|Law of Comparative Advantage|Keynesian Theory|Law of Diminishing Returns
+Microeconomics|Macroeconomics|Econometrics|Development Economics
+Capitalist System/Market Economy|Command Economy/Planned Economy|Mixed Economy|Traditional Economy
+Capital|Entrepreneur|Land|Labor
+CELL|FADE|CARP|PTGS
+Trade-off|Opportunity Cost|Marginal Cost|Sunk Cost
+Law of Demand|Law of Supply|Law of Diminishing Returns|Law of Diminishing Marginal Utility
+Inversely Proportional|Proportional|Perfectly Elastic|Unrelated
+Progressive Income Tax|Proportional Tax|Regressive Tax|Direct Taxes|Indirect Taxes
+Land Reform|CARP|Comprehensive Agrarian Reform Law of 1988|Agricultural Land Reform Code
+June 10, 1988|June 15, 1988|August 8, 1963|September 27, 1972
+Five hectares|Three hectares|Seven hectares|Ten hectares
+At least 15 years old|At least 18 years old|At least 21 years old|At least 16 years old
+Perfect Competition|Monopolistic Competition|Oligopolistic Competition|Monopoly|Monopsony
+Service Cooperative|Multi-Purpose Cooperative|Consumer Cooperative|Credit Cooperative|Producers Cooperative
+Cooperative Development Authority|Department of Trade and Industry|Department of Agrarian Reform|Securities and Exchange Commission
+Executive Orders 95 and 96|Executive Orders 228 and 229|Executive Orders 129 and 129-A|Executive Orders 405 and 407
+R.A. 6938|R.A. 6939|R.A. 9520|R.A. 6657
+What will be produced, by whom, and for whom|When to produce, where to sell, and at what price|What to import, export, and tax|Who will own, finance, and regulate
+Fidel V. Ramos|Corazon C. Aquino|Ferdinand Marcos|Joseph Estrada|Gloria Macapagal-Arroyo|Emilio Aguinaldo
+R.A 6938|R.A 6939|R.A 9520|R.A 6657
+Capitalist System/Market Economy|Command Economy/Planned Economy|Mixed Economy|Traditional Economy|Subsistence Economy
+Inversely Proportional|Proportional|Perfectly Elastic|Unrelated|Constant
+Land Reform|CARP|Comprehensive Agrarian Reform Law of 1988|Agricultural Land Reform Code|Agrarian Emancipation Act
+Capitalist System/Market Economy|Command Economy/Planned Economy|Mixed Economy|Traditional Economy|Market Socialism`,
+      17: `Political Science|Sociology|Public Administration|Anthropology
+Polis|Demos|Kratos|Oikonomia
+People|Territory|Government|Sovereignty
+PTGS|CELL|FADE|CARP
+Philippine Government|State|Nation|Government
+Legislative|Executive|Judicial|Constitutional Commissions
+Enforces laws, Conducts foreign policy, Commander-in-chief|Makes laws, approves budget, declares war, approves Martial Law|Interprets laws, settles legal disputes|Audits public funds, examines government accounts
+President and Vice President, along with the Cabinet|Senate President|Chief Justice and 14 Associate Justices|Speaker of the House and District Representatives
+Bicameral|Unicameral|Parliamentary|Federal
+Police Power|Eminent Domain (Expropriation Rights)|Power of Taxation|Power of Executive Clemency
+Monarchy|Absolute Monarchy|Constitutional Monarchy|Aristocracy|Oligarchy|Democracy
+Direct Democracy|Indirect Democracy|Parliamentary Democracy|Constitutional Monarchy
+Abraham Lincoln|Thomas Jefferson|George Washington|Woodrow Wilson
+Malolos Constitution|Japanese Sponsored Republic|1935 Constitution|1973 Constitution|1987 Constitution|Constitution
+Claro M. Recto|Cecilia Munoz Palma|Felipe Calderon|Jose P. Laurel|Diosdado Macapagal
+Carlos P. Garcia and Diosdado Macapagal|Claro M. Recto and Manuel Roxas|Cecilia Munoz Palma and Ambrosio Padilla|Diosdado Macapagal and Ferdinand Marcos
+At least 18 years of age|Not disqualified by law|A resident in the country for at least one year|Able to read and write
+6 months|3 months|1 year|2 years
+Suffrage|Plebiscite|Referendum|Initiative
+Pardon|Amnesty|Reprieve|Commutation|Parole
+Power of Appointment|Power of Executive Clemency|Power of Control|Veto Power
+Citizenship|Suffrage|Nationality|Sovereignty
+Jus Sanguinis|Jus Soli|Naturalization|Jus Sanguinis and Jus Soli
+Voluntary|Compulsory|Mandatory by Age|Optional upon Marriage
+Legislative Power|Executive Power|Judicial Power|Police Power
+24|12|18|23
+2,000|1,000|5,000|10,000
+P20 million|P10 million|P50 million|P100 million
+Punong Barangay|Sangguniang Barangay Member|Municipal Mayor|SK Chairperson
+Municipality|City|Barangay|Province
+Basic Unit|Highest Unit|Intermediate Unit|Autonomous Unit
+Judicial Department|Executive Department|Legislative Department|Constitutional Commission
+14 Associate Justices|12 Associate Justices|15 Associate Justices|9 Associate Justices
+14|12|15|9
+No fixed term|Six-year term|Seven-year term|Nine-year term
+By marriage|By birth|By naturalization|By blood
+Can veto bills passed by Congress|Can impeach the President and Justices of the Supreme Court; confirms judicial appointments|Declares something is unconstitutional; reviews actions by the Executive and laws passed by the Legislative|Can override a veto and approves the national budget
+Impeachment of the Chief Justice|Declaring an act of the president unconstitutional|Impeachment of the President|Veto of a bill passed by Congress
+Senate|House of Representatives|Supreme Court|Commission on Appointments
+Philippine Government|State|Nation|Government|Sovereignty
+Legislative|Executive|Judicial|Constitutional Commissions|Ombudsman
+Enforces laws, Conducts foreign policy, Commander-in-chief|Makes laws, approves budget, declares war, approves Martial Law|Interprets laws, settles legal disputes|Audits public funds, examines government accounts|Administers elections, registers political parties
+Can veto bills passed by Congress|Can impeach the President and Justices of the Supreme Court; confirms judicial appointments|Declares something is unconstitutional; reviews actions by the Executive and laws passed by the Legislative|Can override a veto and approves the national budget|Can grant pardons and reprieves to convicted persons
+Impeachment of the Chief Justice|Declaring an act of the president unconstitutional|Impeachment of the President|Veto of a bill passed by Congress|Override of a presidential veto
+Constitution|Statute|Ordinance|Executive Order|Japanese Sponsored Republic
+At least 18 years of age|Not disqualified by law|A resident in the country for at least one year|Able to read and write|A resident of the voting place for at least six months
+Jus Sanguinis|Jus Soli|Naturalization|Jus Sanguinis and Jus Soli|Jus Matrimonii
+Legislative|Executive|Judicial|Ombudsman|Commission on Audit|Commission on Elections
+Enforces laws, Conducts foreign policy, Commander-in-chief|Investigates complaints against public officials|Administers elections, registers political parties
+Can veto bills passed by Congress|Can call a special session of Congress|Declares something is unconstitutional; reviews actions by the Executive and laws passed by the Legislative`,
+      18: `Sociology|Anthropology|Psychology|Political Science
+Auguste Comte|Emile Durkheim|Karl Marx|Herbert Spencer|Max Weber
+Positivism|Functionalism|Social Darwinism|Conflict Theory
+Social Norms|Folkways|Mores|Laws|Taboos
+Cybercrime Prevention Act of 2012|Data Privacy Act of 2012|Electronic Commerce Act of 2000|Safe Spaces Act
+Po and Opo|Sunday as family day|Prohibition against theft|Taboo against incest
+Ethnocentrism|Xenocentrism (Colonial Mentality)|Cultural Relativism|Xenophobia
+Preference for Western brands and products over locally made goods|Understanding the indigenous practices of tribes like the Igorot without imposing mainstream Filipino cultural norms on them|Judging another group's food customs as inferior to one's own|Gradually adopting the language and dress of a host country
+Enculturation|Acculturation|Assimilation|Amalgamation|Bayanihan
+Patriarchal|Matriarchal|Egalitarian|Matrilineal
+Monogamy|Polygyny|Polyandry|Polygamy|Endogamy
+Nuclear Family|Extended Family|Blended Family|Single-Parent Family
+Alcalde Mayor|Gobernadorcillo|Barangay Captain|Corregidor|Cabeza de Barangay
+Governor|Mayor|Barangay Captain|Alcalde Mayor
+Decentralized|Centralized|Federal|Unitary
+Corregimientos|Alcaldias|Encomiendas|Ayuntamientos|Pueblos
+Promdi|Bayanihan|Enculturation|Xenocentrism (Colonial Mentality)
+Preference for Western brands and products over locally made goods|Understanding the indigenous practices of tribes like the Igorot without imposing mainstream Filipino cultural norms on them|Judging another group's food customs as inferior to one's own|Gradually adopting the language and dress of a host country|Teaching children to greet elders with po and opo at home
+Governor|Mayor|Barangay Captain|Vice Governor|Alcalde Mayor
+Governor|Mayor|Councilor|Vice Mayor|Provincial Board Member
+Monogamy|Polygyny|Polyandry|Endogamy|Exogamy`,
+      19: `Asia|Africa|North America|South America|Antarctica|Europe|Australia
+Asia, Africa, North America, South America, Antarctica, Europe, Australia|Asia, North America, Africa, South America, Europe, Antarctica, Australia|Africa, Asia, North America, Antarctica, South America, Europe, Australia|Asia, Africa, South America, North America, Europe, Antarctica, Australia
+Pacific|Atlantic|Indian Ocean|Southern Ocean|Arctic Ocean
+Russia|Canada|China|United States
+Indonesia|Philippines|Japan|Maldives
+Tokyo, Japan|Delhi, India|Shanghai, China|Jakarta, Indonesia
+Arabian Peninsula|Indian Peninsula|Iberian Peninsula|Scandinavian Peninsula
+Mediterranean Sea|Caribbean Sea|South China Sea|Caspian Sea
+Bay of Bengal|Gulf of Mexico|Hudson Bay|Persian Gulf
+Amazon River|Nile River|Yangtze River|Mississippi River
+Sahara Desert|Gobi Desert|Arabian Desert|Antarctic Desert
+Greenland|New Guinea|Borneo|Madagascar
+Andes Mountains|Himalayas|Rocky Mountains|Alps
+Mariana Trench|Philippine Deep|Tonga Trench|Java Trench
+Western Pacific Ocean|South China Sea|Eastern Indian Ocean|Celebes Sea
+4°23' to 21°25' N latitude and 116° to 127° E longitude|4°23' to 21°25' N latitude and 106° to 117° E longitude|14°23' to 31°25' N latitude and 116° to 127° E longitude|4°23' to 21°25' S latitude and 116° to 127° E longitude
+Southern portion of Asia|Southeastern portion of Asia|Eastern portion of Asia|Western portion of Asia
+Taiwan|Malaysia and Singapore|Celebes Sea and Indonesia|South China Sea and Vietnam|Pacific Ocean
+7,641|7,107|7,100|7,461
+300,000 sq km|298,000 sq km|330,000 sq km|350,000 sq km
+Manila|Quezon City|Cebu City|Davao City
+Luzon|Mindanao|Visayas|Palawan
+Y'Ami Isle|Saluag Isle|Itbayat Isle|Balabac Isle|Sibutu Isle
+Ilocos Norte|Cagayan Valley|Central Luzon|CALABARZON|Southwestern Tagalog Region|Bicol Region|Cordillera Administrative Region|National Capital Region
+Western Visayas|Central Visayas|Eastern Visayas|Negros Island Region
+Zamboanga Peninsula|Northern Mindanao|Davao Region|SOCCSKSARGEN|Caraga|Autonomous Region of Muslim Mindanao
+Irregular coastline|Mountainous interior|Wide continental shelf|Volcanic soil
+Mt. Apo|Mt. Pulag|Mt. Dulang-dulang|Mt. Mayon
+Philippine Deep|Manila Trench|Mariana Trench|Cotabato Trench
+San Juanico Strait|Verde Island Passage|Guimaras Strait|Surigao Strait
+Central Plain|Cagayan Valley|Agusan Valley|Cotabato Basin
+Rio Grande De Cagayan|Rio Grande de Mindanao|Agusan River|Pampanga River
+Laguna de Bay|Lake Lanao|Taal Lake|Lake Mainit
+Pacific|Atlantic|Indian Ocean|Southern Ocean|Arctic Ocean
+Taiwan|Pacific Ocean|South China Sea and Vietnam|Celebes Sea and Indonesia|Malaysia and Singapore
+Luzon|Mindanao|Visayas|Palawan|Mindoro
+Pacific|Atlantic|Indian Ocean|Southern Ocean|Arctic Ocean|Mediterranean Sea|Caribbean Sea`,
+      20: `Early Childhood Care and Education|Early Childhood Special Education|Developmentally Appropriate Practice|Infant-Toddler Early Development Program
+3 R's|3 C's|4 A's|5 E's
+Involve Infants and Toddlers in Things That Concern Them|Invest in Quality Time|Learn Each Child's Unique Ways of Communicating|Invest Time and Energy to Build a Total Person|Respect Infants and Toddlers as Worthy People|Be Honest About Your Feelings|Model the Behavior You Want to Teach|Recognize Problems as Learning Opportunities|Build Security by Teaching Trust|Be Concerned About the Quality of Development in Each Stage
+Early Childhood Care and Development Council|Department of Education|Department of Social Welfare and Development|Council for the Welfare of Children|National Nutrition Council
+National Child Development Centers|Infant-Toddler Early Development Program|Kapit Bahay-Aralan|Save the Children Philippines|Supervised Neighborhood Play
+High-Quality Program for Infants (Physical Environment)|High-Quality Program for Toddlers (Physical Environment)|High-Quality Program for Preschoolers (Physical Environment)|Physical Environment of a Multigrade Classroom
+Attachment Theory|Sensory Integration|Sociocultural Theory|Psychosocial Theory|Ecological Systems Theory
+John Bowlby|Mary Ainsworth|Harry Harlow|Erik Erikson|Anna Jean Ayres
+Secure Base|Strange Situation|Safe Haven|Internal Working Model
+Pre-attachment|Attachment-in-the-making|Clear-cut Attachment|Formation of a Reciprocal Relationship
+Secure Attachment|Insecure-Avoidant Attachment|Insecure-Ambivalent/Resistant Attachment|Disorganized Attachment
+Sight|Hearing|Smell|Taste|Touch|Vestibular|Proprioception|Interoception
+Sensory Integration|Three Levels of Sensory Integration|Sensory Processing|Perceptual-Motor Development
+Play as Curriculum|Interactions and Conversation as Curriculum|Caregiving Routines as Curriculum|Learning Environment as Curriculum
+Learning Environment|Physical Environment|Temporal Environment|Social Environment|Creating a Classroom Community
+Creative Curriculum|Setting-up and Maintaining the Classroom|Establishing a Structure for Each Day|Creating a Classroom Community
+Classroom Management|Characteristics of Successful Preschool Classroom Managers|Behavior Management|Curriculum Management
+Home-School Partnership|Educational Community|Spheres of Influence|Brigada Eskwela
+What Can the Community Do for Schools|What Can Schools Do for Communities|What Can Parents Do at Home|What Can Teachers Do for Parents
+Brigada Eskwela|Adopt-a-School Program|Balik-Eskwela|National Learning Camp
+Parenting|Communicating|Volunteering|Learning at Home|Decision Making|Collaborating with the Community
+McAllister Swap Model|Garry Hornby's Model|Joyce Epstein's Framework of Six Types of Involvement|Models in the McAllister Swap Model
+Communication Skills|Dialogue and Active Listening|Parent-Teacher Conference|Home Visitation
+Parent-Teacher Conference|School-Based Involvement|Home-Based Involvement|Community-Based Involvement
+Authoritarian|Authoritative|Permissive|Neglectful|Helicopter
+Ten Principles on the Philosophy of Respect|Four Major Areas of Your Child's Development|New Approaches in Infant-Toddler Care|Joyce Epstein's Framework of Six Types of Involvement
+High-Quality Program for Infants (Physical Environment)|High-Quality Program for Toddlers (Physical Environment)|High-Quality Program for Preschoolers (Physical Environment)|High-Quality Program for Primary Graders (Physical Environment)
+Three Levels of Sensory Integration|Sensory Processing|Perceptual-Motor Development|Four Stages of Attachment
+McAllister Swap Model|Garry Hornby's Model|Joyce Epstein's Framework of Six Types of Involvement|Models in the McAllister Swap Model|Bronfenbrenner's Ecological Model`,
+      21: `Title|Abstract|Chapter I: Introduction|Chapter II: Background (Literature Review)|Chapter III: Methodology|Chapter IV: Results and Analysis|Chapter V: Conclusions and Recommendations|References|Appendix
+MLA|APA|MHRA|Chicago|Harvard
+Hypotheses|Variables|Assumptions|Delimitations
+Null Hypothesis (H0)|Alternative Hypothesis (H1 or Ha)|Research Question|Statistical Assumption
+Null Hypothesis Example (ECE)|Alternative Hypothesis Example (ECE)|Research Question Example (ECE)
+Null Hypothesis Example (SNED)|Alternative Hypothesis Example (SNED)|Research Question Example (SNED)
+Independent Variable|Dependent Variable|Controlled Variable|Extraneous Variable|Confounding Variable
+Descriptive Research|Exploratory Research|Explanatory Research|Predictive Research|Evaluative Research
+Quantitative Research|Qualitative Research|Mixed Methods|Action Research
+Experimental Research|Action Research|Case Study Research|Longitudinal Research|Cross-Sectional Research
+Field Research|Library Research|Laboratory Research|Online Research
+Early Childhood Environment Rating Scale - Revised|Infant/Toddler Environment Rating Scale|Child Involvement Scale - Laevers' Leuven Scale|Early Childhood Development Checklist|Multi-Factored Assessment Tool (MFAT) to Grade 1 Students
+Vineland Adaptive Behavior Scales - VABS-3|Gilliam Autism Rating Scale|Wong-Baker FACES Pain Rating Scale|Child Behavior Checklist|Childhood Autism Rating Scale
+Principle One: Minimizing the Risk of Harm|Principle Two: Obtaining Informed Consent|Principle Three: Protecting Anonymity and Confidentiality|Principle Four: Avoiding Deceptive Practices|Principle Five: Providing the Right to Withdraw
+Clarity|Accuracy|Systematic|Timeliness|Relevance/Practicability|Objectiveness
+Research in Early Childhood Education and Special Needs Education|Three Reasons Research Is Important|Parts of a Research Paper|Characteristics of Research
+The Implication of Study Hours to the Score Achieved During the Board Exam|Other Examples of Variables|Null Hypothesis Example (ECE)|Alternative Hypothesis Example (ECE)
+Types of Research By Purpose|Types of Research Based on Approach|Types of Research By Method|Types of Research Based on Data Sources
+CASTRO|PTGS|CELL|FADE
+Research in Early Childhood Education and Special Needs Education|Three Reasons Research Is Important|Characteristics of Research|Ethical Considerations in Research
+MLA|APA|MHRA|Chicago|Harvard
+Null Hypothesis Example (ECE)|Null Hypothesis Example (SNED)|Alternative Hypothesis Example (ECE)|Alternative Hypothesis Example (SNED)
+Research in Early Childhood Education and Special Needs Education|Assessment|Documentation|Program Evaluation
+Null Hypothesis Example (SNED)|Alternative Hypothesis Example (SNED)|Research Question Example (SNED)|Research Objective Example (SNED)`,
+      22: `Self and Others|Family and Community|Time and History|Places and Spaces|Environment and Sustainability
+Social Studies in Early Childhood Education|Definition and Scope of Social Studies|Thematic Units in Social Studies for ECE|ECE Legal Foundations Supporting Social Studies in ECE
+Republic Act No. 10533|Republic Act No. 10410|Republic Act No. 9155|Republic Act No. 8371|Republic Act No. 10157
+RA 10533 – Enhanced Basic Education Act (K to 12)|RA 8371 – Indigenous Peoples' Rights Act|RA 10157 – Kindergarten Education Act|RA 9155 – Governance of Basic Education Act
+RA 10410|RA 10533|RA 10157|RA 8980|RA 9155
+UNESCO Global Frameworks|Global Citizenship Education|Education for Sustainable Development|Rights-Based Early Childhood Development
+UNESCO Global Frameworks (GCED/ESD)|Convention on the Rights of the Child|Salamanca Statement|Millennium Development Goals
+Promotion of localized and contextualized curriculum|Standardization of one national curriculum for all regions|Exclusive use of English as medium of instruction|Postponement of social studies until Grade 4
+Progressivism|Constructivism|Sociocultural Theory|Zone of Proximal Development|Essentialism|Behaviorism
+John Dewey|Jean Piaget|Lev Vygotsky|B.F. Skinner|Erik Erikson|Lawrence Kohlberg
+Integrated Curriculum|Thematic Instruction|Interdisciplinary Learning|Child-Led Exploration|Strategies for Integrated Social Studies
+Anecdotal Records|Checklists|Portfolios|Rubrics|Performance-Based Assessment|Conversations/Interviews|Narrative Reports
+Assessment Tools|Role of Assessment|Curriculum Integration|Instructional Strategies
+Thematic instruction that integrates multiple disciplines anchored in a culturally relevant theme|Child-led exploration guided by emergent interests and real-life questions|Subject-by-subject instruction following a fixed textbook sequence|Teacher-directed drills organized around isolated social studies facts
+Performance-based|Portfolio|Anecdotal record|Checklist|Interview/Conversation assessment|Rating scale
+Citizenship development through active participation|Memorization of civic facts through recitation|Obedience training through rewards and penalties|Academic acceleration through early formal lessons
+Jean Piaget (Moral Development)|Lev Vygotsky (Moral Development)|Lawrence Kohlberg|B.F. Skinner|Erik Erikson
+Heteronomous Morality|Autonomous Morality|Pre-conventional|Conventional|Post-conventional
+Initiative vs. Guilt|Trust vs. Mistrust|Autonomy vs. Shame and Doubt|Industry vs. Inferiority
+Positive Reinforcement|Redirection|Natural and Logical Consequences|Modeling|Clear Expectations & Routines|Problem-Solving & Conflict Resolution
+Discipline|Punishment|Redirection|Reinforcement
+"I see you want the toy. Let's ask your friend if you can have a turn next."|Invite the child to a calm space, help him verbalize his feelings, and suggest alternate actions.|Guide the child to express feelings and suggest sharing alternatives|Redirecting a child to a quiet corner to calm down
+Using sarcasm when correcting behavior to highlight the consequences|Spanking is a necessary consequence in Filipino cultural norms|Harsh punishment that damages the teacher-child relationship|Saying, "You're a bad boy!" every time a child hits another child
+The theory accounts for cultural variations in moral values|The theory relies on interviews with a narrow, mostly male sample|The theory emphasizes justice over care in moral reasoning|The theory describes reasoning more than actual moral behavior
+"Because it's wrong and everyone will think I'm mean."|"Because the teacher will punish me if I do it."|"Because it is against the school rules and laws."|"Because everyone deserves fairness and dignity."
+Theoretical Foundations and Approaches|Theories of Moral Development|Developmentally Appropriate Guidance Strategies|Curriculum Integration in Social Studies for ECE
+Social Studies in Early Childhood Education|Definition and Scope of Social Studies|Thematic Units in Social Studies for ECE|Curriculum Integration in Social Studies for ECE|Theoretical Foundations and Approaches
+UNESCO Global Frameworks|Global Citizenship Education|Education for Sustainable Development|Rights-Based Early Childhood Development|Education for All
+Pre-conventional|Conventional|Post-conventional|Heteronomous Morality|Autonomous Morality`,
+      23: `Multigrade Teaching|Multigrade Class|Monograde Class|Multi-age Grouping
+Heterogeneous Grouping|Flexible Curriculum Implementation|Independent and Peer Learning|Teacher as Facilitator
+Group Instruction Area|Individual Work Area|Teacher Work Area|Additional Areas
+Split Timetable or Subject Stagger Approach|Common Subject Approach|Block Scheduling Approach|Integrated Day Approach
+Budget of Work|Curriculum Guide|Daily Lesson Log|Individualized Transition Plan
+Multiple Means of Engagement|Multiple Means of Representation|Multiple Means of Action & Expression|3 UDL Principles
+Universal Design for Learning|Differentiated Instruction|Cooperative Learning|Self-Directed Learning
+Readiness|Interest|Learning Profile|Learning Environment
+Differentiating Content|Differentiating Process|Differentiating Product|Differentiating Environment
+Whole Class Teaching|Group Teaching|Teaching by Different Concepts|Peer Tutoring
+Random Grouping|Interest Grouping|Ability Grouping|Mixed Ability Group|Grade Grouping|Cross-Age Grouping|Friendship Grouping
+Ability Grouping Type 1|Ability Grouping Type 2|Mixed Ability Group|Grade Grouping
+Cooperative Learning|Think-Pair-Share|Jigsaw Puzzle|Small Mixed Group|Peer Tutoring|Self-Directed Learning|Center-Based Learning Activity
+Same-Age Peer Tutoring|Cross-Age Peer Tutoring|Class-Wide Peer Tutoring|Reciprocal Peer Tutoring
+Transition|Transitional Planning|Early Childhood Special Education|Early Childhood Care and Education (Transition)|IDEA Requirements
+Academic Skills|Vocational Training|Independent Living|Community Engagement
+Individual Variation|Systematic Approaches|Teacher Preparation|Implementation Quality
+Principles of Assessment for Students with Additional Needs|Fairness|Accessibility|Individualization|Cultural Sensitivity|Holistic Approach
+Elementary to Junior High School Transition|Home to Preschool Transition|Junior to Senior High School Transition|School to Work Transition
+Kohlberg et al. (1999)|Wehman (2006)|Halpern (1985)|Will (1984)
+School-Based|Community-Based|Hospital-Based|Home-Based
+DO 44, s. 2021|DO 21, s. 2020|DO 72, s. 2009|DO 96, s. 1997|DO 81, s. 2009
+Functional Life Path (Curricular Exit)|Individualized Transition Plan|Transition Curriculum|Seven Areas of the Transition Curriculum|Functional Life Path (Life Pathway)
+Care Package|Life Package|Pre-vocational Package|Livelihood Package|Functional Academics Package|Career Package|Enrichment Package
+Learners Entry Points|Home Entry Point|School Entry Point|SPED Center/Class
+Desired Outcomes or Life Pathways|Learners Entry Points|Program Options|Seven Areas of the Transition Curriculum
+Higher Education|Entrepreneurship|Employment|Middle Level Skills
+Article XIV of the 1987 Philippine Constitution|Article II of the 1987 Philippine Constitution|Article XIII of the 1987 Philippine Constitution|Article XV of the 1987 Philippine Constitution
+Conditions Where Multigrade Teaching Arises|Bases of the Multigrade Program in the Philippines|Characteristics of Multigrade Teaching|Challenges of Multigrade Teaching in the Philippines
+Researcher|Facilitator|Evaluator|Material Designer
+Multilevel Lesson Planning|Time Management|Behavior Management Plans|Safe and Inclusive Environment|Assessment Practices
+Formative Assessment|Summative Assessment|Portfolio Assessment|Use of Rubrics|Alternative Assessment
+Child Find|Assessment (DO 72, s. 2009)|Program Options|Curriculum Modification|Parental Involvement
+Essential Areas in a Multigrade Classroom|Physical Environment of a Multigrade Classroom|Managing Instructional Time|Classroom Management in Multigrade with Diverse Learners
+Four Essential Areas of Transition|Seven Areas of the Transition Curriculum|Learners Entry Points|Roles of a Multigrade Teacher
+Assessment|Transition|Instruction|Planning
+DepEd Order 96, s. 1997|DepEd Order 81, s. 2009|DepEd Order 72, s. 2009|DepEd Order 21, s. 2020|DepEd Order 44, s. 2021
+Roles of a Multigrade Teacher|Characteristics of Multigrade Teaching|Challenges of Multigrade Teaching in the Philippines|Bases of the Multigrade Program in the Philippines
+Readiness|Interest|Learning Profile|Learning Environment|Multiple Intelligences
+Ability Grouping Type 1|Ability Grouping Type 2|Mixed Ability Group|Grade Grouping|Random Grouping
+Fairness|Accessibility|Individualization|Cultural Sensitivity|Holistic Approach
+School-Based|Community-Based|Hospital-Based|Home-Based|Center-Based
+Functional Life Path (Curricular Exit)|Functional Life Path (Life Pathway)|Individualized Transition Plan|Transition Curriculum|Care Package|Learners Entry Points
+Higher Education|Entrepreneurship|Employment|Middle Level Skills|Community Engagement`,
+    };
+    /* Terms that mean the same thing or overlap: never shown against each other */
+    const CLASH = `
+Individualized Education Program|Individualized Education Plan
+Corazon C. Aquino|Corazon Aquino
+Gloria M. Arroyo|Gloria Macapagal Arroyo|Gloria Macapagal-Arroyo
+Sergio Osmena, Sr.|Sergio Osmeña
+Manuel L. Quezon|Manuel Quezon
+Diego de los Rios|Diego Delos Rios
+Sergeant Lamadrid|Sergeant La Madrid
+Dr. Justiniano Aquino Cruz|Maestro Justiniano Aquino Cruz
+Gay|Homosexual|Lesbian|Queer
+Androgen|Testosterone
+Androgen|Dihydrotestosterone
+Estrogen|Estradiol
+Typhoon|Cyclone|Hurricane
+Vertebrates|Chordata
+Invertebrates|Arthropoda
+Biology|Botany
+Biology|Zoology
+Biology|Cytology
+Biology|Taxonomy
+Biology|Anatomy
+Biology|Physiology
+Biology|Biochemistry
+Biology|Microbiology
+Biology|Ecology
+Biology|Genetics
+Biotechnology|Genetic Engineering
+Nanoscience|Nanotechnology
+Mother Tongue|L1
+Phonics|Decoding
+Collaborative Learning|Cooperative Learning
+Distance Education|Online Learning|Online Distance Learning
+Educational Technology|Technology in Education
+Dramatized Experiences|Plays
+Dramatized Experiences|Pageants
+Dramatized Experiences|Pantomime
+Dramatized Experiences|Tableau
+Dramatized Experiences|Role-Playing
+Dramatized Experiences|Puppets
+Digital Self|Online Self|Digital Identity
+Socialization|Enculturation
+Polygamy|Polygyny
+Polygamy|Polyandry
+Alipin|Aliping Namamahay
+Alipin|Aliping Sagigilid
+Punong Barangay|Barangay Captain
+Education for All Handicapped Children Act|Public Law 94-142|Individuals with Disabilities Education Act
+Rating Scales|Likert Scale
+Rating Scales|Guttman Scale
+Rating Scales|Semantic Differential Scale
+Authentic Assessment|Performance-Based Assessment|Alternative Assessment
+Eukaryotic Cells|Plant Cells
+Eukaryotic Cells|Animal Cells
+`.trim().split('\n').map(l => l.split('|'));
+    /* Replacement choices for a few weak options that came with the practice items */
+    const CHOICE_FIX = {
+      'What drives every economy to answer': ['Scarcity', 'Shortage', 'Surplus', 'Inflation'],
+      'A person owes allegiance to the Philippine government': ['Citizenship', 'Naturalization', 'Suffrage', 'Sovereignty'],
+      'What is the basic social unit consisting of parents': ['Nuclear Family', 'Extended Family', 'Compound Family', 'Joint Family'],
+      'What do you call the type of family that includes grandparents': ['Extended Family', 'Nuclear Family', 'Blended Family', 'Compound Family'],
+      'In present-day Philippines, who heads a province': ['Governor', 'Vice Governor', 'Alcalde Mayor', 'Provincial Administrator'],
+      'In modern-day Philippines, who heads a city': ['Mayor', 'Vice Mayor', 'Governor', 'City Administrator']
+    };
+    /* key that ignores accents, punctuation, spacing, middle initials and plurals */
+    function tkey(t) {return norm(t.replace(/\b[A-Z]\.\s(?=[A-Z])/g, '')).replace(/ (sr|jr)$/, '').replace(/ /g, '').replace(/s$/, '') || t.toLowerCase().trim()}
+    const gid = t => t.toLowerCase().trim();
+    let GIDX = null;
+    function groupIndex() {
+      if (GIDX) return GIDX; GIDX = {};
+      Object.entries(GROUPS).forEach(([si, text]) => {
+        const m = GIDX[si] = {};
+        text.split('\n').forEach(line => {const g = line.split('|'); g.forEach(t => (m[gid(t)] = m[gid(t)] || []).push(g))});
+      });
+      return GIDX;
+    }
+    function words(t) {return ' ' + t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\- ]/g, ' ').split(/\s+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w).join(' ') + ' '}
+    function defWords(d) {return new Set(norm(d).split(' ').filter(w => w.length > 3))}
+    const defNums = d => (d.match(/\d+/g) || []).join(',');
+    function sameDef(a, b) {if (defNums(a) !== defNums(b)) return false; const x = defWords(a), y = defWords(b); if (x.size < 4 || y.size < 4) return false; let n = 0; x.forEach(w => {if (y.has(w)) n++}); return n / (x.size + y.size - n) >= .85}
+    /* true if showing t beside the answer could make two choices correct */
+    function overlaps(c, t) {
+      const alts = c.term.split('|').filter(a => !/^[A-E]$/.test(a)); const k = tkey(t), w = words(t);
+      if (alts.some(a => {const wa = words(a); return tkey(a) === k || wa.includes(w) || w.includes(wa)})) return true;
+      if (CLASH.some(g => g.some(x => tkey(x) === k) && g.some(x => alts.some(a => tkey(a) === tkey(x) && tkey(x) !== k)))) return true;
+      return CARDS.some(x => x.id !== c.id && x.si === c.si && tkey(primary(x.term)) === k && sameDef(c.def, x.def));
+    }
+    /* practice items that already come with their own lettered choices */
+    function embedded(c) {
+      const legend = c.def.match(/^Clue \d+ \(([^)]*=[^)]*)\):\s*([\s\S]*)$/);
+      if (legend) {
+        const all = legend[1].split(',').map(x => x.split('=')[1].trim()); const ans = all.find(t => tkey(t) === tkey(primary(c.term)));
+        return ans ? {stem: legend[2], choices: shuffle(all.filter(t => t !== ans)).slice(0, 3).concat(ans), ans, fixed: false} : null;
+      }
+      const at = c.def.search(/(^|\s)A\.\s/); if (at < 0) return null;
+      const parts = c.def.slice(at).split(/(?:^|\s+)([A-D])\.\s+/).slice(1);
+      if (parts.length !== 8 || parts[0] + parts[2] + parts[4] + parts[6] !== 'ABCD') return null;
+      let choices = [1, 3, 5, 7].map(i => parts[i].trim());
+      const stem = c.def.slice(0, at).replace(/\s*Options:\s*$/, '').trim();
+      const letter = c.term.split('|').find(a => /^[A-D]$/.test(a));
+      let i = letter ? 'ABCD'.indexOf(letter) : choices.findIndex(o => c.term.split('|').some(a => tkey(o) === tkey(a)));
+      if (i < 0) i = choices.findIndex(o => c.term.split('|').some(a => tkey(o).startsWith(tkey(a)) || tkey(a).startsWith(tkey(o))));
+      if (i < 0) return null;
+      let ans = choices[i];
+      const fix = Object.keys(CHOICE_FIX).find(k => stem.includes(k));
+      if (fix) {choices = CHOICE_FIX[fix]; ans = choices[0]}
+      const fixed = choices.some(o => /of the above|both [a-d] and [a-d]/i.test(o)); // order matters for these
+      return {stem, choices, ans, fixed};
+    }
+    /* question text for multiple choice: no embedded choices, no answer given away */
+    function mcStem(c) {
+      const e = embedded(c); if (e) return e.stem;
+      const t = primary(c.term); if (t.length < 4) return c.def;
+      const re = new RegExp('(^|[^A-Za-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])', 'gi');
+      return c.def.replace(re, '$1_____');
+    }
+    /* correct-answer letter: each of A–D is used once in every four questions */
+    let SLOTS = [];
+    function nextSlot() {if (!SLOTS.length) SLOTS = shuffle([0, 1, 2, 3]); return SLOTS.pop()}
+    function place(ans, wrong) {const out = shuffle(wrong).map(t => ({t, ok: false})); out.splice(nextSlot(), 0, {t: ans, ok: true}); return out}
     function makeOptions(c) {
-      const ans = primary(c.term); const kind = termKind(ans); const nt = norm(ans); const seen = new Set([nt]); const out = [];
-      const near = x => Math.abs(x.length - ans.length);
-      const tiers = [CARDS.filter(x => x.si === c.si && x.topic === c.topic), CARDS.filter(x => x.si === c.si), CARDS];
-      const take = (pred) => {
-        for (const tier of tiers) {
-          for (const x of shuffle(tier).sort((a, b) => near(primary(a.term)) - near(primary(b.term)) > 8 ? 1 : near(primary(a.term)) - near(primary(b.term)) < -8 ? -1 : 0)) {
-            if (out.length >= 3) return;
-            const t = primary(x.term), k = norm(t);
-            if (x.id === c.id || !k || seen.has(k) || !pred(t)) continue;
-            seen.add(k); out.push({t, ok: false});
-          }
+      const e = embedded(c);
+      if (e) return e.fixed ? e.choices.map(t => ({t, ok: t === e.ans})) : place(e.ans, e.choices.filter(t => t !== e.ans));
+      const ans = primary(c.term); const picked = []; const seen = new Set([tkey(ans)]);
+      const inDef = t => words(c.def).includes(words(t));
+      const add = list => {
+        for (const t of list) {
+          if (picked.length >= 3) return;
+          if (seen.has(tkey(t)) || overlaps(c, t) || picked.some(p => words(p).includes(words(t)) || words(t).includes(words(p)) || CLASH.some(g => g.includes(p) && g.includes(t)))) continue;
+          seen.add(tkey(t)); picked.push(t);
         }
       };
-      take(t => termKind(t) === kind);
-      if (out.length < 3) {const fam = {date: ['date', 'num'], num: ['num', 'date'], name: ['name', 'cap1'], cap1: ['cap1', 'name'], low1: ['low1', 'low2'], low2: ['low2', 'low1', 'long'], long: ['long', 'low2'], acr: ['acr', 'cap1']}[kind] || [kind]; take(t => fam.includes(termKind(t)))}
-      if (out.length < 3) take(() => true);
-      out.push({t: ans, ok: true});
-      return shuffle(out);
+      // 1) same confusion group (closest group first, similar length preferred)
+      const pool = [];
+      (groupIndex()[c.si]?.[gid(ans)] || []).forEach((g, rank) => g.forEach(t => {
+        const far = Math.abs(t.length - ans.length) > Math.max(6, ans.length * .4);
+        pool.push({t, s: rank * 1.2 + (far ? 1 : 0) + Math.random()});
+      }));
+      pool.sort((a, b) => a.s - b.s);
+      add(pool.map(p => p.t).filter(t => !inDef(t)));
+      add(pool.map(p => p.t));
+      // 2) backup for new cards that are not in a group yet: same topic, then same subject
+      if (picked.length < 3) {
+        const kind = termKind(ans);
+        for (const tier of [CARDS.filter(x => x.si === c.si && x.topic === c.topic), CARDS.filter(x => x.si === c.si), CARDS]) {
+          const list = shuffle(tier).map(x => primary(x.term));
+          add(list.filter(t => termKind(t) === kind)); add(list);
+        }
+      }
+      return place(ans, picked);
     }
     function renderQuiz() {
       if (!Q) {go('home'); return }
@@ -5368,7 +6578,7 @@
         if (!Q.opts) Q.opts = makeOptions(c);
         $('app').innerHTML = `<div class="card qbox mt">${head}
       <div class="qlabel">${esc(c.topic)}</div>
-      <div class="qtext">${esc(c.def)}</div>
+      <div class="qtext">${esc(mcStem(c))}</div>
       <p style="margin:0;font-weight:700;color:var(--ink-soft)">Which one is it? 🔘</p>
       <div class="opts">${Q.opts.map((o, i) => `<button class="opt" onclick="pickMC(${i})"><b>${'ABCD'[i]}</b><span>${esc(o.t)}</span></button>`).join('')}</div>
       <div id="fbArea"></div>
@@ -5382,7 +6592,7 @@
     }
     function feedbackHtml(c, ok, extra) {
       const alt = c.term.includes('|') ? `<br><small>Also accepted: ${esc(c.term.split('|').slice(1).join(' / '))}</small>` : '';
-      return `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '🎉 Correct! Great job!' : '💭 Not quite — keep floating, you\'ll get it!'}<br>Answer: <b>${esc(primary(c.term))}</b>${alt}<small>${esc(c.def)}</small>${extra || ''}</div>
+      return `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '🎉 Correct! Great job!' : '💭 Not quite — keep floating, you\'ll get it!'}<br>Answer: <b>${esc(Q.mode === 'mc' ? Q.opts.find(o => o.ok).t : primary(c.term))}</b>${alt}<small>${esc(c.def)}</small>${extra || ''}</div>
    <div class="mt"><button class="pill primary big" onclick="nextQ()">${Q.i === Q.items.length - 1 ? 'See results 🌈' : 'Next question ▶'}</button></div>`;
     }
     function submitId() {
